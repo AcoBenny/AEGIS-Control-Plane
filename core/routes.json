@@ -1,0 +1,15 @@
+[
+{"id":"superpowers/systematic-debugging","obligations":["diagnose"],"tags":["bug","error","failure"],"requires":["skill_reader"],"priority":10},
+{"id":"superpowers/test-driven-development","obligations":["regression"],"tags":["test","regression","bug"],"requires":["skill_reader","test_runtime"],"priority":10},
+{"id":"avengers-asamble/implementation-tdd","obligations":["regression"],"tags":["implementation","code"],"requires":["skill_reader","test_runtime"],"priority":20},
+{"id":"avengers-asamble/qa-evidence-gate","obligations":["review"],"tags":["qa","review"],"requires":["skill_reader","reviewer"],"priority":10},
+{"id":"superpowers/requesting-code-review","obligations":["review"],"tags":["code","review"],"requires":["skill_reader","reviewer"],"priority":20},
+{"id":"drp-super-research/drp","obligations":["research"],"tags":["research","discovery","ard"],"requires":["skill_reader","retrieval"],"priority":10},
+{"id":"avengers-asamble/research-evidence-triangulation","obligations":["sources"],"tags":["sources","evidence"],"requires":["skill_reader","retrieval"],"priority":10},
+{"id":"avengers-precision-lab/docs-intelligence","obligations":["sources"],"tags":["api","version","documentation"],"requires":["skill_reader","retrieval"],"priority":20},
+{"id":"avengers-asamble/task-contract-planner","obligations":["requirements"],"tags":["requirements","contract"],"requires":["skill_reader"],"priority":10},
+{"id":"avengers-precision-lab/prompt-architect","obligations":["requirements"],"tags":["prompt","ambiguity"],"requires":["skill_reader"],"priority":20},
+{"id":"avengers-precision-lab/architecture-visualizer","obligations":["architecture"],"tags":["architecture","diagram"],"requires":["skill_reader"],"priority":10},
+{"id":"avengers-asamble/release-ci-integrity","obligations":["build"],"tags":["build","ci","artifact"],"requires":["skill_reader","build_runtime"],"priority":10},
+{"id":"avengers-asamble/project-handoff","obligations":["handoff"],"tags":["resume","checkpoint"],"requires":["skill_reader","repo_reader"],"priority":10}
+]

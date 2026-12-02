@@ -2,16 +2,23 @@
 
 Web-first, model-agnostic AI governance, intelligent skill routing, controlled execution and evidence-driven development.
 
-**Status: experimental concept baseline, not deployed.** AEGIS separates model proposals, executable policy decisions, trusted observations and owner-controlled acceptance. It does not claim to intercept arbitrary ChatGPT tool calls.
+**Status: portable governance prototype; hosted Web integration not deployed.** AEGIS separates model proposals, executable policy decisions, trusted observations and owner-controlled acceptance. It does not claim to intercept arbitrary ChatGPT tool calls.
 
 - [Architecture and research](docs/BLUEPRINT.md)
 - [Mission Control / active handoff](docs/MISSION_CONTROL.md)
-- [Concept Lab evidence](labs/concept-001/EVIDENCE.md)
+- [AEGIS-002 runtime probe, evidence and limitations](docs/AEGIS-002.md)
+- [Capability catalog](registry/catalog.json)
+- [AEGIS-001 historical evidence](labs/concept-001/EVIDENCE.md)
 
-Reproduce the abstract model tests:
+Run the isolated demo (Python standard library):
 ```sh
-cd labs/concept-001
+cd core
 python -m unittest -v
+python probe.py probe fixture.db
+python probe.py receipts fixture.db public-fixture
 ```
-
-No external Python dependencies for this lab. Do not use the model as a security boundary. Public core only; keep private project profiles, credentials and sensitive evidence outside this repository.
+Router example:
+```sh
+python probe.py route bugfix "bug code test" --available skill_reader test_runtime
+```
+Availability flags are prototype inputs, not verified permissions. Missing review remains BLOCKED. No external actions or global tool interception. Keep private profiles, credentials and live databases outside this public repository.
