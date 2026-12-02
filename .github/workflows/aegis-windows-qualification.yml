@@ -1,0 +1,60 @@
+name: AEGIS isolated Windows qualification
+on:
+  push:
+    branches:
+      - dev/aegis-001-concept-baseline
+    paths:
+      - .github/workflows/aegis-windows-qualification.yml
+
+permissions: {}
+jobs:
+  qualify:
+    runs-on: windows-2022
+    timeout-minutes: 8
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: Fetch exact public revision without credentials
+        run: |
+          git init
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git config core.autocrlf false
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git fetch --depth=1 https://github.com/AcoBenny/AEGIS-Control-Plane.git $env:GITHUB_SHA
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git checkout --detach FETCH_HEAD
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ((git rev-parse HEAD) -ne $env:GITHUB_SHA) { throw 'Revision mismatch' }
+          python -B -c "import platform, sqlite3; print(platform.platform(), platform.python_version(), sqlite3.sqlite_version)"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Integrated current core on Windows
+        working-directory: core
+        run: |
+          python -B -m unittest discover -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Frozen Q60 fixture and candidate acceptance
+        working-directory: benchmarks/q60
+        run: |
+          @'
+          import hashlib
+          from pathlib import Path
+          for line in Path('frozen.sha256').read_text().splitlines():
+              expected, path = line.split('  ', 1)
+              actual = hashlib.sha256(Path(path).read_bytes()).hexdigest()
+              if actual != expected:
+                  raise SystemExit('Frozen digest mismatch: ' + path)
+              print('Verified', path)
+          if Path('starter/questions.json').read_bytes() != Path('candidate/questions.json').read_bytes():
+              raise SystemExit('Protected dataset mismatch')
+          print('Protected candidate dataset unchanged')
+          '@ | python -B -
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -B acceptance.py candidate 1b0015564737efa3e822f86fc50f7f0d5f2aad82e0edfc6a4cdefae2313611c9
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Verify clean tracked working tree
+        run: |
+          git diff --exit-code
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git diff --cached --exit-code
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
