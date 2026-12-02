@@ -9,13 +9,13 @@ def fingerprint(x):
 
 OBLIGATIONS = {'bugfix': ['diagnose','regression','review'], 'research': ['research','sources'], 'design': ['requirements','architecture','review'], 'build': ['build','review'], 'resume': ['handoff','review']}
 
-def compile_route(kind, text, caps, available):
+def compile_route(kind, text, caps, available, extra=()):
     if kind not in OBLIGATIONS: raise ValueError('unknown task class')
     ids=[c['id'] for c in caps]
     if len(set(ids))!=len(ids): raise ValueError('duplicate capability id')
     terms=set(re.findall(r'\w+',text.casefold()))
     selected=[]; blocked=[]; assignments={}
-    for gate in OBLIGATIONS[kind]:
+    for gate in dict.fromkeys([*OBLIGATIONS[kind], *extra]):
         eligible=[c for c in caps if gate in c.get('obligations',[]) and set(c.get('requires',[]))<=set(available)]
         if not eligible: blocked.append(gate); continue
         eligible.sort(key=lambda c:(c['id'] not in selected,-len(terms & set(c.get('tags',[]))),c.get('priority',100),c['id']))

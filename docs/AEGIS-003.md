@@ -1,0 +1,30 @@
+# AEGIS-003 — Web entry and gated local fixture
+Date: 2026-12-02. Baseline: fb1c5883cae712b1b9e52e8ec0fabdb16030bbda.
+Status: PRIVATE_ENTRY_SAVED / LOCAL_GATED_FIXTURE_PASS / HOSTED_WEB_NOT_RUN / GENERAL_ENFORCEMENT_PARTIAL.
+
+## Delta and demonstrated results
+- Private standalone AEGIS Control Plane entry plugin saved in the owner account, final version 0.1.1, same identity as the initial 0.1.0 release. Four packaged runtime files and skill text read back and checked against tested Git blob hashes. Public manifest omits personal identity metadata; private release identifiers remain outside this public repository. Creation/update does not install or activate the plugin in a fresh conversation. The account must explicitly connect/select it as appropriate. No external MCP endpoint or Site deployed; no Sites deployment tool was exposed in this session. This is a skills package, not an always-on server.
+- Reused AEGIS-002 core, with a backward-compatible optional extra-obligations argument in its router. Governed fixture extension shares its canonical serialization and digest; old broker remains historical/local-only. The new isolated route is fixed: preflight -> effect -> readback, with review hold if required. General domain routing is metadata-only and not yet bound to all external action gates.
+- Catalog snapshot: 130 discovered original skill identifiers, 23 curated routing profiles (13 historical + 10 added), 107 discovery-only. The new entry plugin is tracked separately, not silently counted in that snapshot. New profiles were curated from actual skill instructions, not certified execution. Domain and risk are explicit contract fields; no model-inferred permissions. Control and resource selection are separate mandatory obligations; native Windows/Android runtime is required for affected implementation/build, not generic research. ANRE content requires scoped source and question integrity plus distinct review. Missing runtime/reviewer remains BLOCKED. Availability flags are advisory, not authenticated claims.
+- New fixture Gate uses a locked contract, HMAC-SHA256 with a separate owner key, transactionally authenticated state and receipts, deterministic operation fingerprint, bounded attempts and persisted terminal hold, exact readback, and signed export/restore without overwriting existing state. A real separate-process race issued the same operation from two writers: one recorded attempt and one receipt; both obtained the same allowed result. This is not a general concurrency benchmark.
+- Test evidence: 24 new tests + 5 affected AEGIS-002 router regressions = 29/29 PASS in Python 3.13.5 / SQLite 3.46.1. Initial scaffolding RED was import failure; three later behavioral routing counterexamples failed before correction: control vs resource obligations conflated; ANRE research omitted independent review; Windows research incorrectly required native runtime. All three passed after correction. Final exact [results](../evidence/aegis-003/results.log). Original 36 synthetic and 28 local baseline results preserved; 5 affected cases rerun, not added to distinct historical count. No independent reviewer.
+- Packaged CLI was exercised in four separate Python processes: init, denied write, allowed write and accepted readback, status with authenticated receipts. [Observed output](../evidence/aegis-003/pilot.log). Fresh process recovery is not fresh ChatGPT session recovery. Local random key and scratch DB were not published; public unit tests use a known synthetic fixture key only.
+- Package archive SHA-256 (public source, pre-ingestion): b428f4bde0b70d4416f55ebc64c6556ac1fdc839296facf822c3e29474e88db7. Ingestion normalizes manifest with owner metadata; tested scripts and skill match exact Git blobs. Rebuild uses canonical core sources, not a second maintained kernel.
+
+## Trust boundaries and remaining limitations
+LOCAL_GATED_FIXTURE only: fixed synthetic target/value, no production repository operations, shell delegation, external effects or real approval service. HMAC detects modifications without the key, not malicious code or key holder, complete DB deletion or rollback to a valid older authenticated snapshot. A trusted external monotonic anchor, key isolation, authenticated actor identity and real receipt provenance are required before production. Fixture budget counts attempts, not money. Persistent hold prevents further fixture effects after the limit; task-level semantic strategy classification and external unknown-outcome reconciliation remain open. Local operator can bypass the broker and rewrite code/state; no claim of hostile-runtime isolation. No independent QA, native device testing or measured agent-performance improvement. Native Chat tools remain GUIDED. No external project edits, paid inference, Actions, merge or release.
+
+## Reproduce
+From repository root:
+```sh
+cd core
+python -m unittest -v test_governed test_core.Tests.test_route test_core.Tests.test_missing test_core.Tests.test_unknown_task_class test_core.Tests.test_duplicate_registry test_core.Tests.test_no_optional_when_blocked
+python pilot.py init <new-scratch-dir>
+python pilot.py execute <scratch-dir> --value wrong
+python pilot.py execute <scratch-dir>
+python pilot.py status <scratch-dir>
+```
+Use an isolated directory; never commit live state or keys. Package assembly: copy plugin-src into a temporary directory, copy core/{core.py,governed.py,pilot.py,routes.json} into skills/aegis-entry/scripts, zip the single plugin root. See plugin-src/README.md. No dependency installation required for pilot.
+
+## ARD delta
+GAP: hosted tools unavailable -> private guided entry saved plus portable executable proof. CHALLENGE: three routing errors and state/receipt tampering -> corrected distinct obligations, domain-sensitive gates, HMAC and transaction checks. EXPLORE: real concurrent same-intent writers and signed state export/restore -> local evidence; replay protection across restored DB generations remains open. Stop conceptual expansion; next evidence is fresh web activation and scoped end-to-end integration, not another design loop.
