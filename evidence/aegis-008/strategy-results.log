@@ -1,0 +1,35 @@
+test_bad_report_resource (test_strategy.Tests.test_bad_report_resource) ... ok
+test_brainstorm_complementary (test_strategy.Tests.test_brainstorm_complementary) ... ok
+test_budget (test_strategy.Tests.test_budget) ... ok
+test_conflict (test_strategy.Tests.test_conflict) ... ok
+test_desktop (test_strategy.Tests.test_desktop) ... ok
+test_duplicate_ids (test_strategy.Tests.test_duplicate_ids) ... ok
+test_empty (test_strategy.Tests.test_empty) ... ok
+test_exact_need_selection (test_strategy.Tests.test_exact_need_selection) ... ok
+test_exam (test_strategy.Tests.test_exam) ... ok
+test_future_not_available (test_strategy.Tests.test_future_not_available) ... ok
+test_lens_phase (test_strategy.Tests.test_lens_phase) ... ok
+test_milestone_conflict (test_strategy.Tests.test_milestone_conflict) ... ok
+test_missing_evidence (test_strategy.Tests.test_missing_evidence) ... ok
+test_no_permission_expansion (test_strategy.Tests.test_no_permission_expansion) ... ok
+test_no_unneeded_lenses (test_strategy.Tests.test_no_unneeded_lenses) ... ok
+test_phase_filter (test_strategy.Tests.test_phase_filter) ... ok
+test_previous_metadata_invalid (test_strategy.Tests.test_previous_metadata_invalid) ... ok
+test_report_not_authority (test_strategy.Tests.test_report_not_authority) ... ok
+test_requirement_conflict (test_strategy.Tests.test_requirement_conflict) ... ok
+test_research (test_strategy.Tests.test_research) ... ok
+test_route_existing_blocker_preserved (test_strategy.Tests.test_route_existing_blocker_preserved) ... ok
+test_rule_omission (test_strategy.Tests.test_rule_omission) ... ok
+test_scope_change (test_strategy.Tests.test_scope_change) ... ok
+test_scope_report_cannot_add_lenses (test_strategy.Tests.test_scope_report_cannot_add_lenses) ... ok
+test_snapshot_isolated (test_strategy.Tests.test_snapshot_isolated) ... ok
+test_stable (test_strategy.Tests.test_stable) ... ok
+test_unknown_need (test_strategy.Tests.test_unknown_need) ... ok
+test_unknown_trigger (test_strategy.Tests.test_unknown_trigger) ... ok
+test_update_resource (test_strategy.Tests.test_update_resource) ... ok
+test_wrong_phase (test_strategy.Tests.test_wrong_phase) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 0.003s
+
+OK
