@@ -1,0 +1,13 @@
+{
+  "before": {
+    "benchmarks/q60/RUNBOOK.md": "38969a24edb4cbf3de890721947e172f7d5fdb45",
+    "docs/MISSION_CONTROL.md": "567762b7da4c4afde962e74a4000ba27fb6ab78d"
+  },
+  "after": {
+    "benchmarks/q60/RUNBOOK.md": "b4df5b97db368265de32c744676255beb683dafe",
+    "docs/MISSION_CONTROL.md": "71c4399457680b1cbf7b038d0a61f2fdb72eaf96",
+    "docs/WINDOWS_QUALIFICATION.md": "5d9d27c42bb19fac82bc8d84a12173794ce85965",
+    "evidence/aegis-005/windows-qualification.log": "e4660b63f772a2209c1116d86152a39b6bca190a",
+    "evidence/aegis-005/windows-receipt.json": "043caf831183df390b00c799e1b5a14edb7b64f6"
+  }
+}
