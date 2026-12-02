@@ -3,7 +3,7 @@
   "scope": "discovered skill identifiers; not connection status or full text",
   "date": "2026-12-02",
   "count": 130,
-  "qualified_routing_profiles": 23,
+  "qualified_routing_profiles": 28,
   "entries": [
     {
       "id": "ai-psychiatry/all-the-medicine",
@@ -107,7 +107,7 @@
     },
     {
       "id": "avengers-asamble/agent-benchmark",
-      "status": "DISCOVERED_ONLY"
+      "status": "CURATED_ROUTE_METADATA"
     },
     {
       "id": "avengers-asamble/agent-discovery-evaluator",
@@ -139,11 +139,11 @@
     },
     {
       "id": "avengers-asamble/context-expansion-reasoning",
-      "status": "DISCOVERED_ONLY"
+      "status": "CURATED_ROUTE_METADATA"
     },
     {
       "id": "avengers-asamble/external-skill-auditor",
-      "status": "DISCOVERED_ONLY"
+      "status": "CURATED_ROUTE_METADATA"
     },
     {
       "id": "avengers-asamble/implementation-tdd",
@@ -175,7 +175,7 @@
     },
     {
       "id": "avengers-asamble/repository-cartographer",
-      "status": "DISCOVERED_ONLY"
+      "status": "CURATED_ROUTE_METADATA"
     },
     {
       "id": "avengers-asamble/research-evidence-triangulation",
@@ -195,7 +195,7 @@
     },
     {
       "id": "avengers-asamble/ux-accessibility-review",
-      "status": "DISCOVERED_ONLY"
+      "status": "CURATED_ROUTE_METADATA"
     },
     {
       "id": "avengers-asamble/windows-dotnet-engineering",

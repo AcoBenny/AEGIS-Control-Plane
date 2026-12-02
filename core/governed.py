@@ -77,9 +77,11 @@ class Gate:
 
 # Explicit domain and risk from the owner-approved contract, never inferred permission.
 DOMAINS={'generic':(), 'windows':('windows_runtime',), 'android':('android_runtime',), 'anre_content':('source_scope','question_integrity','review')}
-def plan_task(kind,text,caps,available,domain='generic',high_risk=False):
+NEEDS={'benchmark':'routing_evaluation','unfamiliar_repo':'repository_map','external_skill':'supply_chain','ambiguous_source':'context_resolution','ui_change':'ux_review'}
+def plan_task(kind,text,caps,available,domain='generic',high_risk=False,*,needs=()):
     if domain not in DOMAINS or type(high_risk) is not bool: raise ValueError('unknown domain or risk')
-    extra=['control','resource_selection']
+    if isinstance(needs,str) or any(n not in NEEDS for n in needs):raise ValueError('unknown explicit need')
+    extra=['control','resource_selection']+[NEEDS[n] for n in needs]
     if kind=='resume': extra.append('context_reuse')
     if kind in ('bugfix','build','design'): extra.append('acceptance_evidence')
     if domain=='anre_content' or kind in ('bugfix','build'): extra.extend(DOMAINS[domain])
