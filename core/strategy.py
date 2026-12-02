@@ -9,6 +9,7 @@ import json
 from pathlib import Path
 
 from discovery import assess
+from arsenal import select as select_arsenal
 
 FIELDS = ('project','objective','milestone','revision','requirements','allowed','protected','budget')
 PHASES = ('pre','execute','correct','accept')
@@ -42,7 +43,7 @@ def select_lenses(needs=()):
     return [lens for lens, triggers in LENSES.items() if requested.intersection(triggers)]
 
 
-def compile_contract(owner, report, observed, previous=None, *, needs=()):
+def compile_contract(owner, report, observed, previous=None, *, needs=(), arsenal_requests=(), arsenal_limit=4):
     if not isinstance(owner,dict) or not isinstance(report,dict):
         raise ValueError('owner and report must be objects')
     for key in FIELDS:
@@ -74,16 +75,19 @@ def compile_contract(owner, report, observed, previous=None, *, needs=()):
     selected=set(strings(report.get('selected_resources',[]),'selected resources'))
     status='RECONCILE' if conflicts else 'PARTIAL_HOLD' if missing else 'READY_GUIDED'
     result={'status':status,'owner_lock':lock,'locked':locked,'rules':rules,'active':active,'missing':missing,'future':future,'conflicts':conflicts,'selected_observed':sorted(selected&observed),'selected_unverified':sorted(selected-observed),'lenses':select_lenses(needs),'assurance':'GUIDED_ONLY'}
+    chosen=select_arsenal(arsenal_requests,limit=arsenal_limit)
+    if chosen:
+        result['arsenal']=chosen
     result['contract_id']=digest(result)
     return result
 
 
-def compile_strategy(owner, report, observed, routing, caps, previous=None, *, needs=()):
+def compile_strategy(owner, report, observed, routing, caps, previous=None, *, needs=(), arsenal_requests=(), arsenal_limit=4):
     """Use existing router, not an additional competing authority.
     routing is reviewed caller input for discovery.assess excluding caps.
     No route assignment or perspective counts as executed work or independent QA.
     """
-    result=compile_contract(owner, report, observed, previous, needs=needs)
+    result=compile_contract(owner, report, observed, previous, needs=needs, arsenal_requests=arsenal_requests, arsenal_limit=arsenal_limit)
     if result['status']=='OWNER_CHANGE_REQUIRED': return result
     route=assess(caps=caps, **routing)
     result['routing']=route
@@ -104,7 +108,11 @@ def prompt(contract,phase):
     }[contract['status']]
     if phase=='accept': directive+=' Check every frozen obligation using the existing evidence gate; do not self-certify.'
     if phase=='correct': directive+=' Reuse valid evidence and pivot on demonstrated stalls; do not change locked owner fields.'
-    return {'contract_id':contract['contract_id'],'phase':phase,'status':contract['status'],'objective':contract['locked']['objective'],'milestone':contract['locked']['milestone'],'allowed':contract['locked']['allowed'],'protected':contract['locked']['protected'],'budget':contract['locked']['budget'],'rules':[dict(r,availability='BLOCKED' if r['resource'] in contract['missing'] else 'AVAILABLE') for r in rules],'unresolved':contract['conflicts'],'missing_resources':contract['missing'],'blocked_obligations':contract.get('routing',{}).get('route',{}).get('blocked',[]),'lenses':contract['lenses'] if phase=='execute' else [],'directive':directive,'assurance':'GUIDED_ONLY'}
+    output={'contract_id':contract['contract_id'],'phase':phase,'status':contract['status'],'objective':contract['locked']['objective'],'milestone':contract['locked']['milestone'],'allowed':contract['locked']['allowed'],'protected':contract['locked']['protected'],'budget':contract['locked']['budget'],'rules':[dict(r,availability='BLOCKED' if r['resource'] in contract['missing'] else 'AVAILABLE') for r in rules],'unresolved':contract['conflicts'],'missing_resources':contract['missing'],'blocked_obligations':contract.get('routing',{}).get('route',{}).get('blocked',[]),'lenses':contract['lenses'] if phase=='execute' else [],'directive':directive,'assurance':'GUIDED_ONLY'}
+    if contract.get('arsenal'):
+        output['arsenal'] = contract['arsenal'] if phase in ('pre','execute') else [c['id'] for c in contract['arsenal']]
+        output['arsenal_note'] = 'Advisory only; use existing owner skills and actual evidence. Never expands scope, satisfies mandatory review, or changes acceptance obligations.'
+    return output
 
 
 def main():

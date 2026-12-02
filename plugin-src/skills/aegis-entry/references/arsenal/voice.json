@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "family": "voice",
+  "title": "Voice, multilingual and interaction systems",
+  "existing_owners": [
+    "avengers-asamble/android-offline-app-qa",
+    "avengers-asamble/windows-dotnet-engineering"
+  ],
+  "cards": [
+    {
+      "id": "voice/pronunciation-corpus",
+      "title": "Pronunciation corpus",
+      "trigger": "TTS reads Romanian or technical terms incorrectly.",
+      "method": "Build a minimal corpus with diacritics, negation, abbreviations, numerals and domain units. Compare native-speaker judgments and actual audio; preserve meaning over style.",
+      "output": "Locale pronunciation pass/fail examples."
+    },
+    {
+      "id": "voice/stt-locale",
+      "title": "Speech recognition locale",
+      "trigger": "Recognizer returns wrong language or script.",
+      "method": "Record selected locale, model, input sample and decoder configuration. Compare fixed language versus auto-detection on the same recorded utterances; track transcription errors and intent errors separately.",
+      "output": "Locale diagnosis with sample transcripts."
+    },
+    {
+      "id": "voice/voice-endpoint",
+      "title": "Voice activity and endpointing",
+      "trigger": "Utterances are cut short or silence triggers actions.",
+      "method": "Measure start/end timing, noise and pauses using recorded samples. Tune endpoint policy with false-start and truncation tests; retain retry without losing the question.",
+      "output": "Endpoint error matrix."
+    },
+    {
+      "id": "voice/barge-in",
+      "title": "Interruption and turn repair",
+      "trigger": "Speech input conflicts with ongoing TTS.",
+      "method": "Map playback, listen, interrupt, retry and resume states. Test echo and intentional interruption without accidental commands or lost state.",
+      "output": "Turn state machine and repair tests."
+    },
+    {
+      "id": "voice/voice-command-grammar",
+      "title": "Voice command ambiguity",
+      "trigger": "A spoken command may be confused with an answer.",
+      "method": "Define allowed intents and contextual states, synonyms and ambiguous utterances. Require confirmation for consequential actions; provide a manual fallback.",
+      "output": "Intent confusion matrix and allowed transitions."
+    },
+    {
+      "id": "voice/long-session-voice",
+      "title": "Continuous hands-free continuity",
+      "trigger": "Voice mode stops unexpectedly after a turn.",
+      "method": "Track session lifetime separately from utterance recognition. Simulate interruption, timeout and device changes; keep listening only while explicitly enabled, with visible stop and privacy controls.",
+      "output": "Continuity state tests and user stop path."
+    },
+    {
+      "id": "voice/latency-budget-voice",
+      "title": "Speech latency budget",
+      "trigger": "Voice interaction feels slow.",
+      "method": "Measure capture, endpoint, recognition, reasoning, synthesis and playback startup independently. Compare streaming and batch, including interruptions and CPU load.",
+      "output": "Stage latency breakdown and bottleneck."
+    },
+    {
+      "id": "voice/voice-prosody",
+      "title": "Expressive speech evaluation",
+      "trigger": "Clear but monotonous TTS is insufficient.",
+      "method": "Compare identical text under several voice/prosody settings using blind listening if feasible. Separate intelligibility, naturalness, emotion appropriateness and runtime cost.",
+      "output": "Sample set and evaluation rubric."
+    },
+    {
+      "id": "voice/audio-device",
+      "title": "Audio device routing",
+      "trigger": "The app hears the wrong microphone or nothing.",
+      "method": "Check device enumeration, permission, default changes, sample rate and input signal using actual device observations. Separate capture failure from recognition failure.",
+      "output": "Device test matrix and persistent selection criteria."
+    },
+    {
+      "id": "voice/offline-audio",
+      "title": "Offline speech resilience",
+      "trigger": "Speech must run without network or paid APIs.",
+      "method": "Inventory weights, codecs, licenses, storage and memory, then test cold start and language functions with network disabled. Document unavailable fallback instead of silently using cloud.",
+      "output": "Offline evidence and fallback contract."
+    }
+  ]
+}

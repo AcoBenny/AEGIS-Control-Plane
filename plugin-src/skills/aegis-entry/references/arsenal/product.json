@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "family": "product",
+  "title": "Product and user strategy",
+  "existing_owners": [
+    "avengers-asamble/task-contract-planner",
+    "product-design/get-context"
+  ],
+  "cards": [
+    {
+      "id": "product/job-context",
+      "title": "Job-to-be-done context",
+      "trigger": "A feature description does not specify the user's situation.",
+      "method": "Describe trigger, present workaround, desired outcome and success signal in concrete terms. Separate the need from the requested implementation; do not change the approved feature without authorization.",
+      "output": "Job statement and observable outcome."
+    },
+    {
+      "id": "product/journey-friction",
+      "title": "User journey friction",
+      "trigger": "Users struggle before reaching the main capability.",
+      "method": "Trace entry, first success, repeat use and exit. Locate a measurable bottleneck or failure; propose the smallest reversible change that removes it.",
+      "output": "Journey with one measured or testable friction point."
+    },
+    {
+      "id": "product/adoption-barrier",
+      "title": "Adoption barrier",
+      "trigger": "A useful capability exists but adoption is uncertain.",
+      "method": "Compare setup effort, compatibility, trust, migration and learning effort to the existing workaround. Identify the main reason a target user would not switch.",
+      "output": "Adoption hypothesis and low-cost test."
+    },
+    {
+      "id": "product/nonconsumer",
+      "title": "Nonconsumer perspective",
+      "trigger": "An intended audience is missing from requirements.",
+      "method": "Identify who cannot use the product today, why, and which constraints are essential. Evaluate an inclusive option without assuming every new audience is in scope.",
+      "output": "Excluded-user scenario and relevance decision."
+    },
+    {
+      "id": "product/value-metric",
+      "title": "Outcome metric design",
+      "trigger": "Success is expressed only as completed features.",
+      "method": "Specify a measurable user benefit, baseline, guardrail and observation window. Distinguish usage from value and warn about proxies that can be gamed.",
+      "output": "Outcome metric contract with measurement plan."
+    },
+    {
+      "id": "product/minimum-slice",
+      "title": "Vertical value slice",
+      "trigger": "The full product has too many dependencies.",
+      "method": "Find the smallest end-to-end usable outcome crossing real interfaces. Preserve deferred functionality in the backlog; do not declare the slice equivalent to the finished product.",
+      "output": "Usable milestone, retained requirements and exclusions."
+    },
+    {
+      "id": "product/switching-cost",
+      "title": "Switching and rollback cost",
+      "trigger": "Replacing a working solution is proposed.",
+      "method": "Inventory data portability, setup, training and integration changes. Compare reversible migration, coexistence and replacement; include exit conditions and rollback effort.",
+      "output": "Migration options with reversibility criteria."
+    },
+    {
+      "id": "product/user-segment",
+      "title": "Segment differentiation",
+      "trigger": "Different user groups require incompatible behavior.",
+      "method": "Group by observable needs rather than guessed demographics. Compare shared defaults versus explicit configurable modes and test one realistic scenario per relevant group.",
+      "output": "Segment-needs matrix and chosen behavior."
+    },
+    {
+      "id": "product/feature-displacement",
+      "title": "Opportunity displacement",
+      "trigger": "A new feature competes with the current milestone.",
+      "method": "Identify resources the feature would consume and the delayed value of current work. Compare defer, integrate minimally or replace only with owner approval.",
+      "output": "Opportunity-cost note tied to current milestone."
+    },
+    {
+      "id": "product/service-recovery",
+      "title": "User trust after failure",
+      "trigger": "An app error damages confidence.",
+      "method": "Identify what the user lost, what can be recovered, and how the product communicates uncertainty. Provide safe recovery without false success or needless re-entry.",
+      "output": "Recovery journey and success condition."
+    }
+  ]
+}

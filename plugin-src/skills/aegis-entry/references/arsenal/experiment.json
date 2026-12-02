@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "family": "experiment",
+  "title": "Experimental engineering and physical systems",
+  "existing_owners": [
+    "drp-super-research/drp",
+    "avengers-asamble/research-evidence-triangulation"
+  ],
+  "cards": [
+    {
+      "id": "experiment/energy-accounting",
+      "title": "Energy and power accounting",
+      "trigger": "A device claims unusually high output.",
+      "method": "Define system boundary, all inputs, stored energy, losses and output; distinguish transient from steady state and electrical from mechanical power. Require measured time-aligned quantities before efficiency claims.",
+      "output": "Conservation budget with uncertainty and missing terms."
+    },
+    {
+      "id": "experiment/dimensional-analysis",
+      "title": "Dimensional consistency",
+      "trigger": "Equations or simulation values may mix units.",
+      "method": "Convert to consistent units, check equation dimensions and orders of magnitude, then test limiting cases. Avoid substituting numerical agreement for physical validity.",
+      "output": "Unit audit and sanity bounds."
+    },
+    {
+      "id": "experiment/sensitivity-design",
+      "title": "Sensitivity analysis",
+      "trigger": "A design depends on uncertain parameters.",
+      "method": "Vary one or more physically plausible parameters within declared ranges, identify dominant sensitivities and interactions. Report assumptions and avoid unsupported optimum.",
+      "output": "Sensitivity ranking and validation priorities."
+    },
+    {
+      "id": "experiment/measurement-chain",
+      "title": "Measurement chain",
+      "trigger": "Instrument readings are used to infer efficiency or behavior.",
+      "method": "Map sensor, calibration, bandwidth, sampling, phase and loading effects. Identify uncertainty and systematic errors before interpreting readings.",
+      "output": "Instrumentation plan and uncertainty budget."
+    },
+    {
+      "id": "experiment/model-verification",
+      "title": "Model verification and validation",
+      "trigger": "A digital twin appears convincing.",
+      "method": "Separate numerical convergence from physical validation, compare analytical limiting cases and independent measurements, and report untested boundary conditions.",
+      "output": "Verification/validation matrix and model limits."
+    },
+    {
+      "id": "experiment/comparison-fairness",
+      "title": "Fair engineering comparison",
+      "trigger": "Two prototypes use different material or input conditions.",
+      "method": "Freeze comparable materials, operating point, load, environmental conditions and measurement method. Explain any unavoidable non-equivalence.",
+      "output": "Matched comparison protocol."
+    },
+    {
+      "id": "experiment/thermal-envelope",
+      "title": "Thermal envelope",
+      "trigger": "Continuous operation may exceed temperature limits.",
+      "method": "Identify heat sources, paths, ambient assumptions and component limits. Estimate transient/steady behavior and define temperature measurement and safe stop.",
+      "output": "Thermal budget and verification plan."
+    },
+    {
+      "id": "experiment/mechanical-envelope",
+      "title": "Mechanical load envelope",
+      "trigger": "Rotating or loaded components require safe design.",
+      "method": "Identify forces, speed limits, containment and tolerances; distinguish calculated estimates from qualified design. Require appropriate specialist review for physical risks before construction.",
+      "output": "Load and containment checklist, not build certification."
+    },
+    {
+      "id": "experiment/control-stability",
+      "title": "Control and stability",
+      "trigger": "Feedback changes system response.",
+      "method": "Define controlled variable, actuator, measurement delay and disturbances. Evaluate stable operating bounds and saturation in safe simulation before physical work.",
+      "output": "Control model and stability assumptions."
+    },
+    {
+      "id": "experiment/prototype-gate",
+      "title": "Physical prototype readiness",
+      "trigger": "A promising simulation may lead to construction.",
+      "method": "List materials, tolerances, hazards, protective equipment, calibration and qualified review requirements. Separate desktop evidence from physical authorization; no fabricated measurements.",
+      "output": "Readiness matrix and explicit physical hold."
+    }
+  ]
+}
