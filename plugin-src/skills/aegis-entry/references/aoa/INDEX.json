@@ -1,0 +1,140 @@
+{
+  "schema": 2,
+  "cards": [
+    {
+      "id": "aoa/evaluation-contract",
+      "title": "Evidence-gated comparison contract",
+      "trigger": "Compare ACP, model prompts or skill stacks under controlled equal conditions",
+      "owners": [
+        "reasoning/precommit-evaluation",
+        "operations/review-separation"
+      ],
+      "phases": [
+        "pre",
+        "accept"
+      ],
+      "aliases": [
+        "A/B benchmark",
+        "baseline no ACP",
+        "scorer decoys",
+        "compara prompturi",
+        "evaluare comparativa",
+        "test independent"
+      ],
+      "source": "OFFLINE_METHODS.md"
+    },
+    {
+      "id": "aoa/test-value",
+      "title": "Test value and regression audit",
+      "trigger": "Assess redundant tests, credible regressions or test retirement",
+      "owners": [
+        "superpowers/test-driven-development",
+        "superpowers/verification-before-completion"
+      ],
+      "phases": [
+        "pre",
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "redundant test",
+        "duplicate regression",
+        "test audit",
+        "teste redundante",
+        "eliminare teste",
+        "regresii"
+      ],
+      "source": "OFFLINE_METHODS.md"
+    },
+    {
+      "id": "aoa/developer-journey",
+      "title": "Developer journey and first success",
+      "trigger": "Improve setup, installation, CLI, SDK and upgrade experience",
+      "owners": [
+        "platform/setup-ux",
+        "product/journey-friction",
+        "ux/onboarding-discovery"
+      ],
+      "phases": [
+        "pre",
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "one click installer",
+        "first success",
+        "time to hello world",
+        "setup automat",
+        "instalare dependente",
+        "lansator executabil"
+      ],
+      "source": "OFFLINE_METHODS.md"
+    },
+    {
+      "id": "aoa/shared-code-proof",
+      "title": "Shared code and abstraction evidence",
+      "trigger": "Suspected code duplication, unnecessary abstraction or proposed shared helper",
+      "owners": [
+        "architecture/cohesion-boundary",
+        "architecture/complexity-budget"
+      ],
+      "phases": [
+        "pre",
+        "execute"
+      ],
+      "aliases": [
+        "duplicate code",
+        "shared helper",
+        "verified callers",
+        "cod duplicat",
+        "simplificare cod",
+        "abstractii inutile"
+      ],
+      "source": "OFFLINE_METHODS.md"
+    },
+    {
+      "id": "aoa/runaway-prevention",
+      "title": "Runaway work and context recovery",
+      "trigger": "Repeated unchanged work, stalled execution or uncertain outstanding effects",
+      "owners": [
+        "ai-psychiatry/all-the-medicine",
+        "operations/knowledge-handoff"
+      ],
+      "phases": [
+        "correct"
+      ],
+      "aliases": [
+        "anti loop",
+        "runaway agent",
+        "repeated unchanged",
+        "stale handoff",
+        "bucla repetitiva",
+        "fara progres",
+        "blocaj repetat"
+      ],
+      "source": "OFFLINE_METHODS.md"
+    },
+    {
+      "id": "aoa/question-economy",
+      "title": "Question economy and owner decisions",
+      "trigger": "Repeated clarification questions, recoverable facts or inferred preferences",
+      "owners": [
+        "avengers-precision-lab/prompt-architect",
+        "operations/tradeoff-negotiation"
+      ],
+      "phases": [
+        "pre",
+        "correct"
+      ],
+      "aliases": [
+        "repeated questions",
+        "owner decision",
+        "clarification",
+        "intrebari repetitive",
+        "decizie utilizator",
+        "preferinte deduse"
+      ],
+      "source": "OFFLINE_METHODS.md"
+    }
+  ]
+}

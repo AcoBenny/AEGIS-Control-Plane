@@ -2,7 +2,7 @@
 
 Web-first, model-agnostic AI governance, intelligent skill routing, controlled execution and evidence-driven development.
 
-**Status: private guided Web Entry 0.1.2 saved, current-session skill load and local anchored fixture verified. Hosted Web enforcement not deployed.** AEGIS separates model proposals, executable policy decisions, trusted observations and owner-controlled acceptance. It does not claim to intercept arbitrary ChatGPT tool calls.
+**Status: private guided Web Entry 0.1.7; unified offline arsenal selector and adaptive prompt controls. Native ChatGPT tool interception and independent semantic improvement remain unvalidated.** AEGIS separates model proposals, executable policy decisions, trusted observations and owner-controlled acceptance. It does not claim to intercept arbitrary ChatGPT tool calls.
 
 - [Architecture](docs/BLUEPRINT.md)
 - [Mission Control](docs/MISSION_CONTROL.md)

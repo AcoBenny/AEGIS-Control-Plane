@@ -100,6 +100,10 @@ def compile_strategy(owner, report, observed, routing, caps, previous=None, *, n
 def prompt(contract,phase):
     if phase not in PHASES: raise ValueError('unknown phase')
     if 'rules' not in contract: return {'status':contract['status'],'directive':'STOP affected action: reconcile owner revision before proceeding.','assurance':'GUIDED_ONLY'}
+    if contract.get('contract_id') != digest({k:v for k,v in contract.items() if k!='contract_id'}):
+        raise ValueError('invalid contract snapshot metadata')
+    if contract.get('owner_lock') != digest(contract['locked']):
+        raise ValueError('invalid owner lock metadata')
     rules=[r for r in contract['rules'] if r['trigger']==phase]
     directive={
         'RECONCILE':'Hold affected actions; reconcile briefing conflicts with the approved contract.',
@@ -109,10 +113,26 @@ def prompt(contract,phase):
     if phase=='accept': directive+=' Check every frozen obligation using the existing evidence gate; do not self-certify.'
     if phase=='correct': directive+=' Reuse valid evidence and pivot on demonstrated stalls; do not change locked owner fields.'
     output={'contract_id':contract['contract_id'],'phase':phase,'status':contract['status'],'objective':contract['locked']['objective'],'milestone':contract['locked']['milestone'],'allowed':contract['locked']['allowed'],'protected':contract['locked']['protected'],'budget':contract['locked']['budget'],'rules':[dict(r,availability='BLOCKED' if r['resource'] in contract['missing'] else 'AVAILABLE') for r in rules],'unresolved':contract['conflicts'],'missing_resources':contract['missing'],'blocked_obligations':contract.get('routing',{}).get('route',{}).get('blocked',[]),'lenses':contract['lenses'] if phase=='execute' else [],'directive':directive,'assurance':'GUIDED_ONLY'}
+    output['owner_lock']=contract['owner_lock']
+    output['revision']=contract['locked']['revision']
+    output['arsenal_policy']='OFFLINE_ARSENAL: no external model/API, source fetch, telemetry or installation for method use; no permission grants.'
+    if phase=='accept':
+        # The phase filter is useful for action prompts, but acceptance must see
+        # every frozen requirement, including those from previous phases.
+        output['acceptance_checklist']=[dict(r,availability='BLOCKED' if r['resource'] in contract['missing'] else 'AVAILABLE') for r in contract['rules']]
     if contract.get('arsenal'):
-        output['arsenal'] = contract['arsenal'] if phase in ('pre','execute') else [c['id'] for c in contract['arsenal']]
-        output['arsenal_note'] = 'Advisory only; use existing owner skills and actual evidence. Never expands scope, satisfies mandatory review, or changes acceptance obligations.'
-    return output
+        cards=contract['arsenal']
+        overlays=[c for c in cards if c.get('offline_arsenal')]
+        if phase in ('pre','execute'):
+            output['arsenal']=[c for c in cards if not c.get('offline_arsenal') or phase in c['phases']]
+        else:
+            output['arsenal']=[c['id'] for c in cards]
+            if overlays:
+                output['phase_methods']=[c for c in overlays if phase in c['phases']]
+        if overlays:
+            output['arsenal_ids']=[c['id'] for c in cards]
+        output['arsenal_note']='Advisory only; use existing owner skills and actual evidence. Merge distinct steps; never expand scope, satisfy mandatory review, or change acceptance obligations.'
+    return copy.deepcopy(output)
 
 
 def main():
