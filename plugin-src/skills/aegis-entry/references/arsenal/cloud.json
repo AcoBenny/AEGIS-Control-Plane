@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "family": "cloud",
+  "title": "Cloud, deployment and operational architecture",
+  "existing_owners": [
+    "avengers-asamble/release-ci-integrity",
+    "avengers-asamble/security-threat-model"
+  ],
+  "cards": [
+    {
+      "id": "cloud/cloud-fit",
+      "title": "Hosting fit",
+      "trigger": "A cloud deployment is proposed for a local or small app.",
+      "method": "Compare local, serverless, container and managed hosting under data locality, budget, availability and maintenance constraints. Prefer existing approved deployment; no automatic provision.",
+      "output": "Hosting fit matrix and necessary approvals."
+    },
+    {
+      "id": "cloud/serverless-state",
+      "title": "Serverless state lifecycle",
+      "trigger": "A stateless compute service needs persistent state.",
+      "method": "Map cold starts, execution duration, durable storage, concurrency and retry semantics using exact service docs. Do not rely on process memory for durable state.",
+      "output": "State durability plan and test cases."
+    },
+    {
+      "id": "cloud/edge-placement",
+      "title": "Edge placement",
+      "trigger": "A workload might benefit from edge execution.",
+      "method": "Compare data locality, latency, cache coherence and supported runtime constraints against central hosting. Include privacy and consistency cost.",
+      "output": "Placement tradeoff with measurable latency plan."
+    },
+    {
+      "id": "cloud/managed-database",
+      "title": "Managed database choice",
+      "trigger": "Redis, Postgres or cloud database alternatives are considered.",
+      "method": "Classify durability, query model, consistency, backup, access and cost. Reuse existing provider expertise and compare under actual workload, not generic popularity.",
+      "output": "Database fit matrix and lock-in constraints."
+    },
+    {
+      "id": "cloud/cache-semantics",
+      "title": "Cache semantics",
+      "trigger": "Caching may improve speed but return stale results.",
+      "method": "Define cache key, invalidation triggers, time bounds and authority. Test stale, missing, concurrent and negative-cache behavior with protected data scope.",
+      "output": "Cache correctness and performance protocol."
+    },
+    {
+      "id": "cloud/observability-topology",
+      "title": "Telemetry architecture",
+      "trigger": "Distributed services need correlated diagnostic signals.",
+      "method": "Map logs, metrics and traces to service boundaries; choose sampling and redaction, define incident query without disclosing sensitive content. Use actual provider integrations only if authorized.",
+      "output": "Telemetry signal map and data budget."
+    },
+    {
+      "id": "cloud/canary-strategy",
+      "title": "Canary and staged rollout",
+      "trigger": "A change may harm production users.",
+      "method": "Design staged exposure, rollback signal, baseline and health checks under approved deployment policy. Never perform rollout without authorization.",
+      "output": "Canary plan and abort criteria."
+    },
+    {
+      "id": "cloud/capacity-planning",
+      "title": "Capacity and saturation",
+      "trigger": "Expected workload might exceed limits.",
+      "method": "Estimate peak rate, service time, concurrency, storage and quotas with uncertainty. Measure realistic load in authorized test environment; compare headroom.",
+      "output": "Capacity envelope and escalation conditions."
+    },
+    {
+      "id": "cloud/backup-restore",
+      "title": "Backup and restore evidence",
+      "trigger": "A persistent service relies on backups.",
+      "method": "Check backup scope, recovery point/time targets, restore procedure and access; test on nonproduction fixture. Backup existence is not recovery proof.",
+      "output": "Restore observation and remaining risks."
+    },
+    {
+      "id": "cloud/cloud-exit",
+      "title": "Cloud portability and exit",
+      "trigger": "Vendor-specific services may create lock-in.",
+      "method": "Identify data export, API dependencies, auth and redeployment barriers. Compare documented exit path and maintenance burden before committing.",
+      "output": "Exit plan and dependency map."
+    }
+  ]
+}

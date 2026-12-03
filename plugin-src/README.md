@@ -1,0 +1,6 @@
+# Public Web Entry source
+Version 0.1.5. Manifest and skill are the public source; account ingestion may add private owner metadata. Do not copy private account metadata into Git.
+
+To build a single standalone plugin archive, copy plugin-src/plugin.json and plugin-src/skills to a fresh staging directory, then copy core/core.py, core/governed.py, core/runtime.py, core/pilot.py, core/discovery.py, core/strategy.py, core/test_strategy.py, core/arsenal.py, core/test_arsenal.py and core/routes.json to staging/skills/aegis-entry/scripts/. Zip the staging contents at archive root (exclude this README). The canonical Python files live in core; do not maintain a second copy in this repo. Verify manifests and script hashes before saving an update to the existing private plugin. No remote endpoint or hook is declared. Selecting the skill is guided unless a real runtime is demonstrated.
+
+The canonical arsenal is the 16 JSON domain files and matching INDEX.md under skills/aegis-entry/references/arsenal. Copy the full references directory into staging; no external catalog download or third-party code required. Validate index/card parity and the affected strategy suite from core using `python -B -m unittest -v test_arsenal test_strategy`. No raw host owner metadata in the public manifest.

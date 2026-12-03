@@ -1,0 +1,95 @@
+test_absolute (test_model.TestGovernance.test_absolute) ... ok
+test_accept (test_model.TestGovernance.test_accept) ... ok
+test_allowed_patch (test_model.TestGovernance.test_allowed_patch) ... ok
+test_budget_breach_freezes_mutation (test_model.TestGovernance.test_budget_breach_freezes_mutation) ... FAIL
+test_completed_intent_not_reused_after_revision_change (test_model.TestGovernance.test_completed_intent_not_reused_after_revision_change) ... FAIL
+test_cost_overrun_observed (test_model.TestGovernance.test_cost_overrun_observed) ... ok
+test_failed_receipt (test_model.TestGovernance.test_failed_receipt) ... ok
+test_main (test_model.TestGovernance.test_main) ... ok
+test_missing_identity (test_model.TestGovernance.test_missing_identity) ... ok
+test_missing_receipt (test_model.TestGovernance.test_missing_receipt) ... ok
+test_monitor (test_model.TestGovernance.test_monitor) ... ok
+test_negative_cost (test_model.TestGovernance.test_negative_cost) ... ok
+test_over_budget (test_model.TestGovernance.test_over_budget) ... ok
+test_pending_accept (test_model.TestGovernance.test_pending_accept) ... ok
+test_pending_budget (test_model.TestGovernance.test_pending_budget) ... ok
+test_protected (test_model.TestGovernance.test_protected) ... ok
+test_retry_changed_limit (test_model.TestGovernance.test_retry_changed_limit) ... ok
+test_retry_unchanged (test_model.TestGovernance.test_retry_unchanged) ... ok
+test_revision_change_with_unknown_operation (test_model.TestGovernance.test_revision_change_with_unknown_operation) ... FAIL
+test_scope (test_model.TestGovernance.test_scope) ... ok
+test_self_review (test_model.TestGovernance.test_self_review) ... ok
+test_stale (test_model.TestGovernance.test_stale) ... ok
+test_stale_proof_contract (test_model.TestGovernance.test_stale_proof_contract) ... ok
+test_stale_proof_head (test_model.TestGovernance.test_stale_proof_head) ... ok
+test_stale_proof_policy (test_model.TestGovernance.test_stale_proof_policy) ... ok
+test_success_reuse (test_model.TestGovernance.test_success_reuse) ... ok
+test_traversal (test_model.TestGovernance.test_traversal) ... ok
+test_unknown_op (test_model.TestGovernance.test_unknown_op) ... ok
+test_unknown_outcome (test_model.TestGovernance.test_unknown_outcome) ... ok
+test_unobserved_receipt (test_model.TestGovernance.test_unobserved_receipt) ... ok
+test_windows_case_alias_protected (test_model.TestGovernance.test_windows_case_alias_protected) ... FAIL
+test_windows_path (test_model.TestGovernance.test_windows_path) ... ok
+test_windows_trailing_dot_alias (test_model.TestGovernance.test_windows_trailing_dot_alias) ... FAIL
+
+======================================================================
+FAIL: test_budget_breach_freezes_mutation (test_model.TestGovernance.test_budget_breach_freezes_mutation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_model.py", line 58, in test_budget_breach_freezes_mutation
+    self.assertEqual(self.start(intent='i2',cost=1),'DENY_BUDGET_HOLD')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ALLOW' != 'DENY_BUDGET_HOLD'
+- ALLOW
++ DENY_BUDGET_HOLD
+
+
+======================================================================
+FAIL: test_completed_intent_not_reused_after_revision_change (test_model.TestGovernance.test_completed_intent_not_reused_after_revision_change)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_model.py", line 55, in test_completed_intent_not_reused_after_revision_change
+    self.assertNotEqual(self.start(head='h2'),'REUSE')
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'REUSE' == 'REUSE'
+
+======================================================================
+FAIL: test_revision_change_with_unknown_operation (test_model.TestGovernance.test_revision_change_with_unknown_operation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_model.py", line 65, in test_revision_change_with_unknown_operation
+    self.assertEqual(self.start(head='h2',intent='i2'),'RECONCILE')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ALLOW' != 'RECONCILE'
+- ALLOW
++ RECONCILE
+
+
+======================================================================
+FAIL: test_windows_case_alias_protected (test_model.TestGovernance.test_windows_case_alias_protected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_model.py", line 60, in test_windows_case_alias_protected
+    self.assertEqual(self.call(path='src/KEYS.JSON'),'DENY_PROTECTED')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ALLOW' != 'DENY_PROTECTED'
+- ALLOW
++ DENY_PROTECTED
+
+
+======================================================================
+FAIL: test_windows_trailing_dot_alias (test_model.TestGovernance.test_windows_trailing_dot_alias)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_model.py", line 62, in test_windows_trailing_dot_alias
+    self.assertEqual(self.call(path='src/keys.json.'),'DENY_PATH')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ALLOW' != 'DENY_PATH'
+- ALLOW
++ DENY_PATH
+
+
+----------------------------------------------------------------------
+Ran 33 tests in 0.002s
+
+FAILED (failures=5)

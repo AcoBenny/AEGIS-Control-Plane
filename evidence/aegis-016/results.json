@@ -1,0 +1,55 @@
+{
+  "baseline": "f2cf190cb73c94c081ba5318bc72b5d78eb8480f",
+  "version": "0.2.2",
+  "local_tests": {
+    "suite": "python -B -m unittest -v test_authoring_engineering test_arsenal_expansion test_continuity test_akg_ace test_adaptive test_ppe_apm",
+    "python": "3.13.5",
+    "sqlite": "3.46.1",
+    "passed": 165,
+    "failed": 0,
+    "seconds": 1.511,
+    "new": 11,
+    "regression": 154,
+    "log_sha256": "9f3ac7a738062764d8a08cac0be3b1fd763c39e8de3cfad9d67a0ba09e760fd6",
+    "scope": "exact overlay bodies, actual compiler/ACE/AKG/SQLite, synthetic contracts; legacy synthetic base-card distractor; no actual model runs"
+  },
+  "intake": {
+    "source_records": 57,
+    "anthropic": 18,
+    "openai": 39,
+    "adopted_sources": 31,
+    "new_methods": 26,
+    "retained": 9,
+    "held": 17,
+    "counts": {
+      "PRIOR_AEGIS_008_ROLE_MAPPING": 14,
+      "HOLD_EXTERNAL_RUNTIME_OR_TEAM": 5,
+      "HOLD_EXTERNAL_OR_HOST_RUNTIME": 30,
+      "ADAPTED_GUIDED_OFFLINE": 74,
+      "RETAIN_EXISTING_SCOPED_OVERLAP": 23,
+      "HOLD_LICENSE_UNVERIFIED": 1,
+      "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW": 432,
+      "HOLD_HOST_HOOK_RUNTIME": 2,
+      "REJECT_TEST_FIXTURE": 2,
+      "PRIOR_SLUG_MATCH_NOT_EQUIVALENCE": 15
+    }
+  },
+  "package": {
+    "sha256": "b84d018d815c9b9468b5ad5aeefb65ecc238bc3e0afba12bfbf556f5eaf3e7e5",
+    "release": "pluginrel_6b117179e9148191aa4fee7e0f6c3b70",
+    "paths": 61,
+    "matched_primary_blobs": 12,
+    "base_cards": 160,
+    "overlay_cards": 61,
+    "total_unique": 221,
+    "new_owner_references_valid": true,
+    "legacy_manifest": "host reserialized"
+  },
+  "not_run": [
+    "full base library runtime suite",
+    "actual semantic routing and LLM performance benchmark",
+    "independent review",
+    "private memory target qualification",
+    "Windows or Actions"
+  ]
+}

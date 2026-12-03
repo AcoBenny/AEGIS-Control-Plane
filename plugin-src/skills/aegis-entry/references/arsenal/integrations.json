@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "family": "integrations",
+  "title": "APIs, web, mobile frameworks and SaaS",
+  "existing_owners": [
+    "avengers-precision-lab/docs-intelligence",
+    "ara-protocol/ara"
+  ],
+  "cards": [
+    {
+      "id": "integrations/api-contract-version",
+      "title": "API version contract",
+      "trigger": "A provider API might change or be deprecated.",
+      "method": "Retrieve version-specific official docs, verify endpoint shape and auth scope, then design a minimal read-only probe. Do not infer behavior from another version.",
+      "output": "Pinned API contract and compatibility probe."
+    },
+    {
+      "id": "integrations/pagination-consistency",
+      "title": "Pagination and completeness",
+      "trigger": "A list query may omit or duplicate records.",
+      "method": "Follow provider cursors and ordering, distinguish snapshot from live pagination, detect duplicated IDs, and report partial results when coverage cannot be established.",
+      "output": "Pagination ledger and completeness boundary."
+    },
+    {
+      "id": "integrations/webhook-delivery",
+      "title": "Webhook delivery semantics",
+      "trigger": "External notifications trigger actions.",
+      "method": "Check signing, retry, ordering, replay and event identity using official documentation and fixtures. Reconcile duplicate events before any write.",
+      "output": "Event processing contract and replay tests."
+    },
+    {
+      "id": "integrations/graphql-evolution",
+      "title": "GraphQL schema evolution",
+      "trigger": "Client, server or federated schemas change.",
+      "method": "Check actual schema, operation selection, nullability and breaking changes. Test scoped queries and unknown/missing fields; do not assume every server supports same features.",
+      "output": "Schema diff and query compatibility cases."
+    },
+    {
+      "id": "integrations/web-platform-choice",
+      "title": "Web framework selection",
+      "trigger": "WordPress, Angular or another web platform is being considered.",
+      "method": "Compare current architecture, deployment, accessibility, security, content ownership and migration cost. Read exact provider docs only for shortlisted options; no forced framework replacement.",
+      "output": "Framework decision matrix and migration risks."
+    },
+    {
+      "id": "integrations/mobile-framework-choice",
+      "title": "Mobile framework selection",
+      "trigger": "Native Android, Flutter or Expo alternatives compete.",
+      "method": "Compare required native APIs, offline behavior, audio, distribution signing, size and maintainer workload. Verify target support using official docs and a small authorized prototype.",
+      "output": "Platform fit matrix and compatibility gap."
+    },
+    {
+      "id": "integrations/design-handoff",
+      "title": "Design-to-code consistency",
+      "trigger": "Design assets and implementation drift apart.",
+      "method": "Extract actual design tokens, component states and responsiveness from authorized source. Map to existing code components and compare rendered behavior, not only screenshot resemblance.",
+      "output": "Token/component mapping and actual render findings."
+    },
+    {
+      "id": "integrations/workspace-access",
+      "title": "Workspace integration scope",
+      "trigger": "Docs, spreadsheets, calendars or messaging tools are considered.",
+      "method": "Identify exact required reads/writes, accessible resource IDs and sharing constraints; use connected native tools if present. Avoid requesting broad workspace access or inventing unsupported actions.",
+      "output": "Action-to-resource map and permissions gap."
+    },
+    {
+      "id": "integrations/email-delivery",
+      "title": "Email delivery workflow",
+      "trigger": "A product needs outbound notifications.",
+      "method": "Compare delivery purpose, recipient consent, provider requirements, retry/idempotency and bounce handling. Keep drafts and sends distinct; no unapproved messages.",
+      "output": "Notification contract and delivery verification plan."
+    },
+    {
+      "id": "integrations/payment-boundary",
+      "title": "Payment integration boundary",
+      "trigger": "A project may accept payments or manage subscriptions.",
+      "method": "Separate provider tokenization, order state, refunds, webhooks and required user authorization. Consult current official docs and qualified compliance guidance; do not collect payment details.",
+      "output": "Payment flow and risk/permission checklist."
+    }
+  ]
+}

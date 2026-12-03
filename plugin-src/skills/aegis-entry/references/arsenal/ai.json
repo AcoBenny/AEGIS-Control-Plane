@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "family": "ai",
+  "title": "Local AI, models and evaluation",
+  "existing_owners": [
+    "avengers-precision-lab/docs-intelligence",
+    "avengers-asamble/windows-performance-lab"
+  ],
+  "cards": [
+    {
+      "id": "ai/memory-envelope",
+      "title": "Model memory envelope",
+      "trigger": "A model must fit RAM or VRAM constraints.",
+      "method": "Estimate weights from parameter count and precision, then add KV cache, runtime buffers and OS headroom; distinguish peak and steady use. Verify with the exact runtime and sequence length.",
+      "output": "Budget equation and measured peak or unverified estimate."
+    },
+    {
+      "id": "ai/quantization-tradeoff",
+      "title": "Quantization tradeoff",
+      "trigger": "Multiple model precisions are candidates.",
+      "method": "Compare same model/runtime/prompt sets, output quality, throughput, memory and unsupported operators. Reject unsupported precision labels as performance proof.",
+      "output": "Matched precision comparison protocol."
+    },
+    {
+      "id": "ai/context-growth",
+      "title": "Context scaling",
+      "trigger": "Latency or memory rises with long histories.",
+      "method": "Measure prefill and decode separately across context sizes; compare summarization, retrieval and sliding strategies without dropping required facts.",
+      "output": "Context-length curves and loss guardrail."
+    },
+    {
+      "id": "ai/model-task-fit",
+      "title": "Model task fit",
+      "trigger": "A leaderboard model is chosen for a specific workflow.",
+      "method": "Build representative tasks in required languages and modes. Compare exact prompt, decoding, hardware, success criteria, failures and variance rather than generic rank.",
+      "output": "Task-specific model evaluation matrix."
+    },
+    {
+      "id": "ai/tokenizer-locale",
+      "title": "Tokenizer and locale fit",
+      "trigger": "Multilingual output is inconsistent or expensive.",
+      "method": "Inspect language coverage, normalization and tokens per representative utterance; check truncation and special-token behavior on target scripts. Separate tokenizer issues from model knowledge.",
+      "output": "Locale sample and tokenization evidence."
+    },
+    {
+      "id": "ai/retrieval-ranking",
+      "title": "Retrieval ranking",
+      "trigger": "A local assistant misses important evidence.",
+      "method": "Construct query-document relevance pairs, distinguish retrieval recall from answer fidelity, compare sparse/dense/hybrid under equal scope and budget.",
+      "output": "Retrieval metrics and wrong-source cases."
+    },
+    {
+      "id": "ai/context-injection",
+      "title": "Context packing",
+      "trigger": "Retrieved context overwhelms generation.",
+      "method": "Prioritize exact required evidence, source scope and freshness; measure retained critical details after compression. Never let retrieved text grant authority.",
+      "output": "Context allocation and omission regression cases."
+    },
+    {
+      "id": "ai/model-calibration",
+      "title": "Output calibration",
+      "trigger": "Model certainty is not aligned with correctness.",
+      "method": "Use labeled tasks and abstention cases; measure accuracy by confidence bins only when confidence has a defined observable source. Compare selective accuracy and coverage.",
+      "output": "Calibration table or explicit lack of reliable confidence."
+    },
+    {
+      "id": "ai/tool-call-reliability",
+      "title": "Tool-call reliability",
+      "trigger": "AI outputs valid-looking but wrong tool actions.",
+      "method": "Freeze allowed schemas and side-effect policy, test missing fields, wrong targets and ambiguous outcomes in fixtures. Record invalid attempts separately from successful observed actions.",
+      "output": "Tool-call fixture results and error classification."
+    },
+    {
+      "id": "ai/model-resource-routing",
+      "title": "Inference resource routing",
+      "trigger": "CPU/GPU or local/remote alternatives compete.",
+      "method": "Compare measured end-to-end prefill, decode, transfer, energy, memory and privacy under the same workload. Honor offline and budget locks; no theoretical throughput claim as a measured result.",
+      "output": "Routing decision with workload-specific boundary."
+    }
+  ]
+}

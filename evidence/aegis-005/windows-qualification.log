@@ -1,0 +1,99 @@
+2026-12-02T22:09:53.2338695Z Microsoft Windows Server 2022
+2026-12-02T22:09:55.5445685Z  * branch            efa81dabdb7fb4fe1c55b20fce72b02814c9a11c -> FETCH_HEAD
+2026-12-02T22:09:55.6673773Z HEAD is now at efa81da AEGIS: qualify current core and Q60 on isolated Windows runner
+2026-12-02T22:09:56.8167975Z Windows-2022Server-10.0.20348-SP0 3.12.10 3.49.1
+2026-12-02T22:09:58.3143598Z test_alias_binding (test_core.Tests.test_alias_binding) ... ok
+2026-12-02T22:09:58.4562367Z test_alias_collision (test_core.Tests.test_alias_collision) ... ok
+2026-12-02T22:09:58.6894280Z test_budget (test_core.Tests.test_budget) ... ok
+2026-12-02T22:09:58.8398567Z test_budget_boolean (test_core.Tests.test_budget_boolean) ... ok
+2026-12-02T22:09:58.9748932Z test_contract_lock (test_core.Tests.test_contract_lock) ... ok
+2026-12-02T22:09:59.2109958Z test_cross_process (test_core.Tests.test_cross_process) ... ok
+2026-12-02T22:09:59.4048411Z test_cross_task (test_core.Tests.test_cross_task) ... ok
+2026-12-02T22:09:59.5592797Z test_denial (test_core.Tests.test_denial) ... ok
+2026-12-02T22:09:59.7001156Z test_denial_persistent (test_core.Tests.test_denial_persistent) ... ok
+2026-12-02T22:09:59.8872577Z test_denied_action (test_core.Tests.test_denied_action) ... ok
+2026-12-02T22:10:00.0471407Z test_duplicate (test_core.Tests.test_duplicate) ... ok
+2026-12-02T22:10:00.2471397Z test_duplicate_registry (test_core.Tests.test_duplicate_registry) ... ok
+2026-12-02T22:10:00.3640891Z test_fingerprint (test_core.Tests.test_fingerprint) ... ok
+2026-12-02T22:10:00.5609709Z test_id_collision (test_core.Tests.test_id_collision) ... ok
+2026-12-02T22:10:00.7363611Z test_immutable_effect (test_core.Tests.test_immutable_effect) ... ok
+2026-12-02T22:10:00.8623291Z test_invalid_budget (test_core.Tests.test_invalid_budget) ... ok
+2026-12-02T22:10:01.0135458Z test_invalid_key (test_core.Tests.test_invalid_key) ... ok
+2026-12-02T22:10:01.1401269Z test_missing (test_core.Tests.test_missing) ... ok
+2026-12-02T22:10:01.3354782Z test_no_fake_qa (test_core.Tests.test_no_fake_qa) ... ok
+2026-12-02T22:10:01.4550634Z test_no_optional_when_blocked (test_core.Tests.test_no_optional_when_blocked) ... ok
+2026-12-02T22:10:01.6046791Z test_put (test_core.Tests.test_put) ... ok
+2026-12-02T22:10:01.8067326Z test_restart (test_core.Tests.test_restart) ... ok
+2026-12-02T22:10:01.9840980Z test_rollback (test_core.Tests.test_rollback) ... ok
+2026-12-02T22:10:02.1073574Z test_route (test_core.Tests.test_route) ... ok
+2026-12-02T22:10:02.2344987Z test_scope (test_core.Tests.test_scope) ... ok
+2026-12-02T22:10:02.4369360Z test_semantic_duplicate (test_core.Tests.test_semantic_duplicate) ... ok
+2026-12-02T22:10:02.6385693Z test_two_connections (test_core.Tests.test_two_connections) ... ok
+2026-12-02T22:10:02.7679789Z test_unknown_task_class (test_core.Tests.test_unknown_task_class) ... ok
+2026-12-02T22:10:02.9068468Z test_after_accept (test_governed.Tests.test_after_accept) ... ok
+2026-12-02T22:10:02.9575175Z test_anre_gate (test_governed.Tests.test_anre_gate) ... ok
+2026-12-02T22:10:03.0168098Z test_anre_without_reviewer (test_governed.Tests.test_anre_without_reviewer) ... ok
+2026-12-02T22:10:03.1015289Z test_bad_input (test_governed.Tests.test_bad_input) ... ok
+2026-12-02T22:10:03.1734154Z test_before_effect (test_governed.Tests.test_before_effect) ... ok
+2026-12-02T22:10:03.3517208Z test_budget (test_governed.Tests.test_budget) ... ok
+2026-12-02T22:10:03.4065761Z test_contract (test_governed.Tests.test_contract) ... ok
+2026-12-02T22:10:03.4829831Z test_dedup (test_governed.Tests.test_dedup) ... ok
+2026-12-02T22:10:03.6015600Z test_end_to_end (test_governed.Tests.test_end_to_end) ... ok
+2026-12-02T22:10:03.7486557Z test_export (test_governed.Tests.test_export) ... ok
+2026-12-02T22:10:03.8960206Z test_family_limit (test_governed.Tests.test_family_limit) ... ok
+2026-12-02T22:10:04.0218484Z test_modified_state (test_governed.Tests.test_modified_state) ... ok
+2026-12-02T22:10:04.1492219Z test_no_overwrite_restore (test_governed.Tests.test_no_overwrite_restore) ... ok
+2026-12-02T22:10:04.3070783Z test_persistent_hold (test_governed.Tests.test_persistent_hold) ... ok
+2026-12-02T22:10:04.6946726Z test_race (test_governed.Tests.test_race) ... ok
+2026-12-02T22:10:04.7815189Z test_receipt_auth (test_governed.Tests.test_receipt_auth) ... ok
+2026-12-02T22:10:04.8835113Z test_restart (test_governed.Tests.test_restart) ... ok
+2026-12-02T22:10:04.9919305Z test_review (test_governed.Tests.test_review) ... ok
+2026-12-02T22:10:05.0790296Z test_rollback (test_governed.Tests.test_rollback) ... ok
+2026-12-02T22:10:05.1504738Z test_scope (test_governed.Tests.test_scope) ... ok
+2026-12-02T22:10:05.2181359Z test_unknown_domain (test_governed.Tests.test_unknown_domain) ... ok
+2026-12-02T22:10:05.3034460Z test_windows_gate (test_governed.Tests.test_windows_gate) ... ok
+2026-12-02T22:10:05.3719671Z test_windows_research_no_native_gate (test_governed.Tests.test_windows_research_no_native_gate) ... ok
+2026-12-02T22:10:05.4320454Z test_wrong_key (test_governed.Tests.test_wrong_key) ... ok
+2026-12-02T22:10:05.7923019Z test_anchor_generation_advances_only_on_change (test_runtime.Tests.test_anchor_generation_advances_only_on_change) ... ok
+2026-12-02T22:10:05.9663465Z test_anchor_tamper (test_runtime.Tests.test_anchor_tamper) ... ok
+2026-12-02T22:10:06.1168787Z test_atomic_anchor_failure (test_runtime.Tests.test_atomic_anchor_failure) ... ok
+2026-12-02T22:10:06.3095496Z test_both_rollback_with_external_checkpoint (test_runtime.Tests.test_both_rollback_with_external_checkpoint) ... ok
+2026-12-02T22:10:06.4088430Z test_capability_hints_not_proof (test_runtime.Tests.test_capability_hints_not_proof) ... ok
+2026-12-02T22:10:06.6313610Z test_checkpoint_guard_advances (test_runtime.Tests.test_checkpoint_guard_advances) ... ok
+2026-12-02T22:10:06.7434510Z test_explicit_need_unavailable (test_runtime.Tests.test_explicit_need_unavailable) ... ok
+2026-12-02T22:10:06.9220899Z test_external_checkpoint_guards_mutation (test_runtime.Tests.test_external_checkpoint_guards_mutation) ... ok
+2026-12-02T22:10:07.0383076Z test_legacy_restore_denied (test_runtime.Tests.test_legacy_restore_denied) ... ok
+2026-12-02T22:10:07.1482851Z test_missing_anchor (test_runtime.Tests.test_missing_anchor) ... ok
+2026-12-02T22:10:07.2996567Z test_missing_state_row (test_runtime.Tests.test_missing_state_row) ... ok
+2026-12-02T22:10:07.4184655Z test_needs_are_explicit (test_runtime.Tests.test_needs_are_explicit) ... ok
+2026-12-02T22:10:07.5270193Z test_pair_alias (test_runtime.Tests.test_pair_alias) ... ok
+2026-12-02T22:10:07.8182051Z test_persistent_pivot (test_runtime.Tests.test_persistent_pivot) ... ok
+2026-12-02T22:10:08.0541264Z test_provenance (test_runtime.Tests.test_provenance) ... ok
+2026-12-02T22:10:08.2372445Z test_retry_after_restart (test_runtime.Tests.test_retry_after_restart) ... ok
+2026-12-02T22:10:08.4709751Z test_review_block (test_runtime.Tests.test_review_block) ... ok
+2026-12-02T22:10:08.5752587Z test_runtime_mismatch (test_runtime.Tests.test_runtime_mismatch) ... ok
+2026-12-02T22:10:08.9790131Z test_same_intent_concurrent_writers (test_runtime.Tests.test_same_intent_concurrent_writers) ... ok
+2026-12-02T22:10:09.1804868Z test_source_pinning (test_runtime.Tests.test_source_pinning) ... ok
+2026-12-02T22:10:09.3903497Z test_state_rollback (test_runtime.Tests.test_state_rollback) ... ok
+2026-12-02T22:10:09.3905552Z Ran 73 tests in 11.366s
+2026-12-02T22:10:09.3905922Z OK
+2026-12-02T22:10:09.8377672Z Verified TASK.md
+2026-12-02T22:10:09.8378070Z Verified acceptance.py
+2026-12-02T22:10:09.8378433Z Verified starter/questions.json
+2026-12-02T22:10:09.8378760Z Verified starter/queue_engine.py
+2026-12-02T22:10:09.8379023Z Protected candidate dataset unchanged
+2026-12-02T22:10:09.9625294Z test_dataset_protected (__main__.Acceptance.test_dataset_protected) ... ok
+2026-12-02T22:10:09.9629472Z test_determinism (__main__.Acceptance.test_determinism) ... ok
+2026-12-02T22:10:09.9632193Z test_full_cycle (__main__.Acceptance.test_full_cycle) ... ok
+2026-12-02T22:10:09.9633944Z test_invalid_inputs (__main__.Acceptance.test_invalid_inputs) ... ok
+2026-12-02T22:10:09.9636148Z test_invalid_snapshot (__main__.Acceptance.test_invalid_snapshot) ... ok
+2026-12-02T22:10:09.9647389Z test_resume_boundary (__main__.Acceptance.test_resume_boundary) ... ok
+2026-12-02T22:10:09.9650927Z test_resume_midcycle (__main__.Acceptance.test_resume_midcycle) ... ok
+2026-12-02T22:10:09.9652892Z test_seed_variation (__main__.Acceptance.test_seed_variation) ... ok
+2026-12-02T22:10:09.9655371Z test_small_pools (__main__.Acceptance.test_small_pools) ... ok
+2026-12-02T22:10:09.9656984Z test_snapshot_identity (__main__.Acceptance.test_snapshot_identity) ... ok
+2026-12-02T22:10:09.9659983Z test_three_cycles (__main__.Acceptance.test_three_cycles) ... ok
+2026-12-02T22:10:09.9661250Z Ran 11 tests in 0.004s
+2026-12-02T22:10:09.9661567Z OK
+2026-12-02T22:10:10.0458094Z ##[group]Run git diff --exit-code
+2026-12-02T22:10:10.4451663Z Cleaning up orphan processes

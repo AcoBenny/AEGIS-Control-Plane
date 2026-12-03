@@ -1,0 +1,31 @@
+test_anchor_generation_advances_only_on_change (test_runtime.Tests.test_anchor_generation_advances_only_on_change) ... ok
+test_anchor_tamper (test_runtime.Tests.test_anchor_tamper) ... ok
+test_atomic_anchor_failure (test_runtime.Tests.test_atomic_anchor_failure) ... ok
+test_both_rollback_with_external_checkpoint (test_runtime.Tests.test_both_rollback_with_external_checkpoint) ... ok
+test_capability_hints_not_proof (test_runtime.Tests.test_capability_hints_not_proof) ... ok
+test_checkpoint_guard_advances (test_runtime.Tests.test_checkpoint_guard_advances) ... ok
+test_explicit_need_unavailable (test_runtime.Tests.test_explicit_need_unavailable) ... ok
+test_external_checkpoint_guards_mutation (test_runtime.Tests.test_external_checkpoint_guards_mutation) ... ok
+test_legacy_restore_denied (test_runtime.Tests.test_legacy_restore_denied) ... ok
+test_missing_anchor (test_runtime.Tests.test_missing_anchor) ... ok
+test_missing_state_row (test_runtime.Tests.test_missing_state_row) ... ok
+test_needs_are_explicit (test_runtime.Tests.test_needs_are_explicit) ... ok
+test_pair_alias (test_runtime.Tests.test_pair_alias) ... ok
+test_persistent_pivot (test_runtime.Tests.test_persistent_pivot) ... ok
+test_provenance (test_runtime.Tests.test_provenance) ... ok
+test_retry_after_restart (test_runtime.Tests.test_retry_after_restart) ... ok
+test_review_block (test_runtime.Tests.test_review_block) ... ok
+test_runtime_mismatch (test_runtime.Tests.test_runtime_mismatch) ... ok
+test_same_intent_concurrent_writers (test_runtime.Tests.test_same_intent_concurrent_writers) ... ok
+test_source_pinning (test_runtime.Tests.test_source_pinning) ... ok
+test_state_rollback (test_runtime.Tests.test_state_rollback) ... ok
+test_windows_gate (test_governed.Tests.test_windows_gate) ... ok
+test_anre_gate (test_governed.Tests.test_anre_gate) ... ok
+test_unknown_domain (test_governed.Tests.test_unknown_domain) ... ok
+test_anre_without_reviewer (test_governed.Tests.test_anre_without_reviewer) ... ok
+test_windows_research_no_native_gate (test_governed.Tests.test_windows_research_no_native_gate) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 1.202s
+
+OK

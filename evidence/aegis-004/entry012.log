@@ -1,0 +1,8 @@
+{"assurance":"LOCAL_GATED_FIXTURE","status":"INITIALIZED"}
+{"assurance":"LOCAL_ANCHORED_FIXTURE","checkpoint":"2111528b11b4c08d6be3e687e56066adad76473a69f8205754530787b293833d","runtime":"32ff41ded0f8521d1bd6d0d370a2de9291319936f092e5bd8c6d47b994ee5843"}
+{"acceptance":"BLOCKED","assurance":"LOCAL_GATED_FIXTURE","authenticated":true,"decision":"DENY_CONTRACT"}
+{"assurance":"LOCAL_ANCHORED_FIXTURE","checkpoint":"114466f52a8730febfbfc1c38ba6a829ae3e523ef5d0b7ce6c149e64780a5147","runtime":"32ff41ded0f8521d1bd6d0d370a2de9291319936f092e5bd8c6d47b994ee5843"}
+{"acceptance":"ACCEPTED_FIXTURE","assurance":"LOCAL_GATED_FIXTURE","authenticated":true,"decision":"ALLOW"}
+{"assurance":"LOCAL_ANCHORED_FIXTURE","checkpoint":"360448d0ec7f9e67f2e9b28811a0e6dcdf28fe6231d5c2c8bf99b97cae37e477","runtime":"32ff41ded0f8521d1bd6d0d370a2de9291319936f092e5bd8c6d47b994ee5843"}
+{"accepted":true,"attempts":2,"authenticated":true,"receipts":3,"value":"demo"}
+{"assurance":"LOCAL_ANCHORED_FIXTURE","checkpoint":"360448d0ec7f9e67f2e9b28811a0e6dcdf28fe6231d5c2c8bf99b97cae37e477","runtime":"32ff41ded0f8521d1bd6d0d370a2de9291319936f092e5bd8c6d47b994ee5843"}

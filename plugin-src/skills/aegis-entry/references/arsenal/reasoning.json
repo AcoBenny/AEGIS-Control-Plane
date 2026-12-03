@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "family": "reasoning",
+  "title": "Evidence and scientific reasoning",
+  "existing_owners": [
+    "drp-super-research/drp",
+    "avengers-asamble/research-evidence-triangulation"
+  ],
+  "cards": [
+    {
+      "id": "reasoning/construct-validity",
+      "title": "Construct validity",
+      "trigger": "A measurement is used as evidence for a broader claim.",
+      "method": "Define the target property, the measured proxy and the causal connection. Find plausible cases where proxy and target diverge, then add a direct observation or limit the claim.",
+      "output": "Claim-proxy mapping and validity limit."
+    },
+    {
+      "id": "reasoning/causal-confounding",
+      "title": "Causal confounder analysis",
+      "trigger": "A correlation or before-after change is called an effect.",
+      "method": "List plausible common causes, selection effects and changing conditions. Identify what comparison or intervention would isolate the proposed mechanism.",
+      "output": "Competing causal graph and discriminating comparison."
+    },
+    {
+      "id": "reasoning/base-rate",
+      "title": "Base-rate and denominator",
+      "trigger": "A success percentage lacks context.",
+      "method": "Recover population, time window, denominator, missing cases and comparator. Recalculate only with supported data; distinguish conditional and unconditional rates.",
+      "output": "Denominator-qualified result or explicit unknown."
+    },
+    {
+      "id": "reasoning/negative-evidence",
+      "title": "Negative evidence",
+      "trigger": "An argument treats absence of results as absence of a phenomenon.",
+      "method": "Check whether the search or instrument had adequate coverage and sensitivity. Contrast absence of observation with positive exclusion and state the residual uncertainty.",
+      "output": "Detection-limit statement and follow-up criterion."
+    },
+    {
+      "id": "reasoning/source-independence",
+      "title": "Source lineage",
+      "trigger": "Many citations appear to corroborate a claim.",
+      "method": "Trace references to their original observation or dataset, group derivative reports, and identify genuinely independent observations. Count origins, not hyperlinks.",
+      "output": "Provenance clusters and supported claim scope."
+    },
+    {
+      "id": "reasoning/selection-bias",
+      "title": "Selection bias",
+      "trigger": "Only favorable cases are reported.",
+      "method": "Define inclusion/exclusion, missing failures and sampling mechanism. Compare a representative or deliberately challenging sample with the reported set.",
+      "output": "Sampling bias note and proposed sample."
+    },
+    {
+      "id": "reasoning/external-validity",
+      "title": "Transfer and generalization",
+      "trigger": "A benchmark is applied to a different deployment.",
+      "method": "Compare population, environment, task, hardware, time and failure tolerance. Identify which result transfers and which needs local validation.",
+      "output": "Transfer matrix with evidence limits."
+    },
+    {
+      "id": "reasoning/measurement-repeatability",
+      "title": "Repeatability versus replication",
+      "trigger": "Several measurements are presented as independent validation.",
+      "method": "Separate repeated measures of one implementation from independent replication. Record instrument, environment, run identity and uncertainty.",
+      "output": "Replication classification and reproducibility recipe."
+    },
+    {
+      "id": "reasoning/competing-explanation",
+      "title": "Abductive alternatives",
+      "trigger": "Several mechanisms explain an observation.",
+      "method": "Form at least two plausible causal explanations, identify a prediction where they disagree, and prefer the cheapest decisive test rather than extra supporting anecdotes.",
+      "output": "Hypothesis-prediction matrix."
+    },
+    {
+      "id": "reasoning/precommit-evaluation",
+      "title": "Precommitted evaluation",
+      "trigger": "A solution might be judged by criteria chosen after seeing it.",
+      "method": "Freeze metrics, threshold, cases and allowable exclusions before testing. Preserve failed cases and document any justified protocol change separately.",
+      "output": "Versioned acceptance protocol and deviation log."
+    }
+  ]
+}

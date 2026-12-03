@@ -1,0 +1,56 @@
+{
+  "baseline": "23aba33ca5a182cff9343f95847b46ca1d0a2a93",
+  "python": "3.13.5",
+  "suite": "python -B -m unittest -v test_adaptive",
+  "red": {
+    "mixed_aoa": "ValueError: unknown arsenal family",
+    "acceptance": "KeyError: 'acceptance_checklist'"
+  },
+  "green": {
+    "run": 24,
+    "passed": 24,
+    "failed": 0,
+    "seconds": 0.042
+  },
+  "scope": "real six overlay bodies and exact unchanged router source; synthetic one-card base distractor, contracts and capability observations",
+  "package_sha256": "8de31842810ccb9f53de15d2a5c86cdd259a51a585daa9e87de60247a0e4f6b5",
+  "readback": {
+    "primary_blob_matches": 8,
+    "compatibility_manifest": "same fields, reordered by host",
+    "base_ids": 160,
+    "base_families": 16,
+    "total_files": 37
+  },
+  "not_run": [
+    "full 160-card local regression suite",
+    "Windows retest",
+    "fresh-chat controlled model trial",
+    "independent review"
+  ],
+  "tests": [
+    "test_acceptance_all_obligations",
+    "test_all_six_overlay_bodies",
+    "test_approval_and_budget_unchanged",
+    "test_base_output_compatibility",
+    "test_body_terms_are_searchable",
+    "test_exact_overlay_reads_only_needed_shard",
+    "test_existing_base_card",
+    "test_invalid_overlay_phase_rejected",
+    "test_mixed_and_duplicate_ids",
+    "test_modified_snapshot_rejected",
+    "test_no_match",
+    "test_offline_shortlist_en",
+    "test_offline_shortlist_ro",
+    "test_output_isolated_from_contract",
+    "test_overlay_source_path_rejected",
+    "test_owner_change_requires_approval",
+    "test_phase_specific_overlay",
+    "test_real_router_review_hold",
+    "test_reselection_keeps_owner_lock",
+    "test_shared_breadth_limit",
+    "test_shortlist_limit",
+    "test_unindexed_body_rejected",
+    "test_unknown_overlay",
+    "test_untrusted_report_cannot_select"
+  ]
+}
