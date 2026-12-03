@@ -20,10 +20,12 @@ ADAPTED={'ADOPT_DISTINCT_STEP','MERGE_DISTINCT_STEP'}
 NEW={r['mapping'] for r in REVIEW['records'] if r['decision'] in ADAPTED}
 FOLLOWUP=json.loads((AOA/'AUTHORING_ENGINEERING_REVIEW.json').read_text(encoding='utf-8'))
 FOLLOWUP_IDS={r['mapping'] for r in FOLLOWUP['records'] if r['decision'] in ADAPTED}
+PROVIDERS=json.loads((AOA/'PORTABLE_SYSTEMS_REVIEW.json').read_text(encoding='utf-8'))
+PROVIDER_IDS={r['mapping'] for r in PROVIDERS['records'] if r['decision'] in ADAPTED}
 class ArsenalExpansion(unittest.TestCase):
     def test_inventory(self):
         c=load_overlays()
-        self.assertEqual(len(c),35+len(FOLLOWUP_IDS))
+        self.assertEqual(len(c),35+len(FOLLOWUP_IDS)+len(PROVIDER_IDS))
         self.assertEqual(len(NEW),24)
         self.assertEqual(len(REVIEW['records']),62)
         self.assertEqual(len({r['id'] for r in REVIEW['records']}),62)
@@ -77,7 +79,7 @@ class ArsenalExpansion(unittest.TestCase):
         with self.assertRaises(ValueError):select(ids[:7],limit=6)
     def test_new_ids_are_disjoint_from_old(self):
         old={'aoa/checkpoint-provenance','aoa/shared-premise','aoa/check-coverage','aoa/lesson-conflict','aoa/debt-followthrough','aoa/evaluation-contract','aoa/test-value','aoa/developer-journey','aoa/shared-code-proof','aoa/runaway-prevention','aoa/question-economy'}
-        self.assertTrue(old.isdisjoint(NEW));self.assertTrue((old|NEW).isdisjoint(FOLLOWUP_IDS));self.assertEqual(set(load_overlays()),old|NEW|FOLLOWUP_IDS)
+        self.assertTrue(old.isdisjoint(NEW));self.assertTrue((old|NEW).isdisjoint(FOLLOWUP_IDS));self.assertTrue((old|NEW|FOLLOWUP_IDS).isdisjoint(PROVIDER_IDS));self.assertEqual(set(load_overlays()),old|NEW|FOLLOWUP_IDS|PROVIDER_IDS)
     def test_no_upstream_runtime_content(self):
         for id in NEW:
             c=select([id])[0];body=c['method']+' '+c['output']

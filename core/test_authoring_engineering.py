@@ -19,7 +19,10 @@ class AuthoringEngineering(unittest.TestCase):
         self.assertEqual(len({r['id'] for r in rows}),57)
         self.assertEqual(Counter(r['provider'] for r in rows),{'anthropics/skills':18,'openai/skills':39})
         self.assertEqual(Counter(r['decision'] for r in rows),REVIEW['counts'])
-        self.assertEqual(len(NEW),26);self.assertEqual(len(load_overlays()),61)
+        self.assertEqual(len(NEW),26)
+        provider_rows=json.loads((ROOT/'PORTABLE_SYSTEMS_REVIEW.json').read_text(encoding='utf-8'))['records']
+        provider_ids={r['mapping'] for r in provider_rows if r['decision'] in ADAPTED}
+        self.assertEqual(len(load_overlays()),61+len(provider_ids));self.assertTrue(NEW.isdisjoint(provider_ids))
         self.assertTrue(NEW<=set(load_overlays()))
     def test_source_pins(self):
         pins={'anthropics/skills':'2c5958ecac7cee2b583967a2c4981d0f4a75c579','openai/skills':'49f948faa9258a0c61caceaf225e179651397431'}

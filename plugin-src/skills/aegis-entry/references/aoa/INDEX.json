@@ -1268,6 +1268,235 @@
         "lansare Windows"
       ],
       "source": "PORTABLE_ENGINEERING_METHODS.md"
+    },
+    {
+      "id": "aoa/native-host-handoff",
+      "title": "Native host handoff",
+      "trigger": "native host embedded feature reopen release",
+      "owners": [
+        "platform/native-abi",
+        "platform/android-lifecycle"
+      ],
+      "phases": [
+        "pre",
+        "accept"
+      ],
+      "aliases": [
+        "native host embedded feature reopen release",
+        "AAR XCFramework existing host",
+        "integrare modul nativ"
+      ],
+      "source": "PORTABLE_SYSTEMS_METHODS.md"
+    },
+    {
+      "id": "aoa/update-eligibility-matrix",
+      "title": "Installed-runtime update eligibility",
+      "trigger": "OTA runtime compatibility channel branch",
+      "owners": [
+        "platform/app-update",
+        "architecture/version-negotiation"
+      ],
+      "phases": [
+        "pre",
+        "accept"
+      ],
+      "aliases": [
+        "OTA runtime compatibility channel branch",
+        "installed native runtime eligibility",
+        "actualizare pachet instalat"
+      ],
+      "source": "PORTABLE_SYSTEMS_METHODS.md"
+    },
+    {
+      "id": "aoa/stale-content-recovery",
+      "title": "Stale content and draft recovery",
+      "trigger": "stale content refresh error retained draft",
+      "owners": [
+        "ux/error-prevention",
+        "data/offline-sync"
+      ],
+      "phases": [
+        "pre",
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "stale content refresh error retained draft",
+        "hydration empty loading",
+        "continut vechi eroare"
+      ],
+      "source": "PORTABLE_SYSTEMS_METHODS.md"
+    },
+    {
+      "id": "aoa/embedded-bridge-contract",
+      "title": "Embedded web/native bridge lifecycle",
+      "trigger": "embedded webview bridge serializable payload",
+      "owners": [
+        "architecture/interface-contract",
+        "security/trust-boundary"
+      ],
+      "phases": [
+        "pre",
+        "accept"
+      ],
+      "aliases": [
+        "embedded webview bridge serializable payload",
+        "native async callback teardown",
+        "contract pod web nativ"
+      ],
+      "source": "PORTABLE_SYSTEMS_METHODS.md"
+    },
+    {
+      "id": "aoa/shard-atomicity",
+      "title": "Partition-aware atomicity audit",
+      "trigger": "cross shard invariant hot partition",
+      "owners": [
+        "architecture/state-ownership",
+        "reliability/concurrent-writers"
+      ],
+      "phases": [
+        "pre",
+        "accept"
+      ],
+      "aliases": [
+        "cross shard invariant hot partition",
+        "multi key slot colocation",
+        "atomicitate intre partitii"
+      ],
+      "source": "PORTABLE_SYSTEMS_METHODS.md"
+    },
+    {
+      "id": "aoa/connection-load-envelope",
+      "title": "Client connection-load envelope",
+      "trigger": "connection pooling pipeline socket budget",
+      "owners": [
+        "cloud/capacity-planning",
+        "reliability/backpressure"
+      ],
+      "phases": [
+        "pre",
+        "accept"
+      ],
+      "aliases": [
+        "connection pooling pipeline socket budget",
+        "connection fanout bounded roundtrip",
+        "buget conexiuni backend"
+      ],
+      "source": "PORTABLE_SYSTEMS_METHODS.md"
+    },
+    {
+      "id": "aoa/turn-trace-receipt",
+      "title": "Turn-level retrieval evidence",
+      "trigger": "turn trace retrieved used context",
+      "owners": [
+        "reliability/observability-signal",
+        "ai/retrieval-ranking"
+      ],
+      "phases": [
+        "pre",
+        "accept"
+      ],
+      "aliases": [
+        "turn trace retrieved used context",
+        "trace continuity worker hop",
+        "dovada context recuperat folosit"
+      ],
+      "source": "PORTABLE_SYSTEMS_METHODS.md"
+    },
+    {
+      "id": "aoa/migration-environment-proof",
+      "title": "Migration environment fidelity",
+      "trigger": "schema migration isolated rehearsal environment",
+      "owners": [
+        "data/schema-migration",
+        "platform/fixture-isolation"
+      ],
+      "phases": [
+        "pre",
+        "accept"
+      ],
+      "aliases": [
+        "schema migration isolated rehearsal environment",
+        "schema only masked representative dataset",
+        "repetitie migrare date mascate"
+      ],
+      "source": "PORTABLE_SYSTEMS_METHODS.md"
+    },
+    {
+      "id": "aoa/artifact-record-pairing",
+      "title": "Object and record lifecycle pairing",
+      "trigger": "object storage database pairing orphan reference",
+      "owners": [
+        "data/provenance-bundle",
+        "reliability/crash-boundaries"
+      ],
+      "phases": [
+        "pre",
+        "accept"
+      ],
+      "aliases": [
+        "object storage database pairing orphan reference",
+        "artifact key metadata scoped restore",
+        "obiect stocare rand recuperare"
+      ],
+      "source": "PORTABLE_SYSTEMS_METHODS.md"
+    },
+    {
+      "id": "aoa/subscription-session-fence",
+      "title": "Subscription session fence",
+      "trigger": "subscription renewal session fence",
+      "owners": [
+        "security/authorization-consistency",
+        "architecture/state-ownership"
+      ],
+      "phases": [
+        "pre",
+        "accept"
+      ],
+      "aliases": [
+        "subscription renewal session fence",
+        "live query logout stale rows",
+        "abonare sesiune revocare"
+      ],
+      "source": "PORTABLE_SYSTEMS_METHODS.md"
+    },
+    {
+      "id": "aoa/federation-composition-gate",
+      "title": "Composed schema ownership gate",
+      "trigger": "federation composed schema entity ownership",
+      "owners": [
+        "integrations/graphql-evolution",
+        "architecture/state-ownership"
+      ],
+      "phases": [
+        "pre",
+        "accept"
+      ],
+      "aliases": [
+        "federation composed schema entity ownership",
+        "graph subgraph dependency composition",
+        "schema federata contract"
+      ],
+      "source": "PORTABLE_SYSTEMS_METHODS.md"
+    },
+    {
+      "id": "aoa/operation-field-budget",
+      "title": "Operation field and data budget",
+      "trigger": "graphql named operation field budget",
+      "owners": [
+        "integrations/graphql-evolution",
+        "data/data-minimization"
+      ],
+      "phases": [
+        "pre",
+        "accept"
+      ],
+      "aliases": [
+        "graphql named operation field budget",
+        "payload selection query variables",
+        "date minime operatie"
+      ],
+      "source": "PORTABLE_SYSTEMS_METHODS.md"
     }
   ]
 }

@@ -6,11 +6,11 @@
   "counts": {
     "PRIOR_AEGIS_008_ROLE_MAPPING": 14,
     "HOLD_EXTERNAL_RUNTIME_OR_TEAM": 5,
-    "HOLD_EXTERNAL_OR_HOST_RUNTIME": 30,
-    "ADAPTED_GUIDED_OFFLINE": 74,
-    "RETAIN_EXISTING_SCOPED_OVERLAP": 23,
+    "HOLD_EXTERNAL_OR_HOST_RUNTIME": 50,
+    "ADAPTED_GUIDED_OFFLINE": 90,
+    "RETAIN_EXISTING_SCOPED_OVERLAP": 46,
     "HOLD_LICENSE_UNVERIFIED": 1,
-    "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW": 432,
+    "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW": 373,
     "HOLD_HOST_HOOK_RUNTIME": 2,
     "REJECT_TEST_FIXTURE": 2,
     "PRIOR_SLUG_MATCH_NOT_EQUIVALENCE": 15
@@ -843,8 +843,8 @@
       "revision": "9dda1397730370aeb8df4ff8f2015c34c86b5003",
       "path": "skills/apollo-client",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "integrations/graphql-evolution"
     },
     {
       "id": "skill:github-skills/apollographql/skills/apollo-connectors",
@@ -854,7 +854,7 @@
       "revision": "9dda1397730370aeb8df4ff8f2015c34c86b5003",
       "path": "skills/apollo-connectors",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -865,8 +865,8 @@
       "revision": "9dda1397730370aeb8df4ff8f2015c34c86b5003",
       "path": "skills/apollo-federation",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/federation-composition-gate"
     },
     {
       "id": "skill:github-skills/apollographql/skills/apollo-ios",
@@ -876,8 +876,8 @@
       "revision": "9dda1397730370aeb8df4ff8f2015c34c86b5003",
       "path": "skills/apollo-ios",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "integrations/graphql-evolution"
     },
     {
       "id": "skill:github-skills/apollographql/skills/apollo-kotlin",
@@ -887,8 +887,8 @@
       "revision": "9dda1397730370aeb8df4ff8f2015c34c86b5003",
       "path": "skills/apollo-kotlin",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "integrations/graphql-evolution"
     },
     {
       "id": "skill:github-skills/apollographql/skills/apollo-mcp-server",
@@ -898,7 +898,7 @@
       "revision": "9dda1397730370aeb8df4ff8f2015c34c86b5003",
       "path": "skills/apollo-mcp-server",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -909,8 +909,8 @@
       "revision": "9dda1397730370aeb8df4ff8f2015c34c86b5003",
       "path": "skills/apollo-router",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/federation-composition-gate"
     },
     {
       "id": "skill:github-skills/apollographql/skills/apollo-router-plugin-creator",
@@ -920,7 +920,7 @@
       "revision": "9dda1397730370aeb8df4ff8f2015c34c86b5003",
       "path": "skills/apollo-router-plugin-creator",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -931,8 +931,8 @@
       "revision": "9dda1397730370aeb8df4ff8f2015c34c86b5003",
       "path": "skills/apollo-server",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "integrations/graphql-evolution"
     },
     {
       "id": "skill:github-skills/apollographql/skills/graphos-factory",
@@ -942,7 +942,7 @@
       "revision": "9dda1397730370aeb8df4ff8f2015c34c86b5003",
       "path": "skills/graphos-factory",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -953,8 +953,8 @@
       "revision": "9dda1397730370aeb8df4ff8f2015c34c86b5003",
       "path": "skills/graphql-operations",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/operation-field-budget"
     },
     {
       "id": "skill:github-skills/apollographql/skills/graphql-schema",
@@ -964,8 +964,8 @@
       "revision": "9dda1397730370aeb8df4ff8f2015c34c86b5003",
       "path": "skills/graphql-schema",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "integrations/graphql-evolution"
     },
     {
       "id": "skill:github-skills/apollographql/skills/rover",
@@ -975,7 +975,7 @@
       "revision": "9dda1397730370aeb8df4ff8f2015c34c86b5003",
       "path": "skills/rover",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -986,8 +986,8 @@
       "revision": "9dda1397730370aeb8df4ff8f2015c34c86b5003",
       "path": "skills/rust-best-practices",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "architecture/interface-contract"
     },
     {
       "id": "skill:github-skills/apollographql/skills/skill-creator",
@@ -997,8 +997,8 @@
       "revision": "9dda1397730370aeb8df4ff8f2015c34c86b5003",
       "path": "skills/skill-creator",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "aoa/skill-edit-ladder"
     },
     {
       "id": "skill:github-skills/auth0/agent-skills/auth0",
@@ -2174,7 +2174,7 @@
       "revision": "a9e5bd3fa00b4e61f632e43f85da73aee1942582",
       "path": "plugins/expo/skills/eas-app-stores",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -2185,7 +2185,7 @@
       "revision": "a9e5bd3fa00b4e61f632e43f85da73aee1942582",
       "path": "plugins/expo/skills/eas-hosting",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -2196,7 +2196,7 @@
       "revision": "a9e5bd3fa00b4e61f632e43f85da73aee1942582",
       "path": "plugins/expo/skills/eas-observe",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -2207,7 +2207,7 @@
       "revision": "a9e5bd3fa00b4e61f632e43f85da73aee1942582",
       "path": "plugins/expo/skills/eas-simulator",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -2218,8 +2218,8 @@
       "revision": "a9e5bd3fa00b4e61f632e43f85da73aee1942582",
       "path": "plugins/expo/skills/eas-update",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/update-eligibility-matrix"
     },
     {
       "id": "skill:github-skills/expo/skills/eas-update-insights",
@@ -2229,7 +2229,7 @@
       "revision": "a9e5bd3fa00b4e61f632e43f85da73aee1942582",
       "path": "plugins/expo/skills/eas-update-insights",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -2240,7 +2240,7 @@
       "revision": "a9e5bd3fa00b4e61f632e43f85da73aee1942582",
       "path": "plugins/expo/skills/eas-workflows",
       "declared_license": "MIT License",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -2251,8 +2251,8 @@
       "revision": "a9e5bd3fa00b4e61f632e43f85da73aee1942582",
       "path": "plugins/expo/skills/expo-animation",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "ux/motion-control"
     },
     {
       "id": "skill:github-skills/expo/skills/expo-app-clip",
@@ -2262,7 +2262,7 @@
       "revision": "a9e5bd3fa00b4e61f632e43f85da73aee1942582",
       "path": "plugins/expo/skills/expo-app-clip",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -2273,8 +2273,8 @@
       "revision": "a9e5bd3fa00b4e61f632e43f85da73aee1942582",
       "path": "plugins/expo/skills/expo-brownfield",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/native-host-handoff"
     },
     {
       "id": "skill:github-skills/expo/skills/expo-data-fetching",
@@ -2284,8 +2284,8 @@
       "revision": "a9e5bd3fa00b4e61f632e43f85da73aee1942582",
       "path": "plugins/expo/skills/expo-data-fetching",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/stale-content-recovery"
     },
     {
       "id": "skill:github-skills/expo/skills/expo-design-system",
@@ -2295,8 +2295,8 @@
       "revision": "a9e5bd3fa00b4e61f632e43f85da73aee1942582",
       "path": "plugins/expo/skills/expo-design-system",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "aoa/theme-fidelity"
     },
     {
       "id": "skill:github-skills/expo/skills/expo-dev-client",
@@ -2306,8 +2306,8 @@
       "revision": "a9e5bd3fa00b4e61f632e43f85da73aee1942582",
       "path": "plugins/expo/skills/expo-dev-client",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "platform/native-abi"
     },
     {
       "id": "skill:github-skills/expo/skills/expo-dom",
@@ -2317,8 +2317,8 @@
       "revision": "a9e5bd3fa00b4e61f632e43f85da73aee1942582",
       "path": "plugins/expo/skills/expo-dom",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/embedded-bridge-contract"
     },
     {
       "id": "skill:github-skills/expo/skills/expo-examples",
@@ -2328,8 +2328,8 @@
       "revision": "a9e5bd3fa00b4e61f632e43f85da73aee1942582",
       "path": "plugins/expo/skills/expo-examples",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "aoa/framework-pipeline"
     },
     {
       "id": "skill:github-skills/expo/skills/expo-module",
@@ -2339,8 +2339,8 @@
       "revision": "a9e5bd3fa00b4e61f632e43f85da73aee1942582",
       "path": "plugins/expo/skills/expo-module",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/native-host-handoff"
     },
     {
       "id": "skill:github-skills/expo/skills/expo-native-ui",
@@ -2350,8 +2350,8 @@
       "revision": "a9e5bd3fa00b4e61f632e43f85da73aee1942582",
       "path": "plugins/expo/skills/expo-native-ui",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "ux/touch-target"
     },
     {
       "id": "skill:github-skills/expo/skills/expo-overview",
@@ -2361,8 +2361,8 @@
       "revision": "a9e5bd3fa00b4e61f632e43f85da73aee1942582",
       "path": "plugins/expo/skills/expo-overview",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "aoa/framework-pipeline"
     },
     {
       "id": "skill:github-skills/expo/skills/expo-project-structure",
@@ -2372,8 +2372,8 @@
       "revision": "a9e5bd3fa00b4e61f632e43f85da73aee1942582",
       "path": "plugins/expo/skills/expo-project-structure",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "architecture/cohesion-boundary"
     },
     {
       "id": "skill:github-skills/expo/skills/expo-router",
@@ -2383,8 +2383,8 @@
       "revision": "a9e5bd3fa00b4e61f632e43f85da73aee1942582",
       "path": "plugins/expo/skills/expo-router",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "product/journey-friction"
     },
     {
       "id": "skill:github-skills/expo/skills/expo-ui",
@@ -2394,8 +2394,8 @@
       "revision": "a9e5bd3fa00b4e61f632e43f85da73aee1942582",
       "path": "plugins/expo/skills/expo-ui",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "ux/touch-target"
     },
     {
       "id": "skill:github-skills/expo/skills/expo-upgrade",
@@ -2405,8 +2405,8 @@
       "revision": "a9e5bd3fa00b4e61f632e43f85da73aee1942582",
       "path": "plugins/expo/skills/expo-upgrade",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "aoa/migration-surface"
     },
     {
       "id": "skill:github-skills/expo/skills/expo-web-to-native",
@@ -2416,8 +2416,8 @@
       "revision": "a9e5bd3fa00b4e61f632e43f85da73aee1942582",
       "path": "plugins/expo/skills/expo-web-to-native",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/native-host-handoff"
     },
     {
       "id": "skill:github-skills/figma/mcp-server-guide/figma-code-connect",
@@ -6244,8 +6244,8 @@
       "revision": "c466e5a986884da67c965592791884cdcbca60c8",
       "path": "skills/neon",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/migration-environment-proof"
     },
     {
       "id": "skill:github-skills/neondatabase/agent-skills/neon-ai-gateway",
@@ -6255,7 +6255,7 @@
       "revision": "c466e5a986884da67c965592791884cdcbca60c8",
       "path": "skills/neon-ai-gateway",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -6266,7 +6266,7 @@
       "revision": "c466e5a986884da67c965592791884cdcbca60c8",
       "path": "skills/neon-auth",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -6277,7 +6277,7 @@
       "revision": "c466e5a986884da67c965592791884cdcbca60c8",
       "path": "skills/neon-functions",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -6288,8 +6288,8 @@
       "revision": "c466e5a986884da67c965592791884cdcbca60c8",
       "path": "skills/neon-object-storage",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/artifact-record-pairing"
     },
     {
       "id": "skill:github-skills/neondatabase/agent-skills/neon-postgres",
@@ -6299,8 +6299,8 @@
       "revision": "c466e5a986884da67c965592791884cdcbca60c8",
       "path": "skills/neon-postgres",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/migration-environment-proof"
     },
     {
       "id": "skill:github-skills/neondatabase/agent-skills/neon-realtime",
@@ -6310,8 +6310,8 @@
       "revision": "c466e5a986884da67c965592791884cdcbca60c8",
       "path": "skills/neon-realtime",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/subscription-session-fence"
     },
     {
       "id": "skill:github-skills/netlify/context-and-tools/netlify-access-control",
@@ -7470,7 +7470,7 @@
       "revision": "74708dab4b3f81a9845803c3f642a4f7d443af69",
       "path": "skills/add-agent-memory",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -7481,7 +7481,7 @@
       "revision": "74708dab4b3f81a9845803c3f642a4f7d443af69",
       "path": "skills/add-agent-playbooks",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -7492,7 +7492,7 @@
       "revision": "74708dab4b3f81a9845803c3f642a4f7d443af69",
       "path": "skills/add-context-gateway",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -7503,8 +7503,8 @@
       "revision": "74708dab4b3f81a9845803c3f642a4f7d443af69",
       "path": "skills/add-intent-router",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "aoa/trigger-contrast"
     },
     {
       "id": "skill:github-skills/redis/agent-skills/add-lens",
@@ -7514,8 +7514,8 @@
       "revision": "74708dab4b3f81a9845803c3f642a4f7d443af69",
       "path": "skills/add-lens",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/turn-trace-receipt"
     },
     {
       "id": "skill:github-skills/redis/agent-skills/add-redis-iris",
@@ -7525,7 +7525,7 @@
       "revision": "74708dab4b3f81a9845803c3f642a4f7d443af69",
       "path": "skills/add-redis-iris",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -7536,8 +7536,8 @@
       "revision": "74708dab4b3f81a9845803c3f642a4f7d443af69",
       "path": "skills/redis-clustering",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/shard-atomicity"
     },
     {
       "id": "skill:github-skills/redis/agent-skills/redis-connections",
@@ -7547,8 +7547,8 @@
       "revision": "74708dab4b3f81a9845803c3f642a4f7d443af69",
       "path": "skills/redis-connections",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/connection-load-envelope"
     },
     {
       "id": "skill:github-skills/redis/agent-skills/redis-core",
@@ -7558,8 +7558,8 @@
       "revision": "74708dab4b3f81a9845803c3f642a4f7d443af69",
       "path": "skills/redis-core",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "architecture/state-ownership"
     },
     {
       "id": "skill:github-skills/redis/agent-skills/redis-docs-mcp",
@@ -7569,7 +7569,7 @@
       "revision": "74708dab4b3f81a9845803c3f642a4f7d443af69",
       "path": "skills/redis-docs-mcp",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -7580,8 +7580,8 @@
       "revision": "74708dab4b3f81a9845803c3f642a4f7d443af69",
       "path": "skills/redis-observability",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "reliability/observability-signal"
     },
     {
       "id": "skill:github-skills/redis/agent-skills/redis-search",
@@ -7591,8 +7591,8 @@
       "revision": "74708dab4b3f81a9845803c3f642a4f7d443af69",
       "path": "skills/redis-search",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "ai/retrieval-ranking"
     },
     {
       "id": "skill:github-skills/redis/agent-skills/redis-security",
@@ -7602,8 +7602,8 @@
       "revision": "74708dab4b3f81a9845803c3f642a4f7d443af69",
       "path": "skills/redis-security",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "security/least-privilege"
     },
     {
       "id": "skill:github-skills/redis/agent-skills/redis-semantic-cache",
@@ -7613,8 +7613,8 @@
       "revision": "74708dab4b3f81a9845803c3f642a4f7d443af69",
       "path": "skills/redis-semantic-cache",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "cloud/cache-semantics"
     },
     {
       "id": "skill:github-skills/resend/resend-skills/agent-email-inbox",

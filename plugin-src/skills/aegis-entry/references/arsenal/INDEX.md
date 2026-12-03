@@ -6,6 +6,8 @@ Select by actual project need and distinct decision/output, not by counting role
 
 The pinned Army of Agents catalog remains an external candidate index, not installed. These original workflows use the reviewed AoA methods and catalog domain map as inspiration; they do not reproduce the external skill bodies. Read the relevant official documentation before version-specific technical claims.
 
+For the 73 scoped, source-reviewed offline adaptations, use the [local overlay index](../aoa/INDEX.json).
+
 ## Creative and divergent reasoning (10) — [creative.json](creative.json)
 
 Existing owner references: superpowers/brainstorming, avengers-precision-lab/prompt-architect.
