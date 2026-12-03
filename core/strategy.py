@@ -44,7 +44,27 @@ def select_lenses(needs=()):
     return [lens for lens, triggers in LENSES.items() if requested.intersection(triggers)]
 
 
+def _route_ids(snapshot):
+    route=snapshot.get('routing',{}).get('route',{})
+    return set(route.get('assignments',{})) | set(route.get('blocked',[]))
+
+
+def _route_recheck(previous, missing):
+    # Retain the prior gate floor without exposing an executable phase prompt.
+    # A caller that checkpoints this hold can still recover on a later refresh.
+    held={'status':'ROUTING_RECHECK_REQUIRED','assurance':'GUIDED_ONLY',
+          'owner_lock':previous['owner_lock'],'locked':copy.deepcopy(previous['locked']),
+          'routing':copy.deepcopy(previous['routing']),'dropped_obligations':sorted(missing)}
+    held['contract_id']=digest(held)
+    return held
+
+
 def compile_contract(owner, report, observed, previous=None, *, needs=(), arsenal_requests=(), arsenal_limit=4):
+    return _compile_contract(owner,report,observed,previous,needs=needs,arsenal_requests=arsenal_requests,
+                             arsenal_limit=arsenal_limit,routed=False)
+
+
+def _compile_contract(owner, report, observed, previous=None, *, needs, arsenal_requests, arsenal_limit, routed):
     if not isinstance(owner,dict) or not isinstance(report,dict):
         raise ValueError('owner and report must be objects')
     for key in FIELDS:
@@ -66,6 +86,11 @@ def compile_contract(owner, report, observed, previous=None, *, needs=(), arsena
             raise ValueError('invalid previous snapshot metadata')
         if previous['owner_lock'] != lock:
             return {'status':'OWNER_CHANGE_REQUIRED','owner_lock':previous['owner_lock'],'assurance':'GUIDED_ONLY'}
+        if 'routing' in previous:
+            if previous.get('contract_id') != digest({k:v for k,v in previous.items() if k!='contract_id'}):
+                raise ValueError('invalid previous routed snapshot metadata')
+            if not routed:
+                return _route_recheck(previous,_route_ids(previous))
     observed=set(strings(observed,'observed resources'))
     rules=[{'id':'R-'+r['id'],'trigger':r['trigger'],'instruction':r['instruction'],'evidence':r['evidence'],'resource':r['resource'],'mandatory':True} for r in reqs]
     needed={r['resource'] for r in rules if r['resource']}
@@ -88,10 +113,14 @@ def compile_strategy(owner, report, observed, routing, caps, previous=None, *, n
     routing is reviewed caller input for discovery.assess excluding caps.
     No route assignment or perspective counts as executed work or independent QA.
     """
-    result=compile_contract(owner, report, observed, previous, needs=needs, arsenal_requests=arsenal_requests, arsenal_limit=arsenal_limit)
+    result=_compile_contract(owner, report, observed, previous, needs=needs, arsenal_requests=arsenal_requests, arsenal_limit=arsenal_limit,routed=True)
     if result['status']=='OWNER_CHANGE_REQUIRED': return result
     route=assess(caps=caps, **routing)
     result['routing']=route
+    if previous is not None and 'routing' in previous:
+        missing=_route_ids(previous)-_route_ids(result)
+        if missing:
+            return _route_recheck(previous,missing)
     if route['route']['blocked'] and result['status']=='READY_GUIDED': result['status']='PARTIAL_HOLD'
     result.pop('contract_id')
     result['contract_id']=digest(result)
@@ -101,6 +130,13 @@ def compile_strategy(owner, report, observed, routing, caps, previous=None, *, n
 def prompt(contract,phase, *, compact=False):
     if type(compact) is not bool: raise ValueError('invalid compact flag')
     if phase not in PHASES: raise ValueError('unknown phase')
+    if contract['status']=='ROUTING_RECHECK_REQUIRED':
+        if (contract.get('contract_id')!=digest({k:v for k,v in contract.items() if k!='contract_id'})
+                or contract.get('owner_lock')!=digest(contract['locked'])):
+            raise ValueError('invalid routed hold snapshot')
+        return {'status':contract['status'],'assurance':'GUIDED_ONLY',
+                'owner_lock':contract['owner_lock'],'dropped_obligations':copy.deepcopy(contract['dropped_obligations']),
+                'directive':'STOP affected acceptance and actions; restore the prior routed checks or reconcile with the owner.'}
     if 'rules' not in contract: return {'status':contract['status'],'directive':'STOP affected action: reconcile owner revision before proceeding.','assurance':'GUIDED_ONLY'}
     if contract.get('contract_id') != digest({k:v for k,v in contract.items() if k!='contract_id'}):
         raise ValueError('invalid contract snapshot metadata')
@@ -122,6 +158,14 @@ def prompt(contract,phase, *, compact=False):
         # The phase filter is useful for action prompts, but acceptance must see
         # every frozen requirement, including those from previous phases.
         output['acceptance_checklist']=[dict(r,availability='BLOCKED' if r['resource'] in contract['missing'] else 'AVAILABLE') for r in contract['rules']]
+        if 'routing' in contract:
+            route=contract['routing']['route']
+            routed=route['assignments']
+            output['route_evidence_checklist']=[
+                {'id':gate,'capability':routed.get(gate),
+                 'availability':'BLOCKED' if gate in route['blocked'] else 'ASSIGNED',
+                 'verification':'NOT_VERIFIED'} for gate in sorted(_route_ids(contract))]
+            output['directive']+=' Resolve each routed check with applicable evidence; an assignment is not evidence or approval.'
     if contract.get('arsenal'):
         cards=contract['arsenal']
         overlays=[c for c in cards if c.get('offline_arsenal')]

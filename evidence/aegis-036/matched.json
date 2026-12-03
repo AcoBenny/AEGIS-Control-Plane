@@ -1,0 +1,45 @@
+{
+  "cases": {
+    "android": {
+      "new_routed_rows": 6,
+      "old_routed_rows": 0,
+      "routed": 6
+    },
+    "anre_content": {
+      "new_routed_rows": 7,
+      "old_routed_rows": 0,
+      "routed": 7
+    },
+    "evaluation": {
+      "new_routed_rows": 5,
+      "old_routed_rows": 0,
+      "routed": 5
+    },
+    "external_skill": {
+      "new_routed_rows": 5,
+      "old_routed_rows": 0,
+      "routed": 5
+    },
+    "ux_design": {
+      "new_routed_rows": 7,
+      "old_routed_rows": 0,
+      "routed": 7
+    },
+    "windows": {
+      "new_routed_rows": 7,
+      "old_routed_rows": 0,
+      "routed": 7
+    }
+  },
+  "missing_runtime": "PARTIAL_HOLD",
+  "weak_resume": {
+    "after": "ROUTING_RECHECK_REQUIRED",
+    "before": "READY_GUIDED",
+    "preserved_checks": [
+      "security",
+      "supply_chain",
+      "windows_runtime"
+    ],
+    "recovery": "READY_GUIDED"
+  }
+}
