@@ -1,0 +1,12 @@
+{
+  "scope": "Deterministic prompt integration, not model performance or independent review",
+  "baseline": "67dff27a3091185fa09bacb2d2e971f82ecc2472",
+  "policy": "Same owner obligations, exact same base cards and input records in both arms. Common phase fields must match; only candidate may select the declared add-on. An unrelated control must add nothing.",
+  "cases": [
+    {"name":"ACP:evaluator disputes missing event","owner":"reasoning/construct-validity","method":"aoa/evaluator-evidence-boundary","phase":"correct","input":"A scorer marks a missed stop command; the evidence payload drops the stop event.","expected":["unobservable","same cases"]},
+    {"name":"ACP:incomplete audit history","owner":"reasoning/negative-evidence","method":"aoa/evidence-window-coverage","phase":"accept","input":"Requested 30 days but observed history has a seven-day gap; no events appear.","expected":["non-observation","unverified"]},
+    {"name":"JARVIS fixture:guarded replay","owner":"reliability/repro-environment","method":"aoa/isolated-replay-slice","phase":"execute","input":"Investigate a reproducible dispatch error with mocked writes; enclosing command includes real side effects.","expected":["smallest callable","both sides"]},
+    {"name":"JARVIS fixture:build test attribution","owner":"reliability/repro-environment","method":"aoa/flaky-test-lineage","phase":"correct","input":"A failing smoke test on the candidate appears under the same signature in a prior baseline artifact.","expected":["matching failure signature","undetermined"]},
+    {"name":"JARVIS fixture:renamed model field","owner":"operations/change-impact","method":"aoa/identity-remap-impact","phase":"pre","input":"An internal identifier used by the dashboard changes; an offline dashboard copy may still reference it.","expected":["consumer","unknown"]}
+  ]
+}

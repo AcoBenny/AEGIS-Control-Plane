@@ -6,11 +6,11 @@
   "counts": {
     "PRIOR_AEGIS_008_ROLE_MAPPING": 14,
     "HOLD_EXTERNAL_RUNTIME_OR_TEAM": 5,
-    "HOLD_EXTERNAL_OR_HOST_RUNTIME": 50,
-    "ADAPTED_GUIDED_OFFLINE": 90,
-    "RETAIN_EXISTING_SCOPED_OVERLAP": 46,
+    "HOLD_EXTERNAL_OR_HOST_RUNTIME": 58,
+    "ADAPTED_GUIDED_OFFLINE": 97,
+    "RETAIN_EXISTING_SCOPED_OVERLAP": 51,
     "HOLD_LICENSE_UNVERIFIED": 1,
-    "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW": 373,
+    "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW": 353,
     "HOLD_HOST_HOOK_RUNTIME": 2,
     "REJECT_TEST_FIXTURE": 2,
     "PRIOR_SLUG_MATCH_NOT_EQUIVALENCE": 15
@@ -1426,7 +1426,7 @@
       "revision": "8e1306ada01e08bfd16ce342ff83e9334d455a15",
       "path": "agent-observability/agent-observability-auto-experiment",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -1437,8 +1437,8 @@
       "revision": "8e1306ada01e08bfd16ce342ff83e9334d455a15",
       "path": "agent-observability/agent-observability-build-eval-from-annotations",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/evaluator-evidence-boundary"
     },
     {
       "id": "skill:github-skills/datadog-labs/agent-skills/agent-observability/agent-observability-eval-bootstrap",
@@ -1448,7 +1448,7 @@
       "revision": "8e1306ada01e08bfd16ce342ff83e9334d455a15",
       "path": "agent-observability/agent-observability-eval-bootstrap",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -1459,7 +1459,7 @@
       "revision": "8e1306ada01e08bfd16ce342ff83e9334d455a15",
       "path": "agent-observability/agent-observability-eval-pipeline",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -1470,8 +1470,8 @@
       "revision": "8e1306ada01e08bfd16ce342ff83e9334d455a15",
       "path": "agent-observability/agent-observability-experiment-analyzer",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/evaluator-evidence-boundary"
     },
     {
       "id": "skill:github-skills/datadog-labs/agent-skills/agent-observability/agent-observability-experiment-bootstrap",
@@ -1481,8 +1481,8 @@
       "revision": "8e1306ada01e08bfd16ce342ff83e9334d455a15",
       "path": "agent-observability/agent-observability-experiment-bootstrap",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "aoa/evaluation-contract"
     },
     {
       "id": "skill:github-skills/datadog-labs/agent-skills/agent-observability/agent-observability-online-experiment",
@@ -1492,7 +1492,7 @@
       "revision": "8e1306ada01e08bfd16ce342ff83e9334d455a15",
       "path": "agent-observability/agent-observability-online-experiment",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -1503,8 +1503,8 @@
       "revision": "8e1306ada01e08bfd16ce342ff83e9334d455a15",
       "path": "agent-observability/agent-observability-replay-trace",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/isolated-replay-slice"
     },
     {
       "id": "skill:github-skills/datadog-labs/agent-skills/agent-observability/agent-observability-session-classify",
@@ -1514,8 +1514,8 @@
       "revision": "8e1306ada01e08bfd16ce342ff83e9334d455a15",
       "path": "agent-observability/agent-observability-session-classify",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "aoa/turn-trace-receipt"
     },
     {
       "id": "skill:github-skills/datadog-labs/agent-skills/agent-observability/agent-observability-trace-rca",
@@ -1525,8 +1525,8 @@
       "revision": "8e1306ada01e08bfd16ce342ff83e9334d455a15",
       "path": "agent-observability/agent-observability-trace-rca",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "reasoning/competing-explanation"
     },
     {
       "id": "skill:github-skills/datadog-labs/agent-skills/dd-account-setup",
@@ -1536,7 +1536,7 @@
       "revision": "8e1306ada01e08bfd16ce342ff83e9334d455a15",
       "path": "dd-account-setup",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -1679,8 +1679,8 @@
       "revision": "8e1306ada01e08bfd16ce342ff83e9334d455a15",
       "path": "dd-apm/k8s-ssi/troubleshoot-ssi",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "reasoning/competing-explanation"
     },
     {
       "id": "skill:github-skills/datadog-labs/agent-skills/dd-apm/k8s-ssi/verify-ssi",
@@ -1745,7 +1745,7 @@
       "revision": "8e1306ada01e08bfd16ce342ff83e9334d455a15",
       "path": "dd-apm/linux-ssi/verify-ssi",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -1756,8 +1756,8 @@
       "revision": "8e1306ada01e08bfd16ce342ff83e9334d455a15",
       "path": "dd-apm/service-remapping",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/identity-remap-impact"
     },
     {
       "id": "skill:github-skills/datadog-labs/agent-skills/dd-apps/datadog-app",
@@ -1800,8 +1800,8 @@
       "revision": "8e1306ada01e08bfd16ce342ff83e9334d455a15",
       "path": "dd-audit/compliance-report",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/evidence-window-coverage"
     },
     {
       "id": "skill:github-skills/datadog-labs/agent-skills/dd-audit/cost-spike-investigation",
@@ -1811,7 +1811,7 @@
       "revision": "8e1306ada01e08bfd16ce342ff83e9334d455a15",
       "path": "dd-audit/cost-spike-investigation",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -2042,8 +2042,8 @@
       "revision": "8e1306ada01e08bfd16ce342ff83e9334d455a15",
       "path": "dd-instrument-llmo",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "aoa/turn-trace-receipt"
     },
     {
       "id": "skill:github-skills/datadog-labs/agent-skills/dd-instrument-rum",
@@ -2064,7 +2064,7 @@
       "revision": "8e1306ada01e08bfd16ce342ff83e9334d455a15",
       "path": "dd-logs",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -2152,8 +2152,8 @@
       "revision": "8e1306ada01e08bfd16ce342ff83e9334d455a15",
       "path": "dd-software-delivery/triage-flaky-test",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/flaky-test-lineage"
     },
     {
       "id": "skill:github-skills/datadog-labs/agent-skills/dd-software-delivery/unblock-pr",
@@ -2163,8 +2163,8 @@
       "revision": "8e1306ada01e08bfd16ce342ff83e9334d455a15",
       "path": "dd-software-delivery/unblock-pr",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/flaky-test-lineage"
     },
     {
       "id": "skill:github-skills/expo/skills/eas-app-stores",

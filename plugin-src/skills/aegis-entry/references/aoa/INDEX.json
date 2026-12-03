@@ -1497,6 +1497,96 @@
         "date minime operatie"
       ],
       "source": "PORTABLE_SYSTEMS_METHODS.md"
+    },
+    {
+      "id": "aoa/evaluator-evidence-boundary",
+      "title": "Evaluator evidence boundary",
+      "trigger": "judge missed evidence",
+      "owners": [
+        "reasoning/construct-validity"
+      ],
+      "phases": [
+        "pre",
+        "correct"
+      ],
+      "aliases": [
+        "judge missed evidence",
+        "annotation coverage",
+        "missing scoring field"
+      ],
+      "source": "DATADOG_METHODS.md"
+    },
+    {
+      "id": "aoa/isolated-replay-slice",
+      "title": "Isolated replay slice",
+      "trigger": "isolated branch replay",
+      "owners": [
+        "reliability/repro-environment"
+      ],
+      "phases": [
+        "pre",
+        "execute"
+      ],
+      "aliases": [
+        "isolated branch replay",
+        "replay with mocked writes",
+        "local trace replay"
+      ],
+      "source": "DATADOG_METHODS.md"
+    },
+    {
+      "id": "aoa/flaky-test-lineage",
+      "title": "Flaky test lineage",
+      "trigger": "inherited flaky test",
+      "owners": [
+        "reliability/repro-environment"
+      ],
+      "phases": [
+        "correct",
+        "accept"
+      ],
+      "aliases": [
+        "inherited flaky test",
+        "baseline signature comparison",
+        "CI retry attribution"
+      ],
+      "source": "DATADOG_METHODS.md"
+    },
+    {
+      "id": "aoa/identity-remap-impact",
+      "title": "Identifier remap impact",
+      "trigger": "identifier remap",
+      "owners": [
+        "operations/change-impact"
+      ],
+      "phases": [
+        "pre",
+        "accept"
+      ],
+      "aliases": [
+        "identifier remap",
+        "stale metric references",
+        "rename consumer impact"
+      ],
+      "source": "DATADOG_METHODS.md"
+    },
+    {
+      "id": "aoa/evidence-window-coverage",
+      "title": "Evidence window coverage",
+      "trigger": "audit retention gaps",
+      "owners": [
+        "reasoning/negative-evidence"
+      ],
+      "phases": [
+        "pre",
+        "accept"
+      ],
+      "aliases": [
+        "audit retention gaps",
+        "observation window coverage",
+        "missing event archive"
+      ],
+      "source": "DATADOG_METHODS.md"
     }
   ]
 }
