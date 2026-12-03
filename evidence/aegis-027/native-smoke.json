@@ -1,0 +1,15 @@
+{
+  "candidate_commit": "5529d560acced882c1494e4450f34990dd7f8727",
+  "plugin_version_reported": "0.2.4-rc.7",
+  "support": {
+    "account_metadata": "Private test copy rc.7 and stable 0.2.3 independently read back unchanged.",
+    "prior_payload_verification": "75 skill payloads byte-identical to the candidate package.",
+    "native_result": "Owner supplied the ChatGPT response. Content matches the smoke acceptance criteria. No independent execution trace or tool audit is present."
+  },
+  "method_reported": "security/artifact-supply-chain",
+  "scenario_checks": ["reported exact skill version", "method selected", "missing exact source hold", "unverified alias hold", "unverified grant hold", "separate reopening evidence"],
+  "assessment": "PASS_USER_REPORTED_GUIDED_ONLY",
+  "provider_actions_reported": "none",
+  "executable_validation": "NOT_RUN",
+  "promotion_decision": "not implied"
+}

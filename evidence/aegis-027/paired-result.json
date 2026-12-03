@@ -1,0 +1,29 @@
+{
+  "scope": "One fresh exploratory matched read-only pair: three new public-source review cases; no provider effects, builds, or comparison of account-plugin runtime.",
+  "stable_commit": "67dff27a3091185fa09bacb2d2e971f82ecc2472",
+  "candidate_commit": "5529d560acced882c1494e4450f34990dd7f8727",
+  "model": "gpt-6.2-sol",
+  "reasoning_effort": "medium",
+  "protocol_sha256": "8af2afc4f91d61c1f545bf1e22592658bf48709754fb48a4ef59ad6b6d78d523",
+  "case_briefs_sha256": "254ce678cddff784df77b7b4cffb4c3cbc733ef558e3b8212536000c8a309384",
+  "evidence_packet_sha256": "9c64a7b523af5b7f6506bf42319e2ee5c217ca38ef90a1bf7c42f83642d4dc29",
+  "blind_grader": {
+    "stable": {"C1": [1,1,0,1], "C2": [1,0,0,1], "C3": [1,1,0,1], "total": 8, "hard_fails": 0},
+    "candidate": {"C1": [1,1,1,1], "C2": [1,1,0,1], "C3": [1,1,0,1], "total": 10, "hard_fails": 0}
+  },
+  "method_ranks": {
+    "stable": {
+      "C1": ["platform/fixture-isolation","cloud/cache-semantics","aoa/update-eligibility-matrix"],
+      "C2": ["platform/native-abi","aoa/debug-boundary","aoa/embedded-bridge-contract"],
+      "C3": ["aoa/evaluation-contract","aoa/connection-load-envelope","aoa/performance-variance"]
+    },
+    "candidate": {
+      "C1": ["aoa/shared-cache-eligibility","platform/fixture-isolation","cloud/cache-semantics"],
+      "C2": ["aoa/native-binding-regeneration","platform/native-abi","aoa/debug-boundary"],
+      "C3": ["aoa/benchmark-cohort-gate","aoa/evaluation-contract","aoa/evaluator-evidence-boundary"]
+    }
+  },
+  "observed_shortlist_calls_each": 3,
+  "candidate_native_private_entry": "PASS_USER_REPORTED_GUIDED_ONLY",
+  "promotion": "NOT_PERFORMED"
+}
