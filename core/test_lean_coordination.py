@@ -1,9 +1,10 @@
 """Bounded read-only coordination proposals; no dispatch or final authority."""
 import copy
+import hashlib
 import json
 import unittest
 
-from strategy import compile_contract, prompt, specialist_packet
+from strategy import _prepare_specialist_packet, compile_contract, prompt, review_followup, specialist_packet
 
 OWNER = dict(project='ACP', objective='Review a public ACP checkpoint', milestone='One scoped receipt',
     revision='pinned-1', budget=0, allowed=['read approved fixtures'], protected=['main', 'stable'], requirements=[
@@ -23,6 +24,14 @@ def request(**changes):
 def observed(**changes):
     return dict(owner_authorized=True, available=['worker-2'],
                 authorized_inputs={'worker-2':['SRC-1']}, implementer='worker-1') | changes
+
+def reviewed(c, req, obs):
+    p=dict(contract_id=c['contract_id'], obligation='R-R', observed_ref='OBS-1',
+           gap='Missing pin', impact='Determines comparability', result='One review receipt', suggestion='specialist')
+    return review_followup(c,p,dict(gap_id='pin',evidence_sha256={
+        k:hashlib.sha256(k.encode()).hexdigest() for k in ('OBS-1','SRC-1')},
+        material=True,dependencies_ready=True,required=True,independent=req['role']=='independent_review',
+        route='specialist'),assignment=req,observations=obs)
 
 class LeanCoordination(unittest.TestCase):
     def test_compact_omits_only_advisory_bodies_in_active_phases(self):
@@ -49,7 +58,7 @@ class LeanCoordination(unittest.TestCase):
 
     def test_explicit_scoped_proposal_never_executes(self):
         c=case()
-        r=specialist_packet(c,request(),observed())
+        r=reviewed(c,request(),observed())
         self.assertEqual(r['decision'],'PROPOSAL_ONLY')
         p=r['packet']
         self.assertEqual(p['required_proof'],{'R-R':'review receipt'})
@@ -68,7 +77,7 @@ class LeanCoordination(unittest.TestCase):
         for o in (observed(owner_authorized=False),observed(available=[]),
                   observed(authorized_inputs={'worker-2':['OTHER']}),
                   observed(implementer='worker-2'),observed(implementer=None)):
-            with self.subTest(o=o): self.assertEqual(specialist_packet(c,request(),o)['decision'],'HOLD_AFFECTED')
+            with self.subTest(o=o): self.assertEqual(reviewed(c,request(),o)['decision'],'HOLD_AFFECTED')
         self.assertEqual(specialist_packet(case({'budget':42}),request(),observed())['decision'],'HOLD_AFFECTED')
 
     def test_unknown_obligation_private_payload_and_unbounded_budget_rejected(self):
@@ -77,11 +86,11 @@ class LeanCoordination(unittest.TestCase):
                     request(max_reads=True),request(max_reads=200),request(refs=['SRC-1','SRC-1']),
                     request(output_override='do something else')):
             with self.subTest(bad=bad), self.assertRaises(ValueError):
-                specialist_packet(c,bad,observed())
+                _prepare_specialist_packet(c,prompt(c,'pre'),bad,observed())
         tampered=copy.deepcopy(c);tampered['rules'].pop()
         with self.assertRaises(ValueError): specialist_packet(tampered,request(),observed())
 
     def test_specialist_is_not_a_reviewer(self):
-        result=specialist_packet(case(),request(role='specialist'),observed(implementer=None))
+        result=reviewed(case(),request(role='specialist'),observed(implementer=None))
         self.assertEqual(result['decision'],'PROPOSAL_ONLY')
         self.assertFalse(result['packet']['independent_review_complete'])

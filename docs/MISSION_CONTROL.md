@@ -28,6 +28,7 @@ Web-first, model-agnostic, GitHub durable source of truth. No mandatory paid API
 - AEGIS-025 candidate: advisory evidence and source-hold routing refinements from AEGIS-024; 325/325 local tests. No promotion or native account change. See docs/AEGIS-025-EVIDENCE-MATURITY.md.
 - AEGIS-028 candidate: lean direct/routed/specialist admission, compact phase context and bounded advisory review packets; 331/331 local tests. See docs/AEGIS-028-LEAN-COORDINATION.md. Still GUIDED; no native update.
 - AEGIS-030 candidate: bounded coordinator-reviewed feedback from specialist results; respects dependency order, owner authority and mandatory independent review. No worker launch or native update. See docs/AEGIS-030-COORDINATOR-FEEDBACK.md.
+- AEGIS-033 candidate: exact evidence dedup and mandatory coordinator review in the local packet CLI. Rechecks use current input fingerprints and scope. No installed plugin update. See docs/AEGIS-033-EVIDENCE-BOUND-FEEDBACK.md.
 - Draft PR #1; base main initial commit 6bc3a7de148e1827444cd88f927646951ba8c868. No merge or release.
 
 ## Next usable milestone

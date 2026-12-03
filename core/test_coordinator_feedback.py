@@ -1,4 +1,4 @@
-"""Fresh model-free cases for rc.9; not independent agent trials."""
+"""Fresh model-free cases for coordinator routing; not independent agent trials."""
 import copy
 import unittest
 
@@ -12,7 +12,7 @@ class CoordinatorFeedback(unittest.TestCase):
         self.proposal = dict(contract_id=self.contract['contract_id'], obligation='R-R',
             observed_ref='OBS-1', gap='Harness version omitted', impact='Determines comparability',
             result='Exact harness version and provenance', suggestion='specialist')
-        self.review = dict(gap_id='harness-version', observed_refs=['OBS-1'], material=True,
+        self.review = dict(gap_id='harness-version', evidence_sha256={'OBS-1':'1'*64,'SRC-1':'4'*64}, material=True,
             dependencies_ready=True, required=True, independent=False, route='direct')
 
     def check(self, expected, *, proposal=None, review=None, history=None, **kw):
@@ -38,7 +38,7 @@ class CoordinatorFeedback(unittest.TestCase):
         self.check('CHECK_DIRECT', history=held['history'])
 
     def test_requires_observation_materiality_and_scope(self):
-        self.check('HOLD_REQUIRED', review=self.review | {'observed_refs':[]})
+        self.check('HOLD_REQUIRED', review=self.review | {'evidence_sha256':{}})
         self.check('DISMISS_OPTIONAL', review=self.review | {'material':False,'required':False})
         self.check('HOLD_REQUIRED', review=self.review | {'route':'none'})
         self.check('HOLD_AFFECTED', proposal=self.proposal | {'obligation':'R-OTHER'})
@@ -52,10 +52,10 @@ class CoordinatorFeedback(unittest.TestCase):
         self.assertEqual(replay['history'], first['history'])
         second = self.check('CHECK_DIRECT', history=first['history'],
                             proposal=self.proposal | {'observed_ref':'OBS-2'},
-                            review=self.review | {'observed_refs':['OBS-2']})
+                            review=self.review | {'evidence_sha256':{'OBS-2':'2'*64}})
         self.check('HOLD_REQUIRED', history=second['history'],
                    proposal=self.proposal | {'observed_ref':'OBS-3'},
-                   review=self.review | {'observed_refs':['OBS-3']})
+                   review=self.review | {'evidence_sha256':{'OBS-3':'3'*64}})
 
     def test_independent_gate_and_permission_recheck(self):
         rev = self.review | {'route':'specialist','independent':True}
