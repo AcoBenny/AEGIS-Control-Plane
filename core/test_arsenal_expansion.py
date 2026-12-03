@@ -1,6 +1,7 @@
 """AEGIS-015 targeted checks: source disposition, local methods and real compiler integration.
 No network, no external agent or claims of semantic superiority.
 """
+from arsenal_batch import registered_batches
 import json
 from pathlib import Path
 from collections import Counter
@@ -22,13 +23,12 @@ FOLLOWUP=json.loads((AOA/'AUTHORING_ENGINEERING_REVIEW.json').read_text(encoding
 FOLLOWUP_IDS={r['mapping'] for r in FOLLOWUP['records'] if r['decision'] in ADAPTED}
 PROVIDERS=json.loads((AOA/'PORTABLE_SYSTEMS_REVIEW.json').read_text(encoding='utf-8'))
 PROVIDER_IDS={r['mapping'] for r in PROVIDERS['records'] if r['decision'] in ADAPTED}
-DATADOG_IDS={r['mapping'] for r in [row for name in ('DATADOG_REVIEW.json','DATADOG_CLOSURE_REVIEW.json') for row in json.loads((AOA/name).read_text(encoding='utf-8'))['records']] if r['decision'] in ADAPTED}
-AZURE_IDS={r['mapping'] for r in json.loads((AOA/'AZURE_REVIEW.json').read_text(encoding='utf-8'))['records'] if r['decision'] in ADAPTED}
+BATCH_IDS={r['mapping'] for r in registered_batches(AOA) if r['decision'] in ADAPTED}
 class ArsenalExpansion(unittest.TestCase):
     def test_inventory(self):
         c=load_overlays()
-        self.assertEqual(len(c),35+len(FOLLOWUP_IDS)+len(PROVIDER_IDS)+len(DATADOG_IDS)+len(AZURE_IDS))
-        self.assertTrue(DATADOG_IDS.isdisjoint(NEW|FOLLOWUP_IDS|PROVIDER_IDS))
+        self.assertEqual(len(c),35+len(FOLLOWUP_IDS)+len(PROVIDER_IDS)+len(BATCH_IDS))
+        self.assertTrue(BATCH_IDS.isdisjoint(NEW|FOLLOWUP_IDS|PROVIDER_IDS))
         self.assertEqual(len(NEW),24)
         self.assertEqual(len(REVIEW['records']),62)
         self.assertEqual(len({r['id'] for r in REVIEW['records']}),62)
@@ -82,7 +82,7 @@ class ArsenalExpansion(unittest.TestCase):
         with self.assertRaises(ValueError):select(ids[:7],limit=6)
     def test_new_ids_are_disjoint_from_old(self):
         old={'aoa/checkpoint-provenance','aoa/shared-premise','aoa/check-coverage','aoa/lesson-conflict','aoa/debt-followthrough','aoa/evaluation-contract','aoa/test-value','aoa/developer-journey','aoa/shared-code-proof','aoa/runaway-prevention','aoa/question-economy'}
-        self.assertTrue(old.isdisjoint(NEW));self.assertTrue((old|NEW).isdisjoint(FOLLOWUP_IDS));self.assertTrue((old|NEW|FOLLOWUP_IDS).isdisjoint(PROVIDER_IDS));self.assertTrue((old|NEW|FOLLOWUP_IDS|PROVIDER_IDS).isdisjoint(DATADOG_IDS));self.assertTrue((old|NEW|FOLLOWUP_IDS|PROVIDER_IDS|DATADOG_IDS).isdisjoint(AZURE_IDS));self.assertEqual(set(load_overlays()),old|NEW|FOLLOWUP_IDS|PROVIDER_IDS|DATADOG_IDS|AZURE_IDS)
+        self.assertTrue(old.isdisjoint(NEW));self.assertTrue((old|NEW).isdisjoint(FOLLOWUP_IDS));self.assertTrue((old|NEW|FOLLOWUP_IDS).isdisjoint(PROVIDER_IDS));self.assertTrue((old|NEW|FOLLOWUP_IDS|PROVIDER_IDS).isdisjoint(BATCH_IDS));self.assertEqual(set(load_overlays()),old|NEW|FOLLOWUP_IDS|PROVIDER_IDS|BATCH_IDS)
     def test_no_upstream_runtime_content(self):
         for id in NEW:
             c=select([id])[0];body=c['method']+' '+c['output']

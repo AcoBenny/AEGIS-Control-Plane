@@ -1,0 +1,20 @@
+{
+  "scope": "One local warm-cache mechanical sample; old-style reference issues rev-parse and show per file. Not a benchmark of review time or model performance.",
+  "items": 95,
+  "timing": {
+    "batch": {
+      "subprocesses": 3,
+      "elapsed_seconds": 0.0175
+    },
+    "per_file": {
+      "subprocesses": 190,
+      "elapsed_seconds": 0.337
+    }
+  },
+  "review_reproduced": true,
+  "exact_metadata_agreement": true,
+  "duplicate_hints": 38,
+  "audit_records": 12,
+  "audit_disposition_changes": 0,
+  "audit_refinements": 1
+}

@@ -1,4 +1,5 @@
 """Azure accession and ACP-only compiler checks."""
+from arsenal_batch import registered_batches
 import json
 import unittest
 from collections import Counter
@@ -44,7 +45,7 @@ class AzureIntake(unittest.TestCase):
         self.assertEqual(Counter(e['decision'] for e in rows),review['counts'])
         matched = {e['id']:e for e in ledger['records'] if e['repo']=='microsoft/azure-skills'}
         self.assertEqual(set(matched),ids)
-        self.assertEqual(sum(r['status'].startswith('PENDING') for r in ledger['records']),270)
+        self.assertEqual(sum(r['status'].startswith('PENDING') for r in ledger['records']) + len(registered_batches(AOA, after='AZURE_REVIEW.json')),270)
         self.assertEqual({e['mapping'] for e in rows if e['decision'] in ADAPTED},{x[0] for x in CASES})
         for row in rows:
             self.assertEqual(row['revision'],'299b16bf063bdf37c783e08bcae27ca57fface38')

@@ -6,11 +6,11 @@
   "counts": {
     "PRIOR_AEGIS_008_ROLE_MAPPING": 14,
     "HOLD_EXTERNAL_RUNTIME_OR_TEAM": 5,
-    "HOLD_EXTERNAL_OR_HOST_RUNTIME": 105,
-    "ADAPTED_GUIDED_OFFLINE": 112,
-    "RETAIN_EXISTING_SCOPED_OVERLAP": 72,
+    "HOLD_EXTERNAL_OR_HOST_RUNTIME": 162,
+    "ADAPTED_GUIDED_OFFLINE": 122,
+    "RETAIN_EXISTING_SCOPED_OVERLAP": 100,
     "HOLD_LICENSE_UNVERIFIED": 1,
-    "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW": 270,
+    "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW": 175,
     "HOLD_HOST_HOOK_RUNTIME": 2,
     "REJECT_TEST_FIXTURE": 2,
     "PRIOR_SLUG_MATCH_NOT_EQUIVALENCE": 15
@@ -4539,7 +4539,7 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/gws-admin-reports",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -4550,7 +4550,7 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/gws-calendar",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -4561,8 +4561,8 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/gws-calendar-agenda",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "integrations/workspace-access"
     },
     {
       "id": "skill:github-skills/googleworkspace/cli/gws-calendar-insert",
@@ -4572,7 +4572,7 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/gws-calendar-insert",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -4583,7 +4583,7 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/gws-chat",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -4594,7 +4594,7 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/gws-chat-send",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -4605,7 +4605,7 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/gws-classroom",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -4616,7 +4616,7 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/gws-docs",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -4627,7 +4627,7 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/gws-docs-write",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -4638,7 +4638,7 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/gws-drive",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -4649,7 +4649,7 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/gws-drive-upload",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -4660,7 +4660,7 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/gws-events",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -4671,8 +4671,8 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/gws-events-renew",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "aoa/subscription-session-fence"
     },
     {
       "id": "skill:github-skills/googleworkspace/cli/gws-events-subscribe",
@@ -4682,8 +4682,8 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/gws-events-subscribe",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "aoa/subscription-session-fence"
     },
     {
       "id": "skill:github-skills/googleworkspace/cli/gws-forms",
@@ -4693,7 +4693,7 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/gws-forms",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -4704,7 +4704,7 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/gws-gmail",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -4715,8 +4715,8 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/gws-gmail-forward",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/outbound-audience-delta"
     },
     {
       "id": "skill:github-skills/googleworkspace/cli/gws-gmail-read",
@@ -4726,8 +4726,8 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/gws-gmail-read",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "data/data-minimization"
     },
     {
       "id": "skill:github-skills/googleworkspace/cli/gws-gmail-reply",
@@ -4737,7 +4737,7 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/gws-gmail-reply",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -4748,8 +4748,8 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/gws-gmail-reply-all",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/outbound-audience-delta"
     },
     {
       "id": "skill:github-skills/googleworkspace/cli/gws-gmail-send",
@@ -4759,7 +4759,7 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/gws-gmail-send",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -4770,8 +4770,8 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/gws-gmail-triage",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "data/data-minimization"
     },
     {
       "id": "skill:github-skills/googleworkspace/cli/gws-gmail-watch",
@@ -4781,8 +4781,8 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/gws-gmail-watch",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "aoa/subscription-session-fence"
     },
     {
       "id": "skill:github-skills/googleworkspace/cli/gws-keep",
@@ -4792,7 +4792,7 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/gws-keep",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -4803,7 +4803,7 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/gws-meet",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -4814,7 +4814,7 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/gws-modelarmor",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -4825,7 +4825,7 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/gws-modelarmor-create-template",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -4836,7 +4836,7 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/gws-modelarmor-sanitize-prompt",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -4847,7 +4847,7 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/gws-modelarmor-sanitize-response",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -4858,7 +4858,7 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/gws-people",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -4869,7 +4869,7 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/gws-script",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -4880,7 +4880,7 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/gws-script-push",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -4891,8 +4891,8 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/gws-shared",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "integrations/pagination-consistency"
     },
     {
       "id": "skill:github-skills/googleworkspace/cli/gws-sheets",
@@ -4902,7 +4902,7 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/gws-sheets",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -4913,7 +4913,7 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/gws-sheets-append",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -4924,8 +4924,8 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/gws-sheets-read",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "integrations/pagination-consistency"
     },
     {
       "id": "skill:github-skills/googleworkspace/cli/gws-slides",
@@ -4935,7 +4935,7 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/gws-slides",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -4946,7 +4946,7 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/gws-tasks",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -4957,8 +4957,8 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/gws-workflow",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "operations/knowledge-handoff"
     },
     {
       "id": "skill:github-skills/googleworkspace/cli/gws-workflow-email-to-task",
@@ -4968,8 +4968,8 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/gws-workflow-email-to-task",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/derived-context-transfer"
     },
     {
       "id": "skill:github-skills/googleworkspace/cli/gws-workflow-file-announce",
@@ -4979,7 +4979,7 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/gws-workflow-file-announce",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -4990,8 +4990,8 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/gws-workflow-meeting-prep",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "data/data-minimization"
     },
     {
       "id": "skill:github-skills/googleworkspace/cli/gws-workflow-standup-report",
@@ -5001,8 +5001,8 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/gws-workflow-standup-report",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "operations/knowledge-handoff"
     },
     {
       "id": "skill:github-skills/googleworkspace/cli/gws-workflow-weekly-digest",
@@ -5012,8 +5012,8 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/gws-workflow-weekly-digest",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "operations/knowledge-handoff"
     },
     {
       "id": "skill:github-skills/googleworkspace/cli/persona-content-creator",
@@ -5023,8 +5023,8 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/persona-content-creator",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "integrations/design-handoff"
     },
     {
       "id": "skill:github-skills/googleworkspace/cli/persona-customer-support",
@@ -5034,8 +5034,8 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/persona-customer-support",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "operations/queue-value"
     },
     {
       "id": "skill:github-skills/googleworkspace/cli/persona-event-coordinator",
@@ -5045,8 +5045,8 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/persona-event-coordinator",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "integrations/workspace-access"
     },
     {
       "id": "skill:github-skills/googleworkspace/cli/persona-exec-assistant",
@@ -5056,8 +5056,8 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/persona-exec-assistant",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "integrations/workspace-access"
     },
     {
       "id": "skill:github-skills/googleworkspace/cli/persona-hr-coordinator",
@@ -5067,8 +5067,8 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/persona-hr-coordinator",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "data/data-minimization"
     },
     {
       "id": "skill:github-skills/googleworkspace/cli/persona-it-admin",
@@ -5078,8 +5078,8 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/persona-it-admin",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "security/least-privilege"
     },
     {
       "id": "skill:github-skills/googleworkspace/cli/persona-project-manager",
@@ -5089,8 +5089,8 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/persona-project-manager",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "operations/knowledge-handoff"
     },
     {
       "id": "skill:github-skills/googleworkspace/cli/persona-researcher",
@@ -5100,8 +5100,8 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/persona-researcher",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "data/provenance-bundle"
     },
     {
       "id": "skill:github-skills/googleworkspace/cli/persona-sales-ops",
@@ -5111,8 +5111,8 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/persona-sales-ops",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "operations/knowledge-handoff"
     },
     {
       "id": "skill:github-skills/googleworkspace/cli/persona-team-lead",
@@ -5122,8 +5122,8 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/persona-team-lead",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "operations/knowledge-handoff"
     },
     {
       "id": "skill:github-skills/googleworkspace/cli/recipe-backup-sheet-as-csv",
@@ -5133,7 +5133,7 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/recipe-backup-sheet-as-csv",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -5144,8 +5144,8 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/recipe-batch-invite-to-event",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/row-to-effect-reconciliation"
     },
     {
       "id": "skill:github-skills/googleworkspace/cli/recipe-block-focus-time",
@@ -5155,7 +5155,7 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/recipe-block-focus-time",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -5166,7 +5166,7 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/recipe-bulk-download-folder",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -5177,7 +5177,7 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/recipe-collect-form-responses",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -5188,8 +5188,8 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/recipe-compare-sheet-tabs",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "data/semantic-conflict"
     },
     {
       "id": "skill:github-skills/googleworkspace/cli/recipe-copy-sheet-for-new-month",
@@ -5199,7 +5199,7 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/recipe-copy-sheet-for-new-month",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -5210,7 +5210,7 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/recipe-create-classroom-course",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -5221,7 +5221,7 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/recipe-create-doc-from-template",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -5232,8 +5232,8 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/recipe-create-events-from-sheet",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/row-to-effect-reconciliation"
     },
     {
       "id": "skill:github-skills/googleworkspace/cli/recipe-create-expense-tracker",
@@ -5243,7 +5243,7 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/recipe-create-expense-tracker",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -5254,7 +5254,7 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/recipe-create-feedback-form",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -5265,7 +5265,7 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/recipe-create-gmail-filter",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -5276,7 +5276,7 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/recipe-create-meet-space",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -5287,7 +5287,7 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/recipe-create-presentation",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -5298,7 +5298,7 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/recipe-create-shared-drive",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -5309,7 +5309,7 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/recipe-create-task-list",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -5320,7 +5320,7 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/recipe-create-vacation-responder",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -5331,7 +5331,7 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/recipe-draft-email-from-doc",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -5342,8 +5342,8 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/recipe-email-drive-link",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/access-notice-separation"
     },
     {
       "id": "skill:github-skills/googleworkspace/cli/recipe-find-free-time",
@@ -5353,8 +5353,8 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/recipe-find-free-time",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "integrations/workspace-access"
     },
     {
       "id": "skill:github-skills/googleworkspace/cli/recipe-find-large-files",
@@ -5364,8 +5364,8 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/recipe-find-large-files",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "integrations/pagination-consistency"
     },
     {
       "id": "skill:github-skills/googleworkspace/cli/recipe-forward-labeled-emails",
@@ -5375,7 +5375,7 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/recipe-forward-labeled-emails",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -5386,7 +5386,7 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/recipe-generate-report-from-sheet",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -5397,7 +5397,7 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/recipe-label-and-archive-emails",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -5408,7 +5408,7 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/recipe-log-deal-update",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -5419,7 +5419,7 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/recipe-organize-drive-folder",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -5430,7 +5430,7 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/recipe-plan-weekly-schedule",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -5441,7 +5441,7 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/recipe-post-mortem-setup",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -5452,7 +5452,7 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/recipe-reschedule-meeting",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -5463,8 +5463,8 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/recipe-review-meet-participants",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "integrations/workspace-access"
     },
     {
       "id": "skill:github-skills/googleworkspace/cli/recipe-review-overdue-tasks",
@@ -5474,8 +5474,8 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/recipe-review-overdue-tasks",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "operations/queue-value"
     },
     {
       "id": "skill:github-skills/googleworkspace/cli/recipe-save-email-attachments",
@@ -5485,8 +5485,8 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/recipe-save-email-attachments",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/derived-context-transfer"
     },
     {
       "id": "skill:github-skills/googleworkspace/cli/recipe-save-email-to-doc",
@@ -5496,8 +5496,8 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/recipe-save-email-to-doc",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/derived-context-transfer"
     },
     {
       "id": "skill:github-skills/googleworkspace/cli/recipe-schedule-recurring-event",
@@ -5507,7 +5507,7 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/recipe-schedule-recurring-event",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -5518,7 +5518,7 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/recipe-send-team-announcement",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -5529,8 +5529,8 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/recipe-share-doc-and-notify",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/access-notice-separation"
     },
     {
       "id": "skill:github-skills/googleworkspace/cli/recipe-share-event-materials",
@@ -5540,8 +5540,8 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/recipe-share-event-materials",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/access-notice-separation"
     },
     {
       "id": "skill:github-skills/googleworkspace/cli/recipe-share-folder-with-team",
@@ -5551,7 +5551,7 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/recipe-share-folder-with-team",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -5562,7 +5562,7 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/recipe-sync-contacts-to-sheet",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -5573,8 +5573,8 @@
       "revision": "cd3697e07eb520056dcf142d0c7439bbb9ba32e9",
       "path": "skills/recipe-watch-drive-changes",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "aoa/subscription-session-fence"
     },
     {
       "id": "skill:github-skills/huggingface/skills/hf-cli",

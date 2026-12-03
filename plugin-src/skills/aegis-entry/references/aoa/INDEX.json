@@ -1714,6 +1714,78 @@
         "requires redesign versus local diff"
       ],
       "source": "AZURE_METHODS.md"
+    },
+    {
+      "id": "aoa/outbound-audience-delta",
+      "title": "Freeze the actual outbound audience",
+      "trigger": "reply all recipient diff",
+      "owners": [
+        "integrations/email-delivery"
+      ],
+      "phases": [
+        "pre",
+        "accept"
+      ],
+      "aliases": [
+        "reply all recipient diff",
+        "actual outbound recipients",
+        "audience additions exclusions"
+      ],
+      "source": "WORKSPACE_METHODS.md"
+    },
+    {
+      "id": "aoa/access-notice-separation",
+      "title": "Access grant and notification are separate effects",
+      "trigger": "share grant then notify",
+      "owners": [
+        "integrations/workspace-access"
+      ],
+      "phases": [
+        "pre",
+        "accept"
+      ],
+      "aliases": [
+        "share grant then notify",
+        "permissions versus communication",
+        "artifact audience access"
+      ],
+      "source": "WORKSPACE_METHODS.md"
+    },
+    {
+      "id": "aoa/derived-context-transfer",
+      "title": "Bounded transfer of derived context",
+      "trigger": "message to task context transfer",
+      "owners": [
+        "data/data-minimization"
+      ],
+      "phases": [
+        "pre",
+        "execute"
+      ],
+      "aliases": [
+        "message to task context transfer",
+        "attachment to destination plan",
+        "minimize derived notes"
+      ],
+      "source": "WORKSPACE_METHODS.md"
+    },
+    {
+      "id": "aoa/row-to-effect-reconciliation",
+      "title": "One intended effect per reviewed input row",
+      "trigger": "sheet rows to multiple events",
+      "owners": [
+        "reliability/idempotent-effects"
+      ],
+      "phases": [
+        "pre",
+        "correct"
+      ],
+      "aliases": [
+        "sheet rows to multiple events",
+        "row-wise effect reconciliation",
+        "bulk action uncertain rows"
+      ],
+      "source": "WORKSPACE_METHODS.md"
     }
   ]
 }

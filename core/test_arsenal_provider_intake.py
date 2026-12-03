@@ -1,4 +1,5 @@
 """AEGIS-017 advisory-only intake and existing compiler integration."""
+from arsenal_batch import registered_batches
 import json
 import tempfile
 import unittest
@@ -31,10 +32,9 @@ class ProviderIntake(unittest.TestCase):
         self.assertEqual(Counter(r['decision'] for r in rows), self.review['counts'])
         ledger = json.loads((arsenal.BASE / 'evidence/aegis-010/aoa-disposition.json').read_text())
         self.assertEqual(len(ledger['records']), 598)
-        datadog_rows = [r for fn in ('DATADOG_REVIEW.json', 'DATADOG_CLOSURE_REVIEW.json')
-                        for r in json.loads((AOA / fn).read_text(encoding='utf-8'))['records']]
-        azure_rows = json.loads((AOA / 'AZURE_REVIEW.json').read_text(encoding='utf-8'))['records']
-        self.assertEqual(ledger['counts']['PENDING_SOURCE_LICENSE_OVERLAP_REVIEW'], 373 - len(datadog_rows) - len(azure_rows))
+        batch = registered_batches(AOA)
+        self.assertEqual(len({r['id'] for r in batch}),len(batch))
+        self.assertEqual(ledger['counts']['PENDING_SOURCE_LICENSE_OVERLAP_REVIEW'], 373 - len(batch))
         index = {x['id']: x for x in ledger['records']}
         overlays = arsenal.load_overlays()
         for row in rows:

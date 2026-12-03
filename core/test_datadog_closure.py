@@ -1,4 +1,5 @@
 """Datadog intake closure and ACP-only prompt integration."""
+from arsenal_batch import registered_batches
 import json
 import unittest
 from collections import Counter
@@ -54,8 +55,8 @@ class DatadogClosure(unittest.TestCase):
             if r['decision'].startswith('HOLD'):
                 self.assertIsNone(r['mapping'])
         self.assertEqual({e['mapping'] for e in new if e['decision'] in ADAPTED}, {x[0] for x in CASES})
-        azure = json.loads((AOA / 'AZURE_REVIEW.json').read_text())['records']
-        self.assertEqual(ledger['counts']['PENDING_SOURCE_LICENSE_OVERLAP_REVIEW'] + len(azure),305)
+        later = registered_batches(AOA, after='DATADOG_CLOSURE_REVIEW.json')
+        self.assertEqual(ledger['counts']['PENDING_SOURCE_LICENSE_OVERLAP_REVIEW'] + len(later),305)
 
     def test_acp_phases_only_no_new_authority(self):
         base = make_contract()
