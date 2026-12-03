@@ -54,7 +54,8 @@ class DatadogClosure(unittest.TestCase):
             if r['decision'].startswith('HOLD'):
                 self.assertIsNone(r['mapping'])
         self.assertEqual({e['mapping'] for e in new if e['decision'] in ADAPTED}, {x[0] for x in CASES})
-        self.assertEqual(ledger['counts']['PENDING_SOURCE_LICENSE_OVERLAP_REVIEW'],305)
+        azure = json.loads((AOA / 'AZURE_REVIEW.json').read_text())['records']
+        self.assertEqual(ledger['counts']['PENDING_SOURCE_LICENSE_OVERLAP_REVIEW'] + len(azure),305)
 
     def test_acp_phases_only_no_new_authority(self):
         base = make_contract()

@@ -6,11 +6,11 @@
   "counts": {
     "PRIOR_AEGIS_008_ROLE_MAPPING": 14,
     "HOLD_EXTERNAL_RUNTIME_OR_TEAM": 5,
-    "HOLD_EXTERNAL_OR_HOST_RUNTIME": 89,
-    "ADAPTED_GUIDED_OFFLINE": 105,
-    "RETAIN_EXISTING_SCOPED_OVERLAP": 60,
+    "HOLD_EXTERNAL_OR_HOST_RUNTIME": 105,
+    "ADAPTED_GUIDED_OFFLINE": 112,
+    "RETAIN_EXISTING_SCOPED_OVERLAP": 72,
     "HOLD_LICENSE_UNVERIFIED": 1,
-    "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW": 305,
+    "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW": 270,
     "HOLD_HOST_HOOK_RUNTIME": 2,
     "REJECT_TEST_FIXTURE": 2,
     "PRIOR_SLUG_MATCH_NOT_EQUIVALENCE": 15
@@ -5859,7 +5859,7 @@
       "revision": "299b16bf063bdf37c783e08bcae27ca57fface38",
       "path": "skills/airunway-aks-setup",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -5870,8 +5870,8 @@
       "revision": "299b16bf063bdf37c783e08bcae27ca57fface38",
       "path": "skills/appinsights-instrumentation",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "cloud/observability-topology"
     },
     {
       "id": "skill:github-skills/microsoft/azure-skills/azure-ai",
@@ -5881,7 +5881,7 @@
       "revision": "299b16bf063bdf37c783e08bcae27ca57fface38",
       "path": "skills/azure-ai",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -5892,7 +5892,7 @@
       "revision": "299b16bf063bdf37c783e08bcae27ca57fface38",
       "path": "skills/azure-aigateway",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -5903,8 +5903,8 @@
       "revision": "299b16bf063bdf37c783e08bcae27ca57fface38",
       "path": "skills/azure-app-onboard",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "aoa/ready-pin"
     },
     {
       "id": "skill:github-skills/microsoft/azure-skills/azure-app-onboard-prereq",
@@ -5914,8 +5914,8 @@
       "revision": "299b16bf063bdf37c783e08bcae27ca57fface38",
       "path": "skills/azure-app-onboard-prereq",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/component-readiness-matrix"
     },
     {
       "id": "skill:github-skills/microsoft/azure-skills/azure-cloud-migrate",
@@ -5925,8 +5925,8 @@
       "revision": "299b16bf063bdf37c783e08bcae27ca57fface38",
       "path": "skills/azure-cloud-migrate",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "cloud/cloud-exit"
     },
     {
       "id": "skill:github-skills/microsoft/azure-skills/azure-compliance",
@@ -5936,7 +5936,7 @@
       "revision": "299b16bf063bdf37c783e08bcae27ca57fface38",
       "path": "skills/azure-compliance",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -5947,7 +5947,7 @@
       "revision": "299b16bf063bdf37c783e08bcae27ca57fface38",
       "path": "skills/azure-compute",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -5958,8 +5958,8 @@
       "revision": "299b16bf063bdf37c783e08bcae27ca57fface38",
       "path": "skills/azure-deploy",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "aoa/ready-pin"
     },
     {
       "id": "skill:github-skills/microsoft/azure-skills/azure-diagnostics",
@@ -5969,8 +5969,8 @@
       "revision": "299b16bf063bdf37c783e08bcae27ca57fface38",
       "path": "skills/azure-diagnostics",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "aoa/signal-stage-receipt"
     },
     {
       "id": "skill:github-skills/microsoft/azure-skills/azure-enterprise-infra-planner",
@@ -5980,7 +5980,7 @@
       "revision": "299b16bf063bdf37c783e08bcae27ca57fface38",
       "path": "skills/azure-enterprise-infra-planner",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -5991,7 +5991,7 @@
       "revision": "299b16bf063bdf37c783e08bcae27ca57fface38",
       "path": "skills/azure-kubernetes",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -6002,7 +6002,7 @@
       "revision": "299b16bf063bdf37c783e08bcae27ca57fface38",
       "path": "skills/azure-kubernetes/azure-kubernetes-app-deploy",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -6013,8 +6013,8 @@
       "revision": "299b16bf063bdf37c783e08bcae27ca57fface38",
       "path": "skills/azure-kubernetes/azure-kubernetes-automatic-readiness",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/remediation-authority-split"
     },
     {
       "id": "skill:github-skills/microsoft/azure-skills/azure-kusto",
@@ -6024,8 +6024,8 @@
       "revision": "299b16bf063bdf37c783e08bcae27ca57fface38",
       "path": "skills/azure-kusto",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "aoa/typed-inventory-edges"
     },
     {
       "id": "skill:github-skills/microsoft/azure-skills/azure-messaging",
@@ -6035,8 +6035,8 @@
       "revision": "299b16bf063bdf37c783e08bcae27ca57fface38",
       "path": "skills/azure-messaging",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "integrations/api-contract-version"
     },
     {
       "id": "skill:github-skills/microsoft/azure-skills/azure-prepare",
@@ -6046,8 +6046,8 @@
       "revision": "299b16bf063bdf37c783e08bcae27ca57fface38",
       "path": "skills/azure-prepare",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "aoa/ready-pin"
     },
     {
       "id": "skill:github-skills/microsoft/azure-skills/azure-quotas",
@@ -6057,8 +6057,8 @@
       "revision": "299b16bf063bdf37c783e08bcae27ca57fface38",
       "path": "skills/azure-quotas",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/capacity-quota-fit"
     },
     {
       "id": "skill:github-skills/microsoft/azure-skills/azure-reliability",
@@ -6068,8 +6068,8 @@
       "revision": "299b16bf063bdf37c783e08bcae27ca57fface38",
       "path": "skills/azure-reliability",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "cloud/cloud-fit"
     },
     {
       "id": "skill:github-skills/microsoft/azure-skills/azure-resource-lookup",
@@ -6079,8 +6079,8 @@
       "revision": "299b16bf063bdf37c783e08bcae27ca57fface38",
       "path": "skills/azure-resource-lookup",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/typed-inventory-edges"
     },
     {
       "id": "skill:github-skills/microsoft/azure-skills/azure-resource-visualizer",
@@ -6090,8 +6090,8 @@
       "revision": "299b16bf063bdf37c783e08bcae27ca57fface38",
       "path": "skills/azure-resource-visualizer",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/typed-inventory-edges"
     },
     {
       "id": "skill:github-skills/microsoft/azure-skills/azure-storage",
@@ -6101,7 +6101,7 @@
       "revision": "299b16bf063bdf37c783e08bcae27ca57fface38",
       "path": "skills/azure-storage",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -6112,8 +6112,8 @@
       "revision": "299b16bf063bdf37c783e08bcae27ca57fface38",
       "path": "skills/azure-upgrade",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "aoa/migration-environment-proof"
     },
     {
       "id": "skill:github-skills/microsoft/azure-skills/azure-validate",
@@ -6123,8 +6123,8 @@
       "revision": "299b16bf063bdf37c783e08bcae27ca57fface38",
       "path": "skills/azure-validate",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "aoa/checker-receipt"
     },
     {
       "id": "skill:github-skills/microsoft/azure-skills/discover-azure-skills",
@@ -6134,8 +6134,8 @@
       "revision": "299b16bf063bdf37c783e08bcae27ca57fface38",
       "path": "skills/discover-azure-skills",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "platform/portability-scope"
     },
     {
       "id": "skill:github-skills/microsoft/azure-skills/entra-agent-id",
@@ -6145,7 +6145,7 @@
       "revision": "299b16bf063bdf37c783e08bcae27ca57fface38",
       "path": "skills/entra-agent-id",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -6156,7 +6156,7 @@
       "revision": "299b16bf063bdf37c783e08bcae27ca57fface38",
       "path": "skills/entra-app-registration",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -6167,7 +6167,7 @@
       "revision": "299b16bf063bdf37c783e08bcae27ca57fface38",
       "path": "skills/microsoft-foundry",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -6178,7 +6178,7 @@
       "revision": "299b16bf063bdf37c783e08bcae27ca57fface38",
       "path": "skills/microsoft-foundry/finetuning",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -6189,8 +6189,8 @@
       "revision": "299b16bf063bdf37c783e08bcae27ca57fface38",
       "path": "skills/microsoft-foundry/models/deploy-model",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/capacity-quota-fit"
     },
     {
       "id": "skill:github-skills/microsoft/azure-skills/microsoft-foundry/models/deploy-model/capacity",
@@ -6200,8 +6200,8 @@
       "revision": "299b16bf063bdf37c783e08bcae27ca57fface38",
       "path": "skills/microsoft-foundry/models/deploy-model/capacity",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/capacity-quota-fit"
     },
     {
       "id": "skill:github-skills/microsoft/azure-skills/microsoft-foundry/models/deploy-model/customize",
@@ -6211,7 +6211,7 @@
       "revision": "299b16bf063bdf37c783e08bcae27ca57fface38",
       "path": "skills/microsoft-foundry/models/deploy-model/customize",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -6222,7 +6222,7 @@
       "revision": "299b16bf063bdf37c783e08bcae27ca57fface38",
       "path": "skills/microsoft-foundry/models/deploy-model/preset",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -6233,7 +6233,7 @@
       "revision": "299b16bf063bdf37c783e08bcae27ca57fface38",
       "path": "skills/python-appservice-deploy",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {

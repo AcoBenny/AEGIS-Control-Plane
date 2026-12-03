@@ -23,7 +23,8 @@ class AuthoringEngineering(unittest.TestCase):
         provider_rows=json.loads((ROOT/'PORTABLE_SYSTEMS_REVIEW.json').read_text(encoding='utf-8'))['records']
         provider_ids={r['mapping'] for r in provider_rows if r['decision'] in ADAPTED}
         datadog_ids={r['mapping'] for r in [row for name in ('DATADOG_REVIEW.json','DATADOG_CLOSURE_REVIEW.json') for row in json.loads((ROOT/name).read_text(encoding='utf-8'))['records']] if r['decision'] in ADAPTED}
-        self.assertEqual(len(load_overlays()),61+len(provider_ids)+len(datadog_ids));self.assertTrue(NEW.isdisjoint(provider_ids|datadog_ids))
+        azure_ids={r['mapping'] for r in json.loads((ROOT/'AZURE_REVIEW.json').read_text(encoding='utf-8'))['records'] if r['decision'] in ADAPTED}
+        self.assertEqual(len(load_overlays()),61+len(provider_ids)+len(datadog_ids)+len(azure_ids));self.assertTrue(NEW.isdisjoint(provider_ids|datadog_ids|azure_ids))
         self.assertTrue(NEW<=set(load_overlays()))
     def test_source_pins(self):
         pins={'anthropics/skills':'2c5958ecac7cee2b583967a2c4981d0f4a75c579','openai/skills':'49f948faa9258a0c61caceaf225e179651397431'}

@@ -1642,6 +1642,78 @@
         "diagnostic asset identity mismatch"
       ],
       "source": "DATADOG_CLOSURE_METHODS.md"
+    },
+    {
+      "id": "aoa/capacity-quota-fit",
+      "title": "Offer, capacity and quota intersection",
+      "trigger": "regional capacity quota fit",
+      "owners": [
+        "cloud/capacity-planning"
+      ],
+      "phases": [
+        "pre",
+        "accept"
+      ],
+      "aliases": [
+        "regional capacity quota fit",
+        "stock availability versus allocated headroom",
+        "offer SKU version feasibility"
+      ],
+      "source": "AZURE_METHODS.md"
+    },
+    {
+      "id": "aoa/component-readiness-matrix",
+      "title": "Build, completeness and target readiness",
+      "trigger": "component deployability completeness compile",
+      "owners": [
+        "architecture/interface-contract"
+      ],
+      "phases": [
+        "pre",
+        "accept"
+      ],
+      "aliases": [
+        "component deployability completeness compile",
+        "multi-component readiness blocker",
+        "component dependency readiness"
+      ],
+      "source": "AZURE_METHODS.md"
+    },
+    {
+      "id": "aoa/typed-inventory-edges",
+      "title": "Grounded typed inventory edges",
+      "trigger": "scoped typed inventory edges",
+      "owners": [
+        "architecture/architecture-drift"
+      ],
+      "phases": [
+        "pre",
+        "execute"
+      ],
+      "aliases": [
+        "scoped typed inventory edges",
+        "resource inventory scope identity data flow",
+        "stale inventory relationship graph"
+      ],
+      "source": "AZURE_METHODS.md"
+    },
+    {
+      "id": "aoa/remediation-authority-split",
+      "title": "Constraint remediation classification",
+      "trigger": "deterministic proposed remediation versus context",
+      "owners": [
+        "operations/review-separation"
+      ],
+      "phases": [
+        "correct",
+        "accept"
+      ],
+      "aliases": [
+        "deterministic proposed remediation versus context",
+        "constraint based manifest correction",
+        "requires redesign versus local diff"
+      ],
+      "source": "AZURE_METHODS.md"
     }
   ]
 }
