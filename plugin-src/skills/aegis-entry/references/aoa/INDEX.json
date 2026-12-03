@@ -244,6 +244,497 @@
         "urmarire recomandari"
       ],
       "source": "CONTINUITY_METHODS.md"
+    },
+    {
+      "id": "aoa/phase-deliverables",
+      "title": "Phase deliverable closure",
+      "trigger": "A plan has multiple review disciplines and a final amended version",
+      "owners": [
+        "operations/responsibility-matrix",
+        "architecture/architecture-drift"
+      ],
+      "phases": [
+        "pre",
+        "accept"
+      ],
+      "aliases": [
+        "phase review checklist",
+        "conditional review",
+        "plan amended",
+        "revizuire plan pe etape"
+      ],
+      "source": "ENGINEERING_METHODS.md"
+    },
+    {
+      "id": "aoa/performance-variance",
+      "title": "Performance variation and comparison",
+      "trigger": "A speed or resource improvement is claimed from measurements",
+      "owners": [
+        "experiment/comparison-fairness",
+        "reasoning/measurement-repeatability"
+      ],
+      "phases": [
+        "pre",
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "median range performance",
+        "regression variance",
+        "benchmark viteza",
+        "dispersie masuratori"
+      ],
+      "source": "ENGINEERING_METHODS.md"
+    },
+    {
+      "id": "aoa/bounded-health-check",
+      "title": "Bounded deployment health evidence",
+      "trigger": "A deployment or candidate needs bounded post-change verification",
+      "owners": [
+        "cloud/canary-strategy",
+        "reliability/observability-signal"
+      ],
+      "phases": [
+        "pre",
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "canary health check",
+        "deployment status",
+        "baseline console errors",
+        "verificare dupa instalare"
+      ],
+      "source": "ENGINEERING_METHODS.md"
+    },
+    {
+      "id": "aoa/ready-pin",
+      "title": "Frozen candidate readiness",
+      "trigger": "Several work lanes or final artifact preparation precede acceptance",
+      "owners": [
+        "operations/review-separation",
+        "reliability/rollback-readiness"
+      ],
+      "phases": [
+        "pre",
+        "accept"
+      ],
+      "aliases": [
+        "ready receipt",
+        "frozen tree",
+        "head sha",
+        "versiune candidat",
+        "artifact gate"
+      ],
+      "source": "ENGINEERING_METHODS.md"
+    },
+    {
+      "id": "aoa/security-assurance",
+      "title": "Security finding assurance ladder",
+      "trigger": "A suspected security issue or repair needs evidence of the original boundary",
+      "owners": [
+        "security/trust-boundary",
+        "security/abuse-case",
+        "operations/review-separation"
+      ],
+      "phases": [
+        "pre",
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "security finding closure",
+        "static vs reproduction",
+        "legitimate control",
+        "dovada securitate"
+      ],
+      "source": "ENGINEERING_METHODS.md"
+    },
+    {
+      "id": "aoa/design-intent",
+      "title": "Design intent and preference provenance",
+      "trigger": "A design direction needs a stable first impression and scoped preferences",
+      "owners": [
+        "product/job-context",
+        "ux/information-hierarchy"
+      ],
+      "phases": [
+        "pre",
+        "execute"
+      ],
+      "aliases": [
+        "design direction",
+        "first impression",
+        "explicit taste",
+        "preferinte design"
+      ],
+      "source": "DESIGN_DELIVERY_METHODS.md"
+    },
+    {
+      "id": "aoa/viewport-proof",
+      "title": "Rendered layout and behavioral verification",
+      "trigger": "UI fixes or HTML need evidence across screen widths and states",
+      "owners": [
+        "ux/responsive-density",
+        "integrations/design-handoff"
+      ],
+      "phases": [
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "viewport screenshots",
+        "layout overflow",
+        "CSS behavior",
+        "responsive verificare"
+      ],
+      "source": "DESIGN_DELIVERY_METHODS.md"
+    },
+    {
+      "id": "aoa/motion-replay",
+      "title": "Deterministic animation replay",
+      "trigger": "An approved design is animated or an animation must loop cleanly",
+      "owners": [
+        "ux/motion-control",
+        "integrations/design-handoff"
+      ],
+      "phases": [
+        "pre",
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "animation loop seam",
+        "motion deterministic",
+        "still fidelity",
+        "animatie bucla"
+      ],
+      "source": "DESIGN_DELIVERY_METHODS.md"
+    },
+    {
+      "id": "aoa/variant-contrast",
+      "title": "Genuinely distinct design alternatives",
+      "trigger": "Multiple visual alternatives are requested under fixed product requirements",
+      "owners": [
+        "creative/morphological-map",
+        "ux/information-hierarchy"
+      ],
+      "phases": [
+        "pre",
+        "execute"
+      ],
+      "aliases": [
+        "design variants archetype",
+        "distinct layout",
+        "alternative vizuale",
+        "compozitie"
+      ],
+      "source": "DESIGN_DELIVERY_METHODS.md"
+    },
+    {
+      "id": "aoa/documentation-surface",
+      "title": "Documentation coverage and drift map",
+      "trigger": "A changed public interface needs aligned documentation",
+      "owners": [
+        "operations/knowledge-handoff",
+        "architecture/interface-contract"
+      ],
+      "phases": [
+        "pre",
+        "accept"
+      ],
+      "aliases": [
+        "documentation coverage",
+        "public surface change",
+        "broken links",
+        "documentatie API"
+      ],
+      "source": "DESIGN_DELIVERY_METHODS.md"
+    },
+    {
+      "id": "aoa/checker-receipt",
+      "title": "Checker result and capture integrity",
+      "trigger": "A dashboard or QA report aggregates several tool results",
+      "owners": [
+        "reliability/observability-signal",
+        "aoa/check-coverage"
+      ],
+      "phases": [
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "checker exit code",
+        "parser false green",
+        "capture failure",
+        "cod iesire test"
+      ],
+      "source": "ENGINEERING_METHODS.md"
+    },
+    {
+      "id": "aoa/branch-intent",
+      "title": "Branch intent against changed baseline",
+      "trigger": "An older patch or pull request may no longer fit the current base",
+      "owners": [
+        "operations/decision-expiry",
+        "architecture/architecture-drift"
+      ],
+      "phases": [
+        "pre",
+        "correct"
+      ],
+      "aliases": [
+        "old pull request",
+        "base moved",
+        "intent survived",
+        "branch depasit"
+      ],
+      "source": "ENGINEERING_METHODS.md"
+    },
+    {
+      "id": "aoa/temporal-preflight",
+      "title": "Implementation sequence ambiguity review",
+      "trigger": "A plan needs a usable execution sequence before work starts",
+      "owners": [
+        "product/minimum-slice",
+        "architecture/interface-contract"
+      ],
+      "phases": [
+        "pre"
+      ],
+      "aliases": [
+        "temporal interrogation",
+        "implementation sequence",
+        "ambiguity forecast",
+        "plan implementare"
+      ],
+      "source": "ENGINEERING_METHODS.md"
+    },
+    {
+      "id": "aoa/qa-surface-budget",
+      "title": "QA surface isolation and shared deadline",
+      "trigger": "Multiple browser, API, CLI or device test surfaces are requested",
+      "owners": [
+        "platform/fixture-isolation",
+        "operations/queue-value"
+      ],
+      "phases": [
+        "pre",
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "mixed QA surfaces",
+        "shared deadline",
+        "regression baseline",
+        "testare multi suprafata"
+      ],
+      "source": "ENGINEERING_METHODS.md"
+    },
+    {
+      "id": "aoa/finding-reuse",
+      "title": "Review finding identity and safe suppression",
+      "trigger": "Prior review skips or advisory findings may hide a current defect",
+      "owners": [
+        "data/entity-resolution",
+        "operations/review-separation"
+      ],
+      "phases": [
+        "pre",
+        "accept"
+      ],
+      "aliases": [
+        "finding fingerprint",
+        "prior skip",
+        "critical advisory",
+        "review dedup"
+      ],
+      "source": "ENGINEERING_METHODS.md"
+    },
+    {
+      "id": "aoa/parser-fixture",
+      "title": "Extraction fixture with meaningful assertions",
+      "trigger": "A parser or extraction skill needs more than a no-crash test",
+      "owners": [
+        "aoa/test-value",
+        "data/import-provenance"
+      ],
+      "phases": [
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "parser fixture",
+        "nonempty typed fields",
+        "extraction regression",
+        "parsare date"
+      ],
+      "source": "ENGINEERING_METHODS.md"
+    },
+    {
+      "id": "aoa/skill-edit-ladder",
+      "title": "Evidence-bound skill improvement",
+      "trigger": "PPE or a skill author considers adding another permanent instruction",
+      "owners": [
+        "reasoning/precommit-evaluation",
+        "aoa/evaluation-contract"
+      ],
+      "phases": [
+        "pre",
+        "correct",
+        "accept"
+      ],
+      "aliases": [
+        "prompt rule evidence",
+        "skill edit ladder",
+        "context budget",
+        "optimizare skill"
+      ],
+      "source": "ENGINEERING_METHODS.md"
+    },
+    {
+      "id": "aoa/debug-boundary",
+      "title": "Debug instrumentation and release isolation",
+      "trigger": "Generated debug instrumentation must be changed or excluded from release",
+      "owners": [
+        "platform/toolchain-pin",
+        "security/artifact-supply-chain"
+      ],
+      "phases": [
+        "pre",
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "debug bridge",
+        "release symbols",
+        "generated accessor schema",
+        "instrumentare debug"
+      ],
+      "source": "ENGINEERING_METHODS.md"
+    },
+    {
+      "id": "aoa/device-state-replay",
+      "title": "Device bug state reproduction",
+      "trigger": "A mobile UI or application-state defect must survive rebuild verification",
+      "owners": [
+        "platform/android-lifecycle",
+        "reliability/crash-boundaries"
+      ],
+      "phases": [
+        "pre",
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "device snapshot",
+        "replay mobile state",
+        "real device regression",
+        "stare aplicatie"
+      ],
+      "source": "DESIGN_DELIVERY_METHODS.md"
+    },
+    {
+      "id": "aoa/index-health",
+      "title": "Scoped index health before rebuilding",
+      "trigger": "Memory or code retrieval unexpectedly returns no results",
+      "owners": [
+        "data/knowledge-retrieval",
+        "data/graph-identity"
+      ],
+      "phases": [
+        "pre",
+        "correct"
+      ],
+      "aliases": [
+        "index zero vs unknown",
+        "source registration",
+        "reindex",
+        "indexare memorie"
+      ],
+      "source": "ENGINEERING_METHODS.md"
+    },
+    {
+      "id": "aoa/staged-update",
+      "title": "Staged replacement and stale recovery guard",
+      "trigger": "An installer or local package update may interrupt existing work",
+      "owners": [
+        "security/update-integrity",
+        "reliability/rollback-readiness"
+      ],
+      "phases": [
+        "pre",
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "stale backup",
+        "atomic replacement",
+        "failed upgrade",
+        "actualizare rollback"
+      ],
+      "source": "ENGINEERING_METHODS.md"
+    },
+    {
+      "id": "aoa/interface-alternatives",
+      "title": "Two structurally distinct interface shapes",
+      "trigger": "A new module or public boundary may duplicate knowledge or state",
+      "owners": [
+        "architecture/cohesion-boundary",
+        "architecture/state-ownership"
+      ],
+      "phases": [
+        "pre"
+      ],
+      "aliases": [
+        "deep module",
+        "two shapes",
+        "interface depth",
+        "design twice",
+        "arhitectura alternativa"
+      ],
+      "source": "ENGINEERING_METHODS.md"
+    },
+    {
+      "id": "aoa/race-interleaving",
+      "title": "Deterministic interleaving and atomicity proof",
+      "trigger": "A concurrency or check-then-write defect is suspected",
+      "owners": [
+        "reliability/concurrent-writers",
+        "reliability/idempotent-effects"
+      ],
+      "phases": [
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "forced interleaving",
+        "check then act",
+        "atomic primitive",
+        "race condition",
+        "concurenta"
+      ],
+      "source": "ENGINEERING_METHODS.md"
+    },
+    {
+      "id": "aoa/delivery-path",
+      "title": "Usable artifact distribution path",
+      "trigger": "A proposed product produces a binary, app or standalone artifact",
+      "owners": [
+        "product/minimum-slice",
+        "platform/setup-ux"
+      ],
+      "phases": [
+        "pre",
+        "accept"
+      ],
+      "aliases": [
+        "artifact distribution",
+        "downloadable build",
+        "delivery path",
+        "livrare executabil"
+      ],
+      "source": "DESIGN_DELIVERY_METHODS.md"
     }
   ]
 }

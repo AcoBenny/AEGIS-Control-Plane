@@ -117,7 +117,7 @@ class IntakeTests(unittest.TestCase):
         ids=['aoa/checkpoint-provenance','aoa/shared-premise','aoa/check-coverage','aoa/lesson-conflict','aoa/debt-followthrough']
         cards=select(ids,limit=6);self.assertEqual([x['id'] for x in cards],ids)
         self.assertTrue(all(c['mode']=='ADVISORY_ONLY' and not c['independent_review'] for c in cards))
-        self.assertEqual(len(load_overlays()),11)
+        self.assertTrue(set(ids + ['aoa/evaluation-contract','aoa/test-value','aoa/developer-journey','aoa/shared-code-proof','aoa/runaway-prevention','aoa/question-economy']) <= set(load_overlays()))
     def test_new_phase_integration(self):
         c=make_contract(arsenal_requests=['aoa/checkpoint-provenance','aoa/check-coverage']);self.assertEqual(c['owner_lock'],make_contract()['owner_lock'])
         self.assertEqual([m['id'] for m in prompt(c,'accept')['phase_methods']],['aoa/check-coverage'])

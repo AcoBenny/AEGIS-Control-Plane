@@ -6,12 +6,15 @@
   "counts": {
     "PRIOR_AEGIS_008_ROLE_MAPPING": 14,
     "HOLD_EXTERNAL_RUNTIME_OR_TEAM": 5,
-    "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW": 550,
-    "ADAPTED_GUIDED_OFFLINE": 12,
+    "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW": 489,
+    "RETAIN_EXISTING_SCOPED_OVERLAP": 14,
+    "ADAPTED_GUIDED_OFFLINE": 43,
+    "HOLD_EXTERNAL_OR_HOST_RUNTIME": 14,
     "HOLD_HOST_HOOK_RUNTIME": 2,
+    "REJECT_TEST_FIXTURE": 2,
     "PRIOR_SLUG_MATCH_NOT_EQUIVALENCE": 15
   },
-  "note": "Development-time inventory and scoped review. Pending entries are not reviewed or usable methods; adapted entries may merge into a single method. Declared license alone is not a verified grant. No runtime catalog dependency.",
+  "note": "Development-time inventory and scoped review. Pending entries are not reviewed or usable methods; adapted entries may merge into a single method. RETAIN refers to inspected contribution scope, not whole-skill equivalence. Declared license alone is not a verified grant. No runtime catalog dependency.",
   "records": [
     {
       "id": "agent:aoa-curated/aoa-adjutant",
@@ -2848,8 +2851,17 @@
       "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
       "path": ".",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "ACP existing route compiler + ARA",
+      "review": {
+        "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
+        "blob": "19892de7007d75a9f2c11ed678f566ff6d406944",
+        "reviewed_lines": "147-200",
+        "license_blob": "35029511144443297cad2d26e4bac17d0e352f93",
+        "decision": "RETAIN_EXISTING_SCOPED_OVERLAP",
+        "reason": "One router, task-specific selection and direct response when adequate already present; no competing coordinator or telemetry.",
+        "scope": "selected workflow sections inspected; not a full upstream dependency audit; no raw execution"
+      }
     },
     {
       "id": "skill:github-skills/garrytan/gstack/autoplan",
@@ -2859,8 +2871,17 @@
       "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
       "path": "autoplan",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/phase-deliverables",
+      "review": {
+        "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
+        "blob": "5413fe13a4550c4b7fcba0b1bd26e28d33f6922c",
+        "reviewed_lines": "545-616",
+        "license_blob": "35029511144443297cad2d26e4bac17d0e352f93",
+        "decision": "ADOPT_DISTINCT_STEP",
+        "reason": "Conditional review closure, final amended-plan binding, decision ledger; no separate coordinator or reviewer fabrication.",
+        "scope": "selected workflow sections inspected; not a full upstream dependency audit; no raw execution"
+      }
     },
     {
       "id": "skill:github-skills/garrytan/gstack/benchmark",
@@ -2870,8 +2891,17 @@
       "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
       "path": "benchmark",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/performance-variance",
+      "review": {
+        "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
+        "blob": "ee09bbba430dc2ba70384a53e3aa1824b0f734f3",
+        "reviewed_lines": "290-320,356-398",
+        "license_blob": "35029511144443297cad2d26e4bac17d0e352f93",
+        "decision": "ADOPT_DISTINCT_STEP",
+        "reason": "Keep spread, missing vs zero, failed load vs slow and bottleneck evidence; no browser runtime or universal numerical thresholds.",
+        "scope": "selected workflow sections inspected; not a full upstream dependency audit; no raw execution"
+      }
     },
     {
       "id": "skill:github-skills/garrytan/gstack/benchmark-models",
@@ -2881,8 +2911,17 @@
       "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
       "path": "benchmark-models",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
+      "mapping": "Requires model-provider adapters/credentials and potential paid judge; existing PPE evaluation contract covers local matched comparison.",
+      "review": {
+        "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
+        "blob": "0f3444718616f4470ba16bac285220c879951c19",
+        "reviewed_lines": "168-234",
+        "license_blob": "35029511144443297cad2d26e4bac17d0e352f93",
+        "decision": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
+        "reason": "Requires model-provider adapters/credentials and potential paid judge; existing PPE evaluation contract covers local matched comparison.",
+        "scope": "selected workflow sections inspected; not a full upstream dependency audit; no raw execution"
+      }
     },
     {
       "id": "skill:github-skills/garrytan/gstack/browse",
@@ -2892,8 +2931,17 @@
       "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
       "path": "browse",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
+      "mapping": "External browser/agent adapter. ACP uses authorized host capability, not embedded browser or external agent.",
+      "review": {
+        "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
+        "blob": "ca934a60be64ecb8f667ffb20ccefdfcf3ec14e7",
+        "reviewed_lines": "393-411",
+        "license_blob": "35029511144443297cad2d26e4bac17d0e352f93",
+        "decision": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
+        "reason": "External browser/agent adapter. ACP uses authorized host capability, not embedded browser or external agent.",
+        "scope": "selected workflow sections inspected; not a full upstream dependency audit; no raw execution"
+      }
     },
     {
       "id": "skill:github-skills/garrytan/gstack/browser-skills/hackernews-frontpage",
@@ -2903,8 +2951,17 @@
       "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
       "path": "browser-skills/hackernews-frontpage",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/parser-fixture",
+      "review": {
+        "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
+        "blob": "aa90258f6b9332fff82ed1903f9268181d9d7873",
+        "reviewed_lines": "1-53",
+        "license_blob": "35029511144443297cad2d26e4bac17d0e352f93",
+        "decision": "MERGE_DISTINCT_STEP",
+        "reason": "Deterministic typed extraction and fixture behavior only; exclude Hacker News crawler, browser daemon and network.",
+        "scope": "selected workflow sections inspected; not a full upstream dependency audit; no raw execution"
+      }
     },
     {
       "id": "skill:github-skills/garrytan/gstack/canary",
@@ -2914,8 +2971,17 @@
       "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
       "path": "canary",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/bounded-health-check",
+      "review": {
+        "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
+        "blob": "0ef61ffd7fda4d0f9371ab46de9408d532a04542",
+        "reviewed_lines": "325-390",
+        "license_blob": "35029511144443297cad2d26e4bac17d0e352f93",
+        "decision": "ADOPT_DISTINCT_STEP",
+        "reason": "Change-relative baseline and persistent vs transient evidence; finite authorized probes only, no monitoring loop/background service.",
+        "scope": "selected workflow sections inspected; not a full upstream dependency audit; no raw execution"
+      }
     },
     {
       "id": "skill:github-skills/garrytan/gstack/captain",
@@ -2925,8 +2991,17 @@
       "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
       "path": "captain",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/ready-pin",
+      "review": {
+        "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
+        "blob": "41dd2db745fd9499d65333cfb7045207c6dde843",
+        "reviewed_lines": "167-199",
+        "license_blob": "35029511144443297cad2d26e4bac17d0e352f93",
+        "decision": "ADOPT_DISTINCT_STEP",
+        "reason": "Exact pinned readiness receipts, frozen head and unverified claims; omit merge train, paid gates and deployment authority.",
+        "scope": "selected workflow sections inspected; not a full upstream dependency audit; no raw execution"
+      }
     },
     {
       "id": "skill:github-skills/garrytan/gstack/capy/skill/gstack",
@@ -2936,8 +3011,17 @@
       "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
       "path": "capy/skill/gstack",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
+      "mapping": "Host bootstrap/installer, runtime pins and separate spawned agents; current ACP observes actual capabilities and avoids installation.",
+      "review": {
+        "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
+        "blob": "03e7fae1ebda237f1d5f99d3c68999564137e543",
+        "reviewed_lines": "7-20",
+        "license_blob": "35029511144443297cad2d26e4bac17d0e352f93",
+        "decision": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
+        "reason": "Host bootstrap/installer, runtime pins and separate spawned agents; current ACP observes actual capabilities and avoids installation.",
+        "scope": "selected workflow sections inspected; not a full upstream dependency audit; no raw execution"
+      }
     },
     {
       "id": "skill:github-skills/garrytan/gstack/careful",
@@ -2947,8 +3031,17 @@
       "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
       "path": "careful",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
+      "mapping": "Host command hook with known bypasses, already advisory scope/security in ACP; no hook imported.",
+      "review": {
+        "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
+        "blob": "bf5aaca88c8fd4d49bf30739a8639afbf6e71995",
+        "reviewed_lines": "77-104",
+        "license_blob": "35029511144443297cad2d26e4bac17d0e352f93",
+        "decision": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
+        "reason": "Host command hook with known bypasses, already advisory scope/security in ACP; no hook imported.",
+        "scope": "selected workflow sections inspected; not a full upstream dependency audit; no raw execution"
+      }
     },
     {
       "id": "skill:github-skills/garrytan/gstack/codex",
@@ -2958,8 +3051,17 @@
       "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
       "path": "codex",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
+      "mapping": "External CLI/model/auth and dispatch; no mandatory Codex or remote reviewer. Existing ARA handles unavailable tool.",
+      "review": {
+        "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
+        "blob": "8a914356d38e5efbc807f39315ae4303131c8584",
+        "reviewed_lines": "563-592",
+        "license_blob": "35029511144443297cad2d26e4bac17d0e352f93",
+        "decision": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
+        "reason": "External CLI/model/auth and dispatch; no mandatory Codex or remote reviewer. Existing ARA handles unavailable tool.",
+        "scope": "selected workflow sections inspected; not a full upstream dependency audit; no raw execution"
+      }
     },
     {
       "id": "skill:github-skills/garrytan/gstack/connect-chrome",
@@ -2970,7 +3072,13 @@
       "path": "connect-chrome",
       "declared_license": null,
       "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "mapping": null,
+      "review_attempt": {
+        "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
+        "path": "garrytan/gstack/connect-chrome/SKILL.md",
+        "reason": "Exact catalog path connect-chrome/SKILL.md returned 404 at pinned revision; no body reviewed, remains pending.",
+        "scope": "source unavailable at pinned catalog path; no method or license acceptance inferred"
+      }
     },
     {
       "id": "skill:github-skills/garrytan/gstack/context-restore",
@@ -3020,8 +3128,17 @@
       "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
       "path": "cso",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/security-assurance",
+      "review": {
+        "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
+        "blob": "ef9ef28f9c34ed3d7931e7338bc3b47dc9bb21e8",
+        "reviewed_lines": "127-151",
+        "license_blob": "35029511144443297cad2d26e4bac17d0e352f93",
+        "decision": "ADOPT_DISTINCT_STEP",
+        "reason": "Severity/support/runtime reproduction separation and unchanged legitimate control; do not import harness, paid independent review or exploit recipes.",
+        "scope": "selected workflow sections inspected; not a full upstream dependency audit; no raw execution"
+      }
     },
     {
       "id": "skill:github-skills/garrytan/gstack/design-consultation",
@@ -3031,8 +3148,17 @@
       "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
       "path": "design-consultation",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/design-intent",
+      "review": {
+        "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
+        "blob": "71ecbe7df2ff58bc2ad41cf5263e2ba6a3973588",
+        "reviewed_lines": "385-446",
+        "license_blob": "35029511144443297cad2d26e4bac17d0e352f93",
+        "decision": "ADOPT_DISTINCT_STEP",
+        "reason": "First-impression criterion and explicit feedback provenance; no numeric taste decay, private profile scans or external opinions.",
+        "scope": "selected workflow sections inspected; not a full upstream dependency audit; no raw execution"
+      }
     },
     {
       "id": "skill:github-skills/garrytan/gstack/design-html",
@@ -3042,8 +3168,17 @@
       "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
       "path": "design-html",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/viewport-proof",
+      "review": {
+        "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
+        "blob": "0eaaa3e97fd445e3645405679c4a23952f62e1ba",
+        "reviewed_lines": "475-514",
+        "license_blob": "35029511144443297cad2d26e4bac17d0e352f93",
+        "decision": "ADOPT_DISTINCT_STEP",
+        "reason": "Bounded correction and three-width observed render; no hosted renderer or external linter.",
+        "scope": "selected workflow sections inspected; not a full upstream dependency audit; no raw execution"
+      }
     },
     {
       "id": "skill:github-skills/garrytan/gstack/design-motion",
@@ -3053,8 +3188,17 @@
       "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
       "path": "design-motion",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/motion-replay",
+      "review": {
+        "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
+        "blob": "01d2938cdd167e5a3dc03ef8cc12de06b240704c",
+        "reviewed_lines": "172-237",
+        "license_blob": "35029511144443297cad2d26e4bac17d0e352f93",
+        "decision": "ADOPT_DISTINCT_STEP",
+        "reason": "Still-before-motion, fixed-clock seam/rest/overflow checks; no gstack capture/FFmpeg install or arbitrary numerical thresholds.",
+        "scope": "selected workflow sections inspected; not a full upstream dependency audit; no raw execution"
+      }
     },
     {
       "id": "skill:github-skills/garrytan/gstack/design-review",
@@ -3064,8 +3208,17 @@
       "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
       "path": "design-review",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/viewport-proof",
+      "review": {
+        "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
+        "blob": "784ec2f66aa50ba1e35d3f84366fedf908694c71",
+        "reviewed_lines": "1095-1137",
+        "license_blob": "35029511144443297cad2d26e4bac17d0e352f93",
+        "decision": "MERGE_DISTINCT_STEP",
+        "reason": "Separate visual and behavioral regression, observed vs best effort; retain ACE and no auto-revert/commit.",
+        "scope": "selected workflow sections inspected; not a full upstream dependency audit; no raw execution"
+      }
     },
     {
       "id": "skill:github-skills/garrytan/gstack/design-shotgun",
@@ -3075,8 +3228,17 @@
       "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
       "path": "design-shotgun",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/variant-contrast",
+      "review": {
+        "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
+        "blob": "e086e9bfa4b694b906c9e5eeb3b8df3817f5f1a3",
+        "reviewed_lines": "353-411",
+        "license_blob": "35029511144443297cad2d26e4bac17d0e352f93",
+        "decision": "ADOPT_DISTINCT_STEP",
+        "reason": "Variation on architecture/layout rather than cosmetic permutations under locked tokens/action; no generation credits.",
+        "scope": "selected workflow sections inspected; not a full upstream dependency audit; no raw execution"
+      }
     },
     {
       "id": "skill:github-skills/garrytan/gstack/deslop-shared-libs",
@@ -3108,8 +3270,17 @@
       "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
       "path": "diagram",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "architecture-visualizer",
+      "review": {
+        "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
+        "blob": "0a050b64761e079b1c32665d50c95de861c150e2",
+        "reviewed_lines": "167-185",
+        "license_blob": "35029511144443297cad2d26e4bac17d0e352f93",
+        "decision": "RETAIN_EXISTING_SCOPED_OVERLAP",
+        "reason": "Editable diagram deliverable and readability already owned by installed architecture visualizer; no conversion/browser pipeline adoption.",
+        "scope": "selected workflow sections inspected; not a full upstream dependency audit; no raw execution"
+      }
     },
     {
       "id": "skill:github-skills/garrytan/gstack/document-generate",
@@ -3119,8 +3290,17 @@
       "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
       "path": "document-generate",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/documentation-surface",
+      "review": {
+        "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
+        "blob": "1c0dba743046e4a1cdb6be271c6e14625752cc52",
+        "reviewed_lines": "441-485",
+        "license_blob": "35029511144443297cad2d26e4bac17d0e352f93",
+        "decision": "ADOPT_DISTINCT_STEP",
+        "reason": "Discoverability, link and exact command/example verification; no universal doc quotas or auto-commit.",
+        "scope": "selected workflow sections inspected; not a full upstream dependency audit; no raw execution"
+      }
     },
     {
       "id": "skill:github-skills/garrytan/gstack/document-release",
@@ -3130,8 +3310,17 @@
       "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
       "path": "document-release",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/documentation-surface",
+      "review": {
+        "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
+        "blob": "437e8ffe59ba3eac9c820c113147fff14436c4c2",
+        "reviewed_lines": "247-294",
+        "license_blob": "35029511144443297cad2d26e4bac17d0e352f93",
+        "decision": "MERGE_DISTINCT_STEP",
+        "reason": "Diff-to-public-surface coverage and stale diagram entities; no release or publication effects.",
+        "scope": "selected workflow sections inspected; not a full upstream dependency audit; no raw execution"
+      }
     },
     {
       "id": "skill:github-skills/garrytan/gstack/eval-plan",
@@ -3172,8 +3361,17 @@
       "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
       "path": "gstack-upgrade",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/staged-update",
+      "review": {
+        "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
+        "blob": "2a3efc40d13617479fda5fc712c49d721ee0c632",
+        "reviewed_lines": "201-237",
+        "license_blob": "35029511144443297cad2d26e4bac17d0e352f93",
+        "decision": "ADOPT_DISTINCT_STEP",
+        "reason": "Stale backup guard and staged swap/restore; no reset, clone, automatic installation or deletion.",
+        "scope": "selected workflow sections inspected; not a full upstream dependency audit; no raw execution"
+      }
     },
     {
       "id": "skill:github-skills/garrytan/gstack/guard",
@@ -3183,8 +3381,17 @@
       "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
       "path": "guard",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
+      "mapping": "Combines already held careful/freeze hooks; no duplicate control authority.",
+      "review": {
+        "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
+        "blob": "ef4b7bd7990e736aeb6e9d178f80427a18666766",
+        "reviewed_lines": "44-85",
+        "license_blob": "35029511144443297cad2d26e4bac17d0e352f93",
+        "decision": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
+        "reason": "Combines already held careful/freeze hooks; no duplicate control authority.",
+        "scope": "selected workflow sections inspected; not a full upstream dependency audit; no raw execution"
+      }
     },
     {
       "id": "skill:github-skills/garrytan/gstack/health",
@@ -3194,8 +3401,17 @@
       "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
       "path": "health",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/checker-receipt",
+      "review": {
+        "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
+        "blob": "ecde9b5f2aba48ff8e8371d5774ef417f7249e65",
+        "reviewed_lines": "162-218",
+        "license_blob": "35029511144443297cad2d26e4bac17d0e352f93",
+        "decision": "ADOPT_DISTINCT_STEP",
+        "reason": "Separate real exit/capture/parser state, unknown metrics; complement check-coverage without health-score inflation.",
+        "scope": "selected workflow sections inspected; not a full upstream dependency audit; no raw execution"
+      }
     },
     {
       "id": "skill:github-skills/garrytan/gstack/investigate",
@@ -3225,8 +3441,17 @@
       "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
       "path": "ios-clean",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/debug-boundary",
+      "review": {
+        "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
+        "blob": "099596af391b19e6334a0323c3c23932c6f1fe6f",
+        "reviewed_lines": "113-174",
+        "license_blob": "35029511144443297cad2d26e4bac17d0e352f93",
+        "decision": "ADOPT_DISTINCT_STEP",
+        "reason": "Inventory debug-only wiring and verify release binary exclusion; no deletion, device commands or bridge.",
+        "scope": "selected workflow sections inspected; not a full upstream dependency audit; no raw execution"
+      }
     },
     {
       "id": "skill:github-skills/garrytan/gstack/ios-design-review",
@@ -3236,8 +3461,17 @@
       "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
       "path": "ios-design-review",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "ux/touch-target + ux/localization-layout + ux/contrast-state + ux/motion-control",
+      "review": {
+        "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
+        "blob": "6000c79a51a48f82422d3e800f2125c09da4d1db",
+        "reviewed_lines": "105-156",
+        "license_blob": "35029511144443297cad2d26e4bac17d0e352f93",
+        "decision": "RETAIN_EXISTING_SCOPED_OVERLAP",
+        "reason": "Scoped UX checks already exist; platform-specific live daemon unavailable and native standards still version-specific.",
+        "scope": "selected workflow sections inspected; not a full upstream dependency audit; no raw execution"
+      }
     },
     {
       "id": "skill:github-skills/garrytan/gstack/ios-fix",
@@ -3247,8 +3481,17 @@
       "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
       "path": "ios-fix",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/device-state-replay",
+      "review": {
+        "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
+        "blob": "12c3e4c43ad8246c29103f0c5a27159cfea2154f",
+        "reviewed_lines": "110-161",
+        "license_blob": "35029511144443297cad2d26e4bac17d0e352f93",
+        "decision": "ADOPT_DISTINCT_STEP",
+        "reason": "Exact pre-state replay after rebuild and device skip distinction; no state mutation bridge or real-device claim.",
+        "scope": "selected workflow sections inspected; not a full upstream dependency audit; no raw execution"
+      }
     },
     {
       "id": "skill:github-skills/garrytan/gstack/ios-qa",
@@ -3258,8 +3501,17 @@
       "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
       "path": "ios-qa",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
+      "mapping": "Requires macOS/Xcode/paired hardware and optional remote tunnel; no host runtime added.",
+      "review": {
+        "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
+        "blob": "2fb38d73539215c5d72c44bc505d20277877ef28",
+        "reviewed_lines": "164-175",
+        "license_blob": "35029511144443297cad2d26e4bac17d0e352f93",
+        "decision": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
+        "reason": "Requires macOS/Xcode/paired hardware and optional remote tunnel; no host runtime added.",
+        "scope": "selected workflow sections inspected; not a full upstream dependency audit; no raw execution"
+      }
     },
     {
       "id": "skill:github-skills/garrytan/gstack/ios-sync",
@@ -3269,8 +3521,17 @@
       "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
       "path": "ios-sync",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/debug-boundary",
+      "review": {
+        "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
+        "blob": "0597d91cbd59d4b5c1bf29bf29cda2d412f53367",
+        "reviewed_lines": "114-159",
+        "license_blob": "35029511144443297cad2d26e4bac17d0e352f93",
+        "decision": "MERGE_DISTINCT_STEP",
+        "reason": "Generator/input identity, supported schema and protected handwritten diff; no regeneration tool.",
+        "scope": "selected workflow sections inspected; not a full upstream dependency audit; no raw execution"
+      }
     },
     {
       "id": "skill:github-skills/garrytan/gstack/land-and-deploy",
@@ -3280,8 +3541,17 @@
       "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
       "path": "land-and-deploy",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/bounded-health-check",
+      "review": {
+        "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
+        "blob": "2243d514068ad8d94559394accc26d3604bd32a8",
+        "reviewed_lines": "450-490",
+        "license_blob": "35029511144443297cad2d26e4bac17d0e352f93",
+        "decision": "MERGE_DISTINCT_STEP",
+        "reason": "Deployment status separate from health evidence, bounded unresolved wait, no deploy/rollback.",
+        "scope": "selected workflow sections inspected; not a full upstream dependency audit; no raw execution"
+      }
     },
     {
       "id": "skill:github-skills/garrytan/gstack/landing-report",
@@ -3291,8 +3561,17 @@
       "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
       "path": "landing-report",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
+      "mapping": "Requires remote version queue and gstack-next-version helper; existing ACP readiness tracks observed revision, no allocator.",
+      "review": {
+        "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
+        "blob": "449d24b807fa32c92ce15c178ab80052a39becd1",
+        "reviewed_lines": "124-152",
+        "license_blob": "35029511144443297cad2d26e4bac17d0e352f93",
+        "decision": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
+        "reason": "Requires remote version queue and gstack-next-version helper; existing ACP readiness tracks observed revision, no allocator.",
+        "scope": "selected workflow sections inspected; not a full upstream dependency audit; no raw execution"
+      }
     },
     {
       "id": "skill:github-skills/garrytan/gstack/learn",
@@ -3322,8 +3601,17 @@
       "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
       "path": "make-pdf",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "existing PDF generation + aoa/documentation-surface",
+      "review": {
+        "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
+        "blob": "813061d1e782636a0860d752a7724ccb21c21424",
+        "reviewed_lines": "322-329,393-406",
+        "license_blob": "35029511144443297cad2d26e4bac17d0e352f93",
+        "decision": "RETAIN_EXISTING_SCOPED_OVERLAP",
+        "reason": "Missing assets and actual render result already required by output validation; no external PDF renderer imported.",
+        "scope": "selected workflow sections inspected; not a full upstream dependency audit; no raw execution"
+      }
     },
     {
       "id": "skill:github-skills/garrytan/gstack/modernize",
@@ -3333,8 +3621,17 @@
       "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
       "path": "modernize",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/branch-intent",
+      "review": {
+        "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
+        "blob": "7322016ed9676260106326c45c0378a6af6a4ff7",
+        "reviewed_lines": "128-187",
+        "license_blob": "35029511144443297cad2d26e4bac17d0e352f93",
+        "decision": "ADOPT_DISTINCT_STEP",
+        "reason": "Textual versus conceptual base changes and retain/rework/superseded; no rebase, force-push or PR closing.",
+        "scope": "selected workflow sections inspected; not a full upstream dependency audit; no raw execution"
+      }
     },
     {
       "id": "skill:github-skills/garrytan/gstack/office-hours",
@@ -3344,8 +3641,17 @@
       "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
       "path": "office-hours",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/delivery-path",
+      "review": {
+        "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
+        "blob": "571f62648f4aa60a0753b98501b8ffc55e2576fc",
+        "reviewed_lines": "487-555",
+        "license_blob": "35029511144443297cad2d26e4bac17d0e352f93",
+        "decision": "ADOPT_DISTINCT_STEP",
+        "reason": "Existing idea_stress covers premises and alternatives; distinct artifact acquisition/distribution acceptance added.",
+        "scope": "selected workflow sections inspected; not a full upstream dependency audit; no raw execution"
+      }
     },
     {
       "id": "skill:github-skills/garrytan/gstack/open-gstack-browser",
@@ -3355,8 +3661,17 @@
       "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
       "path": "open-gstack-browser",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
+      "mapping": "Requires browser daemon and can replace active sessions; preserve existing host session, no browser setup or force restart.",
+      "review": {
+        "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
+        "blob": "26fb660fd41cd43753c81e84fbafd37f70abcff9",
+        "reviewed_lines": "196-250",
+        "license_blob": "35029511144443297cad2d26e4bac17d0e352f93",
+        "decision": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
+        "reason": "Requires browser daemon and can replace active sessions; preserve existing host session, no browser setup or force restart.",
+        "scope": "selected workflow sections inspected; not a full upstream dependency audit; no raw execution"
+      }
     },
     {
       "id": "skill:github-skills/garrytan/gstack/openclaw/skills/gstack-openclaw-ceo-review",
@@ -3366,8 +3681,17 @@
       "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
       "path": "openclaw/skills/gstack-openclaw-ceo-review",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "ACP objective lock + product/feature-displacement",
+      "review": {
+        "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
+        "blob": "c0b191cfb5a5d0e7ecd7318df70a2cc0328a1338",
+        "reviewed_lines": "10-24",
+        "license_blob": "35029511144443297cad2d26e4bac17d0e352f93",
+        "decision": "RETAIN_EXISTING_SCOPED_OVERLAP",
+        "reason": "Explicit scope expansion/reduction only with owner approval already required; no alternate controller.",
+        "scope": "selected workflow sections inspected; not a full upstream dependency audit; no raw execution"
+      }
     },
     {
       "id": "skill:github-skills/garrytan/gstack/openclaw/skills/gstack-openclaw-investigate",
@@ -3377,8 +3701,17 @@
       "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
       "path": "openclaw/skills/gstack-openclaw-investigate",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "aoa/shared-premise + ACE",
+      "review": {
+        "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
+        "blob": "829476f9b3ebc73f0fa7e00e0ec3d7a2e2948264",
+        "reviewed_lines": "62-85",
+        "license_blob": "35029511144443297cad2d26e4bac17d0e352f93",
+        "decision": "RETAIN_EXISTING_SCOPED_OVERLAP",
+        "reason": "Hypothesis discrimination and stop on failed attempts already stricter in ACE; no alternate loop.",
+        "scope": "selected workflow sections inspected; not a full upstream dependency audit; no raw execution"
+      }
     },
     {
       "id": "skill:github-skills/garrytan/gstack/openclaw/skills/gstack-openclaw-office-hours",
@@ -3388,8 +3721,17 @@
       "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
       "path": "openclaw/skills/gstack-openclaw-office-hours",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "idea_stress + creative/counterfactual-design",
+      "review": {
+        "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
+        "blob": "9d52b3134e65a40454d3ee4172910e32cb4aaef0",
+        "reviewed_lines": "220-264",
+        "license_blob": "35029511144443297cad2d26e4bac17d0e352f93",
+        "decision": "RETAIN_EXISTING_SCOPED_OVERLAP",
+        "reason": "Premise/do-nothing and distinct alternatives already covered; no redundant brainstorming loop.",
+        "scope": "selected workflow sections inspected; not a full upstream dependency audit; no raw execution"
+      }
     },
     {
       "id": "skill:github-skills/garrytan/gstack/openclaw/skills/gstack-openclaw-retro",
@@ -3399,8 +3741,17 @@
       "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
       "path": "openclaw/skills/gstack-openclaw-retro",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "aoa/debt-followthrough",
+      "review": {
+        "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
+        "blob": "1e823b3f0936afe054d639cc4f336b475a4e92e8",
+        "reviewed_lines": "230-247",
+        "license_blob": "35029511144443297cad2d26e4bac17d0e352f93",
+        "decision": "RETAIN_EXISTING_SCOPED_OVERLAP",
+        "reason": "Comparable-window retrospective already included, no automatic scans or metric claims.",
+        "scope": "selected workflow sections inspected; not a full upstream dependency audit; no raw execution"
+      }
     },
     {
       "id": "skill:github-skills/garrytan/gstack/pair-agent",
@@ -3410,8 +3761,17 @@
       "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
       "path": "pair-agent",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
+      "mapping": "Remote browser access, broad default scopes and credential/tunnel dependencies conflict with offline/least privilege.",
+      "review": {
+        "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
+        "blob": "e588551be2d1368c95ad1b1dedd06488223419d1",
+        "reviewed_lines": "378-409",
+        "license_blob": "35029511144443297cad2d26e4bac17d0e352f93",
+        "decision": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
+        "reason": "Remote browser access, broad default scopes and credential/tunnel dependencies conflict with offline/least privilege.",
+        "scope": "selected workflow sections inspected; not a full upstream dependency audit; no raw execution"
+      }
     },
     {
       "id": "skill:github-skills/garrytan/gstack/plan-ceo-review",
@@ -3421,8 +3781,17 @@
       "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
       "path": "plan-ceo-review",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/temporal-preflight",
+      "review": {
+        "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
+        "blob": "e64c876ece927762722794bf4fad0d8c55b1a292",
+        "reviewed_lines": "969-981",
+        "license_blob": "35029511144443297cad2d26e4bac17d0e352f93",
+        "decision": "ADOPT_DISTINCT_STEP",
+        "reason": "Forecast missing decisions at actual implementation stages, no arbitrary duration estimates or expansion.",
+        "scope": "selected workflow sections inspected; not a full upstream dependency audit; no raw execution"
+      }
     },
     {
       "id": "skill:github-skills/garrytan/gstack/plan-design-review",
@@ -3432,8 +3801,17 @@
       "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
       "path": "plan-design-review",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "product-design/get-context + integrations/design-handoff",
+      "review": {
+        "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
+        "blob": "213b5a34aa4d3d9adc531ef749baedd5fd49c2e8",
+        "reviewed_lines": "391-409",
+        "license_blob": "35029511144443297cad2d26e4bac17d0e352f93",
+        "decision": "RETAIN_EXISTING_SCOPED_OVERLAP",
+        "reason": "Existing design brief, approved design system and reuse; no duplicate 0-10 subjective score or required mockup pipeline.",
+        "scope": "selected workflow sections inspected; not a full upstream dependency audit; no raw execution"
+      }
     },
     {
       "id": "skill:github-skills/garrytan/gstack/plan-devex-review",
@@ -3443,8 +3821,17 @@
       "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
       "path": "plan-devex-review",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "aoa/developer-journey",
+      "review": {
+        "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
+        "blob": "b9e9f11ab30a3d910bbce083d03c4923ae8c6cd5",
+        "reviewed_lines": "717-756",
+        "license_blob": "35029511144443297cad2d26e4bac17d0e352f93",
+        "decision": "RETAIN_EXISTING_SCOPED_OVERLAP",
+        "reason": "Existing method traces full discovery/install/usage/debug/upgrade and first-success friction; no additional owner interview loop.",
+        "scope": "selected workflow sections inspected; not a full upstream dependency audit; no raw execution"
+      }
     },
     {
       "id": "skill:github-skills/garrytan/gstack/plan-eng-review",
@@ -3454,8 +3841,17 @@
       "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
       "path": "plan-eng-review",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "ACP owner lock + architecture/complexity-budget",
+      "review": {
+        "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
+        "blob": "4061ac83ba2683e7fa18c9235a9658a719fddd48",
+        "reviewed_lines": "468-480",
+        "license_blob": "35029511144443297cad2d26e4bac17d0e352f93",
+        "decision": "RETAIN_EXISTING_SCOPED_OVERLAP",
+        "reason": "Scope/complexity gate overlaps; referenced review sections not fully audited, separate QM two-shape delta reviewed below.",
+        "scope": "selected workflow sections inspected; not a full upstream dependency audit; no raw execution"
+      }
     },
     {
       "id": "skill:github-skills/garrytan/gstack/plan-tune",
@@ -3476,8 +3872,17 @@
       "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
       "path": "qa",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "aoa/test-value",
+      "review": {
+        "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
+        "blob": "5c8b6ab91da0285eb7d8d5d1b98d68fe28d428cd",
+        "reviewed_lines": "370-402",
+        "license_blob": "35029511144443297cad2d26e4bac17d0e352f93",
+        "decision": "RETAIN_EXISTING_SCOPED_OVERLAP",
+        "reason": "Value card, RED/GREEN and existing test coverage already addressed; no parallel test workflow or host-specific regression bootstrap.",
+        "scope": "selected workflow sections inspected; not a full upstream dependency audit; no raw execution"
+      }
     },
     {
       "id": "skill:github-skills/garrytan/gstack/qa-only",
@@ -3487,8 +3892,17 @@
       "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
       "path": "qa-only",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/qa-surface-budget",
+      "review": {
+        "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
+        "blob": "34dfe43d6d58a184bd9fe7f0e2a7d679483fc6eb",
+        "reviewed_lines": "188-253",
+        "license_blob": "35029511144443297cad2d26e4bac17d0e352f93",
+        "decision": "ADOPT_DISTINCT_STEP",
+        "reason": "Isolated per-surface baselines, report-only and shared deadline, no browser/QA helper.",
+        "scope": "selected workflow sections inspected; not a full upstream dependency audit; no raw execution"
+      }
     },
     {
       "id": "skill:github-skills/garrytan/gstack/qm/sandbox/skills/gstack-investigate",
@@ -3498,8 +3912,17 @@
       "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
       "path": "qm/sandbox/skills/gstack-investigate",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/race-interleaving",
+      "review": {
+        "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
+        "blob": "a83316f7ba502e52fdec975a6142289b1fc2e3c3",
+        "reviewed_lines": "46-74",
+        "license_blob": "35029511144443297cad2d26e4bac17d0e352f93",
+        "decision": "ADOPT_DISTINCT_STEP",
+        "reason": "Explicit forced ordering and invariant assertion/atomic fix complement concurrent-writers; no host runtime or fixed writer count.",
+        "scope": "selected workflow sections inspected; not a full upstream dependency audit; no raw execution"
+      }
     },
     {
       "id": "skill:github-skills/garrytan/gstack/qm/sandbox/skills/gstack-plan",
@@ -3509,8 +3932,17 @@
       "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
       "path": "qm/sandbox/skills/gstack-plan",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/interface-alternatives",
+      "review": {
+        "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
+        "blob": "b1b80dbeea586bf80dfdb4ee026299e3e91f774c",
+        "reviewed_lines": "59-103",
+        "license_blob": "35029511144443297cad2d26e4bac17d0e352f93",
+        "decision": "ADOPT_DISTINCT_STEP",
+        "reason": "Two structurally distinct interfaces and shallow/duplicated state review; no duplicate plan workflow.",
+        "scope": "selected workflow sections inspected; not a full upstream dependency audit; no raw execution"
+      }
     },
     {
       "id": "skill:github-skills/garrytan/gstack/qm/sandbox/skills/gstack-review",
@@ -3520,8 +3952,17 @@
       "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
       "path": "qm/sandbox/skills/gstack-review",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "ACP acceptance evidence + aoa/finding-reuse",
+      "review": {
+        "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
+        "blob": "d677617443ab4ab93da99e416995948e50a57749",
+        "reviewed_lines": "146-158",
+        "license_blob": "35029511144443297cad2d26e4bac17d0e352f93",
+        "decision": "RETAIN_EXISTING_SCOPED_OVERLAP",
+        "reason": "Exact source/test support and no false green already required; no host fix-first execution.",
+        "scope": "selected workflow sections inspected; not a full upstream dependency audit; no raw execution"
+      }
     },
     {
       "id": "skill:github-skills/garrytan/gstack/retro",
@@ -3551,8 +3992,17 @@
       "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
       "path": "review",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/finding-reuse",
+      "review": {
+        "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
+        "blob": "9b560bd6f8349cf5cd355417031d3628237cc4a7",
+        "reviewed_lines": "692-755",
+        "license_blob": "35029511144443297cad2d26e4bac17d0e352f93",
+        "decision": "ADOPT_DISTINCT_STEP",
+        "reason": "Safe reuse of prior explicit skips, dependency/kind check, no critical suppression; no auto-fixes.",
+        "scope": "selected workflow sections inspected; not a full upstream dependency audit; no raw execution"
+      }
     },
     {
       "id": "skill:github-skills/garrytan/gstack/runaway-stopper",
@@ -3573,8 +4023,17 @@
       "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
       "path": "scrape",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
+      "mapping": "External browser and authenticated sessions; read-only contract already in ACP, no scraping runtime.",
+      "review": {
+        "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
+        "blob": "50a2b158c5c4db3dba031dbc22c42438cd4cd097",
+        "reviewed_lines": "265-287",
+        "license_blob": "35029511144443297cad2d26e4bac17d0e352f93",
+        "decision": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
+        "reason": "External browser and authenticated sessions; read-only contract already in ACP, no scraping runtime.",
+        "scope": "selected workflow sections inspected; not a full upstream dependency audit; no raw execution"
+      }
     },
     {
       "id": "skill:github-skills/garrytan/gstack/setup-browser-cookies",
@@ -3584,8 +4043,17 @@
       "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
       "path": "setup-browser-cookies",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
+      "mapping": "Sensitive session cookie transfer and storage-clearing workflow; not part of offline arsenal.",
+      "review": {
+        "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
+        "blob": "c193d6c3fc7affaaaad1427f4c09edbbc672ce14",
+        "reviewed_lines": "148-166",
+        "license_blob": "35029511144443297cad2d26e4bac17d0e352f93",
+        "decision": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
+        "reason": "Sensitive session cookie transfer and storage-clearing workflow; not part of offline arsenal.",
+        "scope": "selected workflow sections inspected; not a full upstream dependency audit; no raw execution"
+      }
     },
     {
       "id": "skill:github-skills/garrytan/gstack/setup-deploy",
@@ -3595,8 +4063,17 @@
       "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
       "path": "setup-deploy",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "cloud/cloud-fit + platform/setup-ux",
+      "review": {
+        "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
+        "blob": "1ad580a9fdd6ee8e0e59c0786b2ad8663c3a03eb",
+        "reviewed_lines": "145-183",
+        "license_blob": "35029511144443297cad2d26e4bac17d0e352f93",
+        "decision": "RETAIN_EXISTING_SCOPED_OVERLAP",
+        "reason": "Existing config first, observed platform, owner-approved changes already covered; no provider setup.",
+        "scope": "selected workflow sections inspected; not a full upstream dependency audit; no raw execution"
+      }
     },
     {
       "id": "skill:github-skills/garrytan/gstack/setup-gbrain",
@@ -3606,8 +4083,17 @@
       "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
       "path": "setup-gbrain",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
+      "mapping": "Requires separate brain engine and transcript ingest; APM already stores scoped redacted records, no new service or transcript export.",
+      "review": {
+        "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
+        "blob": "c7ba1b72867efd25b5ca8c77a7882d328e0edb98",
+        "reviewed_lines": "514-530",
+        "license_blob": "35029511144443297cad2d26e4bac17d0e352f93",
+        "decision": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
+        "reason": "Requires separate brain engine and transcript ingest; APM already stores scoped redacted records, no new service or transcript export.",
+        "scope": "selected workflow sections inspected; not a full upstream dependency audit; no raw execution"
+      }
     },
     {
       "id": "skill:github-skills/garrytan/gstack/ship",
@@ -3617,8 +4103,17 @@
       "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
       "path": "ship",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/ready-pin",
+      "review": {
+        "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
+        "blob": "847810c4e96a36f316aa1e07dc6d13bf26fa2136",
+        "reviewed_lines": "654-699",
+        "license_blob": "35029511144443297cad2d26e4bac17d0e352f93",
+        "decision": "MERGE_DISTINCT_STEP",
+        "reason": "Confirmed writer completion, behavior vs metadata invalidation; no automatic push/release.",
+        "scope": "selected workflow sections inspected; not a full upstream dependency audit; no raw execution"
+      }
     },
     {
       "id": "skill:github-skills/garrytan/gstack/skillify",
@@ -3628,8 +4123,17 @@
       "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
       "path": "skillify",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/parser-fixture",
+      "review": {
+        "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
+        "blob": "fbf9b99ab411b8ef168ab397406aa185da3a9c28",
+        "reviewed_lines": "245-289",
+        "license_blob": "35029511144443297cad2d26e4bac17d0e352f93",
+        "decision": "ADOPT_DISTINCT_STEP",
+        "reason": "Typed meaningful required fields, frozen extraction fixture; no scraping SDK or auto-skill creation.",
+        "scope": "selected workflow sections inspected; not a full upstream dependency audit; no raw execution"
+      }
     },
     {
       "id": "skill:github-skills/garrytan/gstack/spec",
@@ -3639,8 +4143,17 @@
       "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
       "path": "spec",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/temporal-preflight",
+      "review": {
+        "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
+        "blob": "722483a88de4726c06ab357236f3e319ae98858b",
+        "reviewed_lines": "589-618",
+        "license_blob": "35029511144443297cad2d26e4bac17d0e352f93",
+        "decision": "MERGE_DISTINCT_STEP",
+        "reason": "Concrete acceptance and sequencing added; existing task contract owns scope and requirements, no issue creation.",
+        "scope": "selected workflow sections inspected; not a full upstream dependency audit; no raw execution"
+      }
     },
     {
       "id": "skill:github-skills/garrytan/gstack/sync-gbrain",
@@ -3650,8 +4163,17 @@
       "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
       "path": "sync-gbrain",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/index-health",
+      "review": {
+        "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
+        "blob": "b4d6ebfe46e7dfa1dc309b91869f2b951558d359",
+        "reviewed_lines": "357-394",
+        "license_blob": "35029511144443297cad2d26e4bac17d0e352f93",
+        "decision": "ADOPT_DISTINCT_STEP",
+        "reason": "Unknown count vs confirmed zero, source identity before reindex; no gbrain executable or costly full reindex.",
+        "scope": "selected workflow sections inspected; not a full upstream dependency audit; no raw execution"
+      }
     },
     {
       "id": "skill:github-skills/garrytan/gstack/test-audit",
@@ -3672,8 +4194,17 @@
       "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
       "path": "test/fixtures/context-bill/tree-a/alpha",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "REJECT_TEST_FIXTURE",
+      "mapping": "Synthetic context-bill fixture, not user-facing competence.",
+      "review": {
+        "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
+        "blob": "98f55e48dbe04780c0e11626b3bed37e14178919",
+        "reviewed_lines": "1-22",
+        "license_blob": "35029511144443297cad2d26e4bac17d0e352f93",
+        "decision": "REJECT_TEST_FIXTURE",
+        "reason": "Synthetic context-bill fixture, not user-facing competence.",
+        "scope": "selected workflow sections inspected; not a full upstream dependency audit; no raw execution"
+      }
     },
     {
       "id": "skill:github-skills/garrytan/gstack/test/fixtures/context-bill/tree-a/beta",
@@ -3683,8 +4214,17 @@
       "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
       "path": "test/fixtures/context-bill/tree-a/beta",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "REJECT_TEST_FIXTURE",
+      "mapping": "Synthetic test fixture, no real methodology.",
+      "review": {
+        "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
+        "blob": "5b52c33592d0926ff8e1e89bf675b0b6a7aa8b05",
+        "reviewed_lines": "1-9",
+        "license_blob": "35029511144443297cad2d26e4bac17d0e352f93",
+        "decision": "REJECT_TEST_FIXTURE",
+        "reason": "Synthetic test fixture, no real methodology.",
+        "scope": "selected workflow sections inspected; not a full upstream dependency audit; no raw execution"
+      }
     },
     {
       "id": "skill:github-skills/garrytan/gstack/ubicloud",
@@ -3694,8 +4234,17 @@
       "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
       "path": "ubicloud",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
+      "mapping": "Paid remote VM credentials, provisioning and cleanup; no remote runner. Existing budget/reliability owners cover generic constraints.",
+      "review": {
+        "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
+        "blob": "53cf66f868226fcbf23510cd2c1b90e7141f2840",
+        "reviewed_lines": "100-135",
+        "license_blob": "35029511144443297cad2d26e4bac17d0e352f93",
+        "decision": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
+        "reason": "Paid remote VM credentials, provisioning and cleanup; no remote runner. Existing budget/reliability owners cover generic constraints.",
+        "scope": "selected workflow sections inspected; not a full upstream dependency audit; no raw execution"
+      }
     },
     {
       "id": "skill:github-skills/garrytan/gstack/unfreeze",
@@ -3745,8 +4294,17 @@
       "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
       "path": "write-skill",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/skill-edit-ladder",
+      "review": {
+        "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
+        "blob": "78688ecf5077eec1886efbc8eb4a9ff1b1d8c5e9",
+        "reviewed_lines": "103-148",
+        "license_blob": "35029511144443297cad2d26e4bac17d0e352f93",
+        "decision": "ADOPT_DISTINCT_STEP",
+        "reason": "Fix tool first; edit rather than append, lowest necessary loading level and evidence plan; no automatic policy change.",
+        "scope": "selected workflow sections inspected; not a full upstream dependency audit; no raw execution"
+      }
     },
     {
       "id": "skill:github-skills/google-gemini/gemini-skills/gemini-api-cli",
