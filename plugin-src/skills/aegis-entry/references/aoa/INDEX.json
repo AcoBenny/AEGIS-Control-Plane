@@ -1587,6 +1587,61 @@
         "missing event archive"
       ],
       "source": "DATADOG_METHODS.md"
+    },
+    {
+      "id": "aoa/signal-stage-receipt",
+      "title": "Signal-stage receipt",
+      "trigger": "producer collector receiver signal verification",
+      "owners": [
+        "reliability/observability-signal"
+      ],
+      "phases": [
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "producer collector receiver signal verification",
+        "telemetry handoff gap",
+        "producer emits collector unverified"
+      ],
+      "source": "DATADOG_CLOSURE_METHODS.md"
+    },
+    {
+      "id": "aoa/effective-default-parity",
+      "title": "Effective defaults across versions",
+      "trigger": "version changes default privacy sampling",
+      "owners": [
+        "integrations/api-contract-version"
+      ],
+      "phases": [
+        "pre",
+        "accept"
+      ],
+      "aliases": [
+        "version changes default privacy sampling",
+        "implicit defaults migration",
+        "silent behavior drift"
+      ],
+      "source": "DATADOG_CLOSURE_METHODS.md"
+    },
+    {
+      "id": "aoa/served-diagnostic-asset",
+      "title": "Served asset to diagnostic identity",
+      "trigger": "deployed build sourcemaps asset path",
+      "owners": [
+        "reliability/repro-environment"
+      ],
+      "phases": [
+        "pre",
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "deployed build sourcemaps asset path",
+        "debug bundle served build id",
+        "diagnostic asset identity mismatch"
+      ],
+      "source": "DATADOG_CLOSURE_METHODS.md"
     }
   ]
 }

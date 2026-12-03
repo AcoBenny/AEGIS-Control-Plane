@@ -6,11 +6,11 @@
   "counts": {
     "PRIOR_AEGIS_008_ROLE_MAPPING": 14,
     "HOLD_EXTERNAL_RUNTIME_OR_TEAM": 5,
-    "HOLD_EXTERNAL_OR_HOST_RUNTIME": 58,
-    "ADAPTED_GUIDED_OFFLINE": 97,
-    "RETAIN_EXISTING_SCOPED_OVERLAP": 51,
+    "HOLD_EXTERNAL_OR_HOST_RUNTIME": 89,
+    "ADAPTED_GUIDED_OFFLINE": 105,
+    "RETAIN_EXISTING_SCOPED_OVERLAP": 60,
     "HOLD_LICENSE_UNVERIFIED": 1,
-    "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW": 353,
+    "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW": 305,
     "HOLD_HOST_HOOK_RUNTIME": 2,
     "REJECT_TEST_FIXTURE": 2,
     "PRIOR_SLUG_MATCH_NOT_EQUIVALENCE": 15
@@ -1547,7 +1547,7 @@
       "revision": "8e1306ada01e08bfd16ce342ff83e9334d455a15",
       "path": "dd-agent-install-docker",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -1558,7 +1558,7 @@
       "revision": "8e1306ada01e08bfd16ce342ff83e9334d455a15",
       "path": "dd-agent-install-kubernetes",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -1569,7 +1569,7 @@
       "revision": "8e1306ada01e08bfd16ce342ff83e9334d455a15",
       "path": "dd-agent-install-linux",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -1580,7 +1580,7 @@
       "revision": "8e1306ada01e08bfd16ce342ff83e9334d455a15",
       "path": "dd-agent-install-macos",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -1591,7 +1591,7 @@
       "revision": "8e1306ada01e08bfd16ce342ff83e9334d455a15",
       "path": "dd-agent-install-windows",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -1602,8 +1602,8 @@
       "revision": "8e1306ada01e08bfd16ce342ff83e9334d455a15",
       "path": "dd-android-sdk",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "platform/toolchain-pin"
     },
     {
       "id": "skill:github-skills/datadog-labs/agent-skills/dd-android-sdk/upgrade-v3",
@@ -1613,8 +1613,8 @@
       "revision": "8e1306ada01e08bfd16ce342ff83e9334d455a15",
       "path": "dd-android-sdk/upgrade-v3",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/effective-default-parity"
     },
     {
       "id": "skill:github-skills/datadog-labs/agent-skills/dd-apm",
@@ -1624,8 +1624,8 @@
       "revision": "8e1306ada01e08bfd16ce342ff83e9334d455a15",
       "path": "dd-apm",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "cloud/observability-topology"
     },
     {
       "id": "skill:github-skills/datadog-labs/agent-skills/dd-apm/enable-dsm",
@@ -1635,7 +1635,7 @@
       "revision": "8e1306ada01e08bfd16ce342ff83e9334d455a15",
       "path": "dd-apm/enable-dsm",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -1646,7 +1646,7 @@
       "revision": "8e1306ada01e08bfd16ce342ff83e9334d455a15",
       "path": "dd-apm/k8s-ssi/agent-install",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -1657,7 +1657,7 @@
       "revision": "8e1306ada01e08bfd16ce342ff83e9334d455a15",
       "path": "dd-apm/k8s-ssi/enable-ssi",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -1668,8 +1668,8 @@
       "revision": "8e1306ada01e08bfd16ce342ff83e9334d455a15",
       "path": "dd-apm/k8s-ssi/onboarding-summary",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/signal-stage-receipt"
     },
     {
       "id": "skill:github-skills/datadog-labs/agent-skills/dd-apm/k8s-ssi/troubleshoot-ssi",
@@ -1690,8 +1690,8 @@
       "revision": "8e1306ada01e08bfd16ce342ff83e9334d455a15",
       "path": "dd-apm/k8s-ssi/verify-ssi",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/signal-stage-receipt"
     },
     {
       "id": "skill:github-skills/datadog-labs/agent-skills/dd-apm/linux-ssi/agent-install",
@@ -1701,7 +1701,7 @@
       "revision": "8e1306ada01e08bfd16ce342ff83e9334d455a15",
       "path": "dd-apm/linux-ssi/agent-install",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -1712,7 +1712,7 @@
       "revision": "8e1306ada01e08bfd16ce342ff83e9334d455a15",
       "path": "dd-apm/linux-ssi/enable-ssi",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -1723,8 +1723,8 @@
       "revision": "8e1306ada01e08bfd16ce342ff83e9334d455a15",
       "path": "dd-apm/linux-ssi/onboarding-summary",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/signal-stage-receipt"
     },
     {
       "id": "skill:github-skills/datadog-labs/agent-skills/dd-apm/linux-ssi/troubleshoot-ssi",
@@ -1734,8 +1734,8 @@
       "revision": "8e1306ada01e08bfd16ce342ff83e9334d455a15",
       "path": "dd-apm/linux-ssi/troubleshoot-ssi",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "reasoning/competing-explanation"
     },
     {
       "id": "skill:github-skills/datadog-labs/agent-skills/dd-apm/linux-ssi/verify-ssi",
@@ -1767,7 +1767,7 @@
       "revision": "8e1306ada01e08bfd16ce342ff83e9334d455a15",
       "path": "dd-apps/datadog-app",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -1778,8 +1778,8 @@
       "revision": "8e1306ada01e08bfd16ce342ff83e9334d455a15",
       "path": "dd-audit",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "aoa/evidence-window-coverage"
     },
     {
       "id": "skill:github-skills/datadog-labs/agent-skills/dd-audit/ai-activity-audit",
@@ -1789,7 +1789,7 @@
       "revision": "8e1306ada01e08bfd16ce342ff83e9334d455a15",
       "path": "dd-audit/ai-activity-audit",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -1822,7 +1822,7 @@
       "revision": "8e1306ada01e08bfd16ce342ff83e9334d455a15",
       "path": "dd-audit/key-compromise",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -1833,7 +1833,7 @@
       "revision": "8e1306ada01e08bfd16ce342ff83e9334d455a15",
       "path": "dd-audit/security-investigation",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -1844,7 +1844,7 @@
       "revision": "8e1306ada01e08bfd16ce342ff83e9334d455a15",
       "path": "dd-aws-ccm",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -1855,7 +1855,7 @@
       "revision": "8e1306ada01e08bfd16ce342ff83e9334d455a15",
       "path": "dd-aws-integration",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -1866,7 +1866,7 @@
       "revision": "8e1306ada01e08bfd16ce342ff83e9334d455a15",
       "path": "dd-aws-log-forwarding",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -1877,7 +1877,7 @@
       "revision": "8e1306ada01e08bfd16ce342ff83e9334d455a15",
       "path": "dd-aws-storage-management",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -1888,7 +1888,7 @@
       "revision": "8e1306ada01e08bfd16ce342ff83e9334d455a15",
       "path": "dd-azure-ccm",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -1899,7 +1899,7 @@
       "revision": "8e1306ada01e08bfd16ce342ff83e9334d455a15",
       "path": "dd-azure-integration",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -1910,7 +1910,7 @@
       "revision": "8e1306ada01e08bfd16ce342ff83e9334d455a15",
       "path": "dd-azure-log-forwarding",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -1921,8 +1921,8 @@
       "revision": "8e1306ada01e08bfd16ce342ff83e9334d455a15",
       "path": "dd-browser-sdk",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "integrations/api-contract-version"
     },
     {
       "id": "skill:github-skills/datadog-labs/agent-skills/dd-browser-sdk/setup-sourcemaps",
@@ -1932,8 +1932,8 @@
       "revision": "8e1306ada01e08bfd16ce342ff83e9334d455a15",
       "path": "dd-browser-sdk/setup-sourcemaps",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/served-diagnostic-asset"
     },
     {
       "id": "skill:github-skills/datadog-labs/agent-skills/dd-browser-sdk/upgrade-v5",
@@ -1943,8 +1943,8 @@
       "revision": "8e1306ada01e08bfd16ce342ff83e9334d455a15",
       "path": "dd-browser-sdk/upgrade-v5",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/effective-default-parity"
     },
     {
       "id": "skill:github-skills/datadog-labs/agent-skills/dd-browser-sdk/upgrade-v6",
@@ -1954,8 +1954,8 @@
       "revision": "8e1306ada01e08bfd16ce342ff83e9334d455a15",
       "path": "dd-browser-sdk/upgrade-v6",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/effective-default-parity"
     },
     {
       "id": "skill:github-skills/datadog-labs/agent-skills/dd-browser-sdk/upgrade-v7",
@@ -1965,8 +1965,8 @@
       "revision": "8e1306ada01e08bfd16ce342ff83e9334d455a15",
       "path": "dd-browser-sdk/upgrade-v7",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/effective-default-parity"
     },
     {
       "id": "skill:github-skills/datadog-labs/agent-skills/dd-confluent-cloud-integration",
@@ -1976,7 +1976,7 @@
       "revision": "8e1306ada01e08bfd16ce342ff83e9334d455a15",
       "path": "dd-confluent-cloud-integration",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -1987,7 +1987,7 @@
       "revision": "8e1306ada01e08bfd16ce342ff83e9334d455a15",
       "path": "dd-dbm-rds-postgres",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -1998,8 +1998,8 @@
       "revision": "8e1306ada01e08bfd16ce342ff83e9334d455a15",
       "path": "dd-docs",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "integrations/api-contract-version"
     },
     {
       "id": "skill:github-skills/datadog-labs/agent-skills/dd-gcp-ccm",
@@ -2009,7 +2009,7 @@
       "revision": "8e1306ada01e08bfd16ce342ff83e9334d455a15",
       "path": "dd-gcp-ccm",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -2020,7 +2020,7 @@
       "revision": "8e1306ada01e08bfd16ce342ff83e9334d455a15",
       "path": "dd-gcp-integration",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -2031,7 +2031,7 @@
       "revision": "8e1306ada01e08bfd16ce342ff83e9334d455a15",
       "path": "dd-gcp-log-forwarding",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -2053,8 +2053,8 @@
       "revision": "8e1306ada01e08bfd16ce342ff83e9334d455a15",
       "path": "dd-instrument-rum",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "cloud/observability-topology"
     },
     {
       "id": "skill:github-skills/datadog-labs/agent-skills/dd-logs",
@@ -2075,8 +2075,8 @@
       "revision": "8e1306ada01e08bfd16ce342ff83e9334d455a15",
       "path": "dd-monitors",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "reliability/observability-signal"
     },
     {
       "id": "skill:github-skills/datadog-labs/agent-skills/dd-oci-ccm",
@@ -2086,7 +2086,7 @@
       "revision": "8e1306ada01e08bfd16ce342ff83e9334d455a15",
       "path": "dd-oci-ccm",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -2097,7 +2097,7 @@
       "revision": "8e1306ada01e08bfd16ce342ff83e9334d455a15",
       "path": "dd-oci-integration",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -2108,8 +2108,8 @@
       "revision": "8e1306ada01e08bfd16ce342ff83e9334d455a15",
       "path": "dd-product-recommender",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "architecture/interface-contract"
     },
     {
       "id": "skill:github-skills/datadog-labs/agent-skills/dd-profiler-setup",
@@ -2119,7 +2119,7 @@
       "revision": "8e1306ada01e08bfd16ce342ff83e9334d455a15",
       "path": "dd-profiler-setup",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -2130,7 +2130,7 @@
       "revision": "8e1306ada01e08bfd16ce342ff83e9334d455a15",
       "path": "dd-pup",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -2141,7 +2141,7 @@
       "revision": "8e1306ada01e08bfd16ce342ff83e9334d455a15",
       "path": "dd-security/csm/ownership-agent",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {

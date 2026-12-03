@@ -31,7 +31,8 @@ class ProviderIntake(unittest.TestCase):
         self.assertEqual(Counter(r['decision'] for r in rows), self.review['counts'])
         ledger = json.loads((arsenal.BASE / 'evidence/aegis-010/aoa-disposition.json').read_text())
         self.assertEqual(len(ledger['records']), 598)
-        datadog_rows = json.loads((AOA / 'DATADOG_REVIEW.json').read_text(encoding='utf-8'))['records']
+        datadog_rows = [r for fn in ('DATADOG_REVIEW.json', 'DATADOG_CLOSURE_REVIEW.json')
+                        for r in json.loads((AOA / fn).read_text(encoding='utf-8'))['records']]
         self.assertEqual(ledger['counts']['PENDING_SOURCE_LICENSE_OVERLAP_REVIEW'], 373 - len(datadog_rows))
         index = {x['id']: x for x in ledger['records']}
         overlays = arsenal.load_overlays()

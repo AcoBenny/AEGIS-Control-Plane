@@ -9,7 +9,8 @@ from strategy import compile_contract, prompt
 
 ROOT = arsenal.BASE
 FIXTURE = ROOT / 'evidence/aegis-018/paired-fixtures.json'
-REVIEW = arsenal.ROOT.parent / 'aoa/DATADOG_REVIEW.json'
+AOA = arsenal.ROOT.parent / 'aoa'
+REVIEW = AOA / 'DATADOG_REVIEW.json'
 ADAPTED = {'ADOPT_DISTINCT_STEP', 'MERGE_DISTINCT_STEP'}
 PIN = '8e1306ada01e08bfd16ce342ff83e9334d455a15'
 
@@ -78,7 +79,8 @@ class DatadogCandidate(unittest.TestCase):
         self.assertEqual(Counter(r['decision'] for r in rows), review['counts'])
         self.assertEqual(len({r['id'] for r in rows}), len(rows))
         self.assertEqual(len(rows), 20)
-        self.assertEqual(sum(r['status'].startswith('PENDING') for r in upstream.values()), 48)
+        closure = json.loads((AOA / 'DATADOG_CLOSURE_REVIEW.json').read_text())['records']
+        self.assertEqual(sum(r['status'].startswith('PENDING') for r in upstream.values()) + len(closure), 48)
         adapted = {r['mapping'] for r in rows if r['decision'] in ADAPTED}
         self.assertEqual(adapted, {c['method'] for c in self.cases()})
         for row in rows:

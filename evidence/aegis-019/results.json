@@ -1,0 +1,18 @@
+{
+  "baseline": "41deaa305bbc3df32c2a9050a3ca784a9479be32",
+  "stable_governor": "67dff27a3091185fa09bacb2d2e971f82ecc2472",
+  "scope": "ACP-only isolated candidate",
+  "reviewed": 48,
+  "datadog_pending": 0,
+  "pending_catalog": 305,
+  "methods": 241,
+  "local_tests_passed": 309,
+  "authority": "GUIDED_ONLY",
+  "research": {
+    "decision": "CONVERGE_RESEARCH_REVIEW",
+    "units_used": 2,
+    "units_total": 4
+  },
+  "independent_review": "NOT_RUN",
+  "status": "CANDIDATE_ONLY"
+}

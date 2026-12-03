@@ -22,7 +22,7 @@ FOLLOWUP=json.loads((AOA/'AUTHORING_ENGINEERING_REVIEW.json').read_text(encoding
 FOLLOWUP_IDS={r['mapping'] for r in FOLLOWUP['records'] if r['decision'] in ADAPTED}
 PROVIDERS=json.loads((AOA/'PORTABLE_SYSTEMS_REVIEW.json').read_text(encoding='utf-8'))
 PROVIDER_IDS={r['mapping'] for r in PROVIDERS['records'] if r['decision'] in ADAPTED}
-DATADOG_IDS={r['mapping'] for r in json.loads((AOA/'DATADOG_REVIEW.json').read_text(encoding='utf-8'))['records'] if r['decision'] in ADAPTED}
+DATADOG_IDS={r['mapping'] for r in [row for name in ('DATADOG_REVIEW.json','DATADOG_CLOSURE_REVIEW.json') for row in json.loads((AOA/name).read_text(encoding='utf-8'))['records']] if r['decision'] in ADAPTED}
 class ArsenalExpansion(unittest.TestCase):
     def test_inventory(self):
         c=load_overlays()
