@@ -1,0 +1,20 @@
+{
+  "candidate_commit": "72d149ee22907c107d8259f988c449e4446b33a8",
+  "archive_sha256": "8a9b00532a0aa1d7fad9875511399e69bf7c731d47e1f18b98f5fda8f1c940cc",
+  "archive_files": 76,
+  "exact_contents": true,
+  "cli_help_pass": [
+    "arsenal",
+    "strategy",
+    "discovery",
+    "pilot",
+    "ppe",
+    "apm",
+    "akg",
+    "ace",
+    "control",
+    "continuity"
+  ],
+  "selected_method": "aoa/benchmark-cohort-gate",
+  "scope": "reproducible standalone extraction test; no account plugin upload or native execution"
+}

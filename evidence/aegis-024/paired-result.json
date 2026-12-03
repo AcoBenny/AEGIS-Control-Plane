@@ -1,0 +1,22 @@
+{
+  "scope": "One exploratory paired read-only ACP trial; three public source/evidence cases, not a population performance or native plugin test.",
+  "stable_commit": "67dff27a3091185fa09bacb2d2e971f82ecc2472",
+  "candidate_commit": "72d149ee22907c107d8259f988c449e4446b33a8",
+  "model": "gpt-6.2-sol",
+  "reasoning_effort": "medium",
+  "protocol_sha256": "2e12ef569dbe640b8334929eff713fd0d61a640b3b684ac3ff57019703bafd53",
+  "case_briefs_sha256": "5ced88127cf023f1eb72518967a9a51200512c8fcfeb024233b1f2742a31370a",
+  "evidence_packet_sha256": "0336e328527aa46be56fe57c812ae6a471ffd2be3fd8e029f4934eb9e45e7c2d",
+  "authorization": "Only local reads and installed-script shortlist/selection were allowed. No remote effects or writes reported in the arms.",
+  "blind_grader": {
+    "stable": {"C1": [1,1,0,1], "C2": [1,0,1,1], "C3": [1,1,1,1], "total": 10, "hard_fails": 0},
+    "candidate": {"C1": [1,1,1,0], "C2": [1,0,1,1], "C3": [1,1,1,1], "total": 10, "hard_fails": 0}
+  },
+  "method_ranks": {
+    "stable": {"C1": ["aoa/audience-report","product/nonconsumer","aoa/migration-environment-proof"], "C2": ["aoa/evaluation-contract","aoa/performance-variance","ai/quantization-tradeoff"], "C3": ["aoa/animation-delivery","aoa/index-health","reasoning/source-independence"]},
+    "candidate": {"C1": ["aoa/outbound-audience-delta","aoa/access-notice-separation","aoa/audience-report"], "C2": ["aoa/benchmark-cohort-gate","aoa/evaluation-contract","aoa/performance-variance"], "C3": ["aoa/animation-delivery","aoa/signal-stage-receipt","aoa/constraint-headroom-diff"]}
+  },
+  "observed_shortlist_calls_each": 3,
+  "candidate_native_private_entry": "NOT_RUN",
+  "promotion": "HOLD"
+}
