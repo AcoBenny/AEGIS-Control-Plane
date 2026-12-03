@@ -6,11 +6,11 @@
   "counts": {
     "PRIOR_AEGIS_008_ROLE_MAPPING": 14,
     "HOLD_EXTERNAL_RUNTIME_OR_TEAM": 5,
-    "HOLD_EXTERNAL_OR_HOST_RUNTIME": 162,
-    "ADAPTED_GUIDED_OFFLINE": 122,
-    "RETAIN_EXISTING_SCOPED_OVERLAP": 100,
+    "HOLD_EXTERNAL_OR_HOST_RUNTIME": 183,
+    "ADAPTED_GUIDED_OFFLINE": 132,
+    "RETAIN_EXISTING_SCOPED_OVERLAP": 120,
     "HOLD_LICENSE_UNVERIFIED": 1,
-    "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW": 175,
+    "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW": 124,
     "HOLD_HOST_HOOK_RUNTIME": 2,
     "REJECT_TEST_FIXTURE": 2,
     "PRIOR_SLUG_MATCH_NOT_EQUIVALENCE": 15
@@ -1162,8 +1162,8 @@
       "revision": "6eb6c781aa9b6438e0c7307bd102788a75fe1a6d",
       "path": "skills/agents-sdk",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "architecture/state-ownership"
     },
     {
       "id": "skill:github-skills/cloudflare/skills/basin",
@@ -1173,7 +1173,7 @@
       "revision": "6eb6c781aa9b6438e0c7307bd102788a75fe1a6d",
       "path": "skills/basin",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -1184,7 +1184,7 @@
       "revision": "6eb6c781aa9b6438e0c7307bd102788a75fe1a6d",
       "path": "skills/cf-cli",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -1195,8 +1195,8 @@
       "revision": "6eb6c781aa9b6438e0c7307bd102788a75fe1a6d",
       "path": "skills/cloudflare",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "cloud/cloud-fit"
     },
     {
       "id": "skill:github-skills/cloudflare/skills/cloudflare-app-bootstrap",
@@ -1206,8 +1206,8 @@
       "revision": "6eb6c781aa9b6438e0c7307bd102788a75fe1a6d",
       "path": "skills/cloudflare-app-bootstrap",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/binding-mode-proof"
     },
     {
       "id": "skill:github-skills/cloudflare/skills/cloudflare-email-service",
@@ -1217,7 +1217,7 @@
       "revision": "6eb6c781aa9b6438e0c7307bd102788a75fe1a6d",
       "path": "skills/cloudflare-email-service",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -1228,7 +1228,7 @@
       "revision": "6eb6c781aa9b6438e0c7307bd102788a75fe1a6d",
       "path": "skills/cloudflare-one",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -1239,8 +1239,8 @@
       "revision": "6eb6c781aa9b6438e0c7307bd102788a75fe1a6d",
       "path": "skills/cloudflare-one-migrations",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "aoa/migration-environment-proof"
     },
     {
       "id": "skill:github-skills/cloudflare/skills/durable-objects",
@@ -1250,8 +1250,8 @@
       "revision": "6eb6c781aa9b6438e0c7307bd102788a75fe1a6d",
       "path": "skills/durable-objects",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "architecture/state-ownership"
     },
     {
       "id": "skill:github-skills/cloudflare/skills/frameworks-on-cloudflare",
@@ -1261,8 +1261,8 @@
       "revision": "6eb6c781aa9b6438e0c7307bd102788a75fe1a6d",
       "path": "skills/frameworks-on-cloudflare",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "integrations/web-platform-choice"
     },
     {
       "id": "skill:github-skills/cloudflare/skills/gateway-workers",
@@ -1272,8 +1272,8 @@
       "revision": "6eb6c781aa9b6438e0c7307bd102788a75fe1a6d",
       "path": "skills/gateway-workers",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/route-precedence-receipt"
     },
     {
       "id": "skill:github-skills/cloudflare/skills/k2",
@@ -1283,7 +1283,7 @@
       "revision": "6eb6c781aa9b6438e0c7307bd102788a75fe1a6d",
       "path": "skills/k2",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -1294,7 +1294,7 @@
       "revision": "6eb6c781aa9b6438e0c7307bd102788a75fe1a6d",
       "path": "skills/nextjs-on-cloudflare",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -1305,8 +1305,8 @@
       "revision": "6eb6c781aa9b6438e0c7307bd102788a75fe1a6d",
       "path": "skills/sandbox-migrate-to-next",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/async-process-contract"
     },
     {
       "id": "skill:github-skills/cloudflare/skills/sandbox-next",
@@ -1316,8 +1316,8 @@
       "revision": "6eb6c781aa9b6438e0c7307bd102788a75fe1a6d",
       "path": "skills/sandbox-next",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/async-process-contract"
     },
     {
       "id": "skill:github-skills/cloudflare/skills/sandbox-stable",
@@ -1327,8 +1327,8 @@
       "revision": "6eb6c781aa9b6438e0c7307bd102788a75fe1a6d",
       "path": "skills/sandbox-stable",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "platform/toolchain-pin"
     },
     {
       "id": "skill:github-skills/cloudflare/skills/turnstile-spin",
@@ -1338,7 +1338,7 @@
       "revision": "6eb6c781aa9b6438e0c7307bd102788a75fe1a6d",
       "path": "skills/turnstile-spin",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -1349,8 +1349,8 @@
       "revision": "6eb6c781aa9b6438e0c7307bd102788a75fe1a6d",
       "path": "skills/web-perf",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "reasoning/measurement-repeatability"
     },
     {
       "id": "skill:github-skills/cloudflare/skills/workers-best-practices",
@@ -1360,8 +1360,8 @@
       "revision": "6eb6c781aa9b6438e0c7307bd102788a75fe1a6d",
       "path": "skills/workers-best-practices",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "cloud/edge-placement"
     },
     {
       "id": "skill:github-skills/cloudflare/skills/workers-development",
@@ -1371,8 +1371,8 @@
       "revision": "6eb6c781aa9b6438e0c7307bd102788a75fe1a6d",
       "path": "skills/workers-development",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/binding-mode-proof"
     },
     {
       "id": "skill:github-skills/cloudflare/skills/workers-profiling",
@@ -1382,8 +1382,8 @@
       "revision": "6eb6c781aa9b6438e0c7307bd102788a75fe1a6d",
       "path": "skills/workers-profiling",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "reasoning/measurement-repeatability"
     },
     {
       "id": "skill:github-skills/cloudflare/skills/wrangler",
@@ -1393,8 +1393,8 @@
       "revision": "6eb6c781aa9b6438e0c7307bd102788a75fe1a6d",
       "path": "skills/wrangler",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/binding-mode-proof"
     },
     {
       "id": "skill:github-skills/coderabbitai/skills/autofix",
@@ -2603,8 +2603,8 @@
       "revision": "b76be96aaf5f152a5fb3112dde85c723c45539e7",
       "path": "skills/extension-to-functions-codebase",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "aoa/effective-default-parity"
     },
     {
       "id": "skill:github-skills/firebase/agent-skills/firebase-ai-logic-basics",
@@ -2614,7 +2614,7 @@
       "revision": "b76be96aaf5f152a5fb3112dde85c723c45539e7",
       "path": "skills/firebase-ai-logic-basics",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -2625,7 +2625,7 @@
       "revision": "b76be96aaf5f152a5fb3112dde85c723c45539e7",
       "path": "skills/firebase-analytics",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -2636,8 +2636,8 @@
       "revision": "b76be96aaf5f152a5fb3112dde85c723c45539e7",
       "path": "skills/firebase-app-hosting-basics",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "integrations/web-platform-choice"
     },
     {
       "id": "skill:github-skills/firebase/agent-skills/firebase-auth-basics",
@@ -2647,7 +2647,7 @@
       "revision": "b76be96aaf5f152a5fb3112dde85c723c45539e7",
       "path": "skills/firebase-auth-basics",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -2658,7 +2658,7 @@
       "revision": "b76be96aaf5f152a5fb3112dde85c723c45539e7",
       "path": "skills/firebase-basics",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -2669,7 +2669,7 @@
       "revision": "b76be96aaf5f152a5fb3112dde85c723c45539e7",
       "path": "skills/firebase-crashlytics",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -2680,8 +2680,8 @@
       "revision": "b76be96aaf5f152a5fb3112dde85c723c45539e7",
       "path": "skills/firebase-data-connect-basics",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "integrations/graphql-evolution"
     },
     {
       "id": "skill:github-skills/firebase/agent-skills/firebase-firestore",
@@ -2691,7 +2691,7 @@
       "revision": "b76be96aaf5f152a5fb3112dde85c723c45539e7",
       "path": "skills/firebase-firestore",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -2702,7 +2702,7 @@
       "revision": "b76be96aaf5f152a5fb3112dde85c723c45539e7",
       "path": "skills/firebase-hosting-basics",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -2713,8 +2713,8 @@
       "revision": "b76be96aaf5f152a5fb3112dde85c723c45539e7",
       "path": "skills/firebase-remote-config-basics",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "aoa/effective-default-parity"
     },
     {
       "id": "skill:github-skills/firebase/agent-skills/firebase-security-rules-auditor",
@@ -2724,7 +2724,7 @@
       "revision": "b76be96aaf5f152a5fb3112dde85c723c45539e7",
       "path": "skills/firebase-security-rules-auditor",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -2735,8 +2735,8 @@
       "revision": "b76be96aaf5f152a5fb3112dde85c723c45539e7",
       "path": "skills/firestore-rules-creation",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "security/authorization-consistency"
     },
     {
       "id": "skill:github-skills/firebase/agent-skills/xcode-project-setup",
@@ -2746,8 +2746,8 @@
       "revision": "b76be96aaf5f152a5fb3112dde85c723c45539e7",
       "path": "skills/xcode-project-setup",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "platform/toolchain-pin"
     },
     {
       "id": "skill:github-skills/flutter/skills/dart-add-unit-test",
@@ -6321,8 +6321,8 @@
       "revision": "c7ef2139a502274bd205fdef037509034c0b1baf",
       "path": "skills/netlify-access-control",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "security/authorization-consistency"
     },
     {
       "id": "skill:github-skills/netlify/context-and-tools/netlify-agent-runner",
@@ -6332,7 +6332,7 @@
       "revision": "c7ef2139a502274bd205fdef037509034c0b1baf",
       "path": "skills/netlify-agent-runner",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -6343,7 +6343,7 @@
       "revision": "c7ef2139a502274bd205fdef037509034c0b1baf",
       "path": "skills/netlify-ai-gateway",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -6354,8 +6354,8 @@
       "revision": "c7ef2139a502274bd205fdef037509034c0b1baf",
       "path": "skills/netlify-blobs",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "reliability/concurrent-writers"
     },
     {
       "id": "skill:github-skills/netlify/context-and-tools/netlify-caching",
@@ -6365,8 +6365,8 @@
       "revision": "c7ef2139a502274bd205fdef037509034c0b1baf",
       "path": "skills/netlify-caching",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/shared-cache-eligibility"
     },
     {
       "id": "skill:github-skills/netlify/context-and-tools/netlify-config",
@@ -6376,8 +6376,8 @@
       "revision": "c7ef2139a502274bd205fdef037509034c0b1baf",
       "path": "skills/netlify-config",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/route-precedence-receipt"
     },
     {
       "id": "skill:github-skills/netlify/context-and-tools/netlify-database",
@@ -6387,8 +6387,8 @@
       "revision": "c7ef2139a502274bd205fdef037509034c0b1baf",
       "path": "skills/netlify-database",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "aoa/migration-environment-proof"
     },
     {
       "id": "skill:github-skills/netlify/context-and-tools/netlify-deploy",
@@ -6398,7 +6398,7 @@
       "revision": "c7ef2139a502274bd205fdef037509034c0b1baf",
       "path": "skills/netlify-deploy",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -6409,8 +6409,8 @@
       "revision": "c7ef2139a502274bd205fdef037509034c0b1baf",
       "path": "skills/netlify-edge-functions",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/shared-cache-eligibility"
     },
     {
       "id": "skill:github-skills/netlify/context-and-tools/netlify-forms",
@@ -6420,7 +6420,7 @@
       "revision": "c7ef2139a502274bd205fdef037509034c0b1baf",
       "path": "skills/netlify-forms",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -6431,8 +6431,8 @@
       "revision": "c7ef2139a502274bd205fdef037509034c0b1baf",
       "path": "skills/netlify-frameworks",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/route-precedence-receipt"
     },
     {
       "id": "skill:github-skills/netlify/context-and-tools/netlify-functions",
@@ -6442,8 +6442,8 @@
       "revision": "c7ef2139a502274bd205fdef037509034c0b1baf",
       "path": "skills/netlify-functions",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "architecture/interface-contract"
     },
     {
       "id": "skill:github-skills/netlify/context-and-tools/netlify-identity",
@@ -6453,7 +6453,7 @@
       "revision": "c7ef2139a502274bd205fdef037509034c0b1baf",
       "path": "skills/netlify-identity",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -6464,8 +6464,8 @@
       "revision": "c7ef2139a502274bd205fdef037509034c0b1baf",
       "path": "skills/netlify-image-cdn",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "cloud/cache-semantics"
     },
     {
       "id": "skill:github-skills/netlify/context-and-tools/netlify-mcp-servers",
@@ -6475,7 +6475,7 @@
       "revision": "c7ef2139a502274bd205fdef037509034c0b1baf",
       "path": "skills/netlify-mcp-servers",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {

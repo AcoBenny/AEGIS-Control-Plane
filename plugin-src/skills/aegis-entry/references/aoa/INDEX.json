@@ -1786,6 +1786,81 @@
         "bulk action uncertain rows"
       ],
       "source": "WORKSPACE_METHODS.md"
+    },
+    {
+      "id": "aoa/binding-mode-proof",
+      "title": "Explicit binding mode and first application evidence",
+      "trigger": "local resource binding mode proof",
+      "owners": [
+        "reliability/repro-environment"
+      ],
+      "phases": [
+        "pre",
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "local resource binding mode proof",
+        "local versus remote resource binding",
+        "first application request"
+      ],
+      "source": "EDGE_METHODS.md"
+    },
+    {
+      "id": "aoa/route-precedence-receipt",
+      "title": "Route precedence and normalization receipt",
+      "trigger": "overlapping route normalization precedence",
+      "owners": [
+        "architecture/interface-contract"
+      ],
+      "phases": [
+        "pre",
+        "execute"
+      ],
+      "aliases": [
+        "overlapping route normalization precedence",
+        "route dispatch order",
+        "static fallback rewrite"
+      ],
+      "source": "EDGE_METHODS.md"
+    },
+    {
+      "id": "aoa/shared-cache-eligibility",
+      "title": "Shared cache eligibility and negative control",
+      "trigger": "shared cache eligibility personalization negative",
+      "owners": [
+        "cloud/cache-semantics"
+      ],
+      "phases": [
+        "pre",
+        "correct",
+        "accept"
+      ],
+      "aliases": [
+        "shared cache eligibility personalization negative",
+        "cache scope negative control",
+        "local emulator cache"
+      ],
+      "source": "EDGE_METHODS.md"
+    },
+    {
+      "id": "aoa/async-process-contract",
+      "title": "Separate start, wait and process completion",
+      "trigger": "wait timeout process lifecycle started",
+      "owners": [
+        "reliability/timeout-reconcile"
+      ],
+      "phases": [
+        "pre",
+        "correct",
+        "accept"
+      ],
+      "aliases": [
+        "wait timeout process lifecycle started",
+        "process handle accepted vs completion",
+        "cancel observation not process"
+      ],
+      "source": "EDGE_METHODS.md"
     }
   ]
 }

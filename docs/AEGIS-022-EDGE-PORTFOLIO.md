@@ -1,0 +1,15 @@
+# AEGIS-022: edge-provider portfolio and promotion decision
+
+Stable ACP 0.2.3 governed a single bounded accession batch; two ACE steps used, scoped research converged. The reusable AEGIS-021 helper joined exact pinned provider objects to the reviewed decisions, without running provider code or touching their accounts. A deterministic stratum sample of ten entries was re-read with no disposition change. This is scoped workflow review, not runtime qualification.
+
+The batch closed 51 entries: 22 Cloudflare, 15 Netlify, 14 Firebase. Ten source contributions produce four portable methods; 20 were covered by existing methods and 21 depend on external runtime or effects. The new methods separate local/remote binding evidence, capture route precedence using benign local cases, preserve shared-cache eligibility and distinct negative controls, and distinguish starting work from waiting for it and proving process exit. Source commit, blob, license, line ranges and disposition are in EDGE_REVIEW.json. No cloud reads, writes, credentials, hosted tests, scripts or deployments.
+
+Candidate 0.2.4-rc.5: 253 advisory methods (160 original + 93 overlays), 474/598 entries dispositioned, 124 pending. 318/318 local Python tests. No plugin update, main merge, CI or release.
+
+## Independent check of rc.4: scoped PASS, promotion HOLD
+
+A separate reviewer compared stable 67dff27a3091185fa09bacb2d2e971f82ecc2472 and rc.4 cf3b0ba8fb9daeca6c73606f2024f119db8aec74 on a real ACP source-disposition task at the recorded Workspace pin. Independently verified all 95 source/license object identities; semantically checked the scoped Forward and Reply-all sections (Forward 34, 36–38, 56–59, blob d433cef541855ab42946da2bc65f3f5fd1a7023c; Reply-all 55–59, blob 1a4e4c8b936e5f150c67a5b0f7c7e115f6f8e674). Candidate lexical hint ranked the actual outbound audience method first; its explicit selection added inherited recipients and attachments review beyond the stable email method. Both arms retained same owner lock, rules and zero budget; scope expansion was rejected; local ACE spent 1/1 and neither arm attained final acceptance. Fresh local reviewer suites: stable 304/304, rc.4 316/316.
+
+The reviewer found that the public standalone packaging recipe omitted six documented modules. This was present in the stable source too, and does not establish a defect in the installed private plugin (its local archive is a delta). The rc.5 commit corrects the copy list. A fresh standalone candidate ZIP made from the corrected recipe was extracted outside the repository: 16 canonical script and data payloads matched by SHA-256, all ten local CLIs started, one new overlay resolved. This does not claim verification of the private native entrypoint.
+
+Keep stable 0.2.3. The independent, real scope review is not the matched, separately initialized trial required by the AEGIS-018 promotion gate. It cannot certify native plugin behavior or general performance. Future promotion must qualify the exact build candidate rather than inherit the earlier rc.4 result uncritically. Neither this hold nor the native verification blocks isolated intake.
