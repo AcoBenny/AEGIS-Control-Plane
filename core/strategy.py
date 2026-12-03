@@ -193,11 +193,98 @@ def specialist_packet(contract, request=None, observations=None):
         return {**out,'decision':'HOLD_AFFECTED','reason':'Recipient, exact inputs, permission or reviewer separation is not established.'}
     return {**out,'decision':'PROPOSAL_ONLY','packet':{
         'recipient':recipient,'role':role,'owner_lock':contract['owner_lock'],'revision':pre['revision'],
+        'contract_id':contract['contract_id'],
         'result':request['result'],'reason':request['reason'],'refs':refs,
         'required_proof':{k:proof[k] for k in obligations},'max_reads':request['max_reads'],'cost_cap':0,
         'constraints':'Review only designated references. No writes, remote calls, spend or further delegation. Stop when the result is supported, a required ref is inaccessible or the read cap is reached.',
         'return':'Result, evidence references, unverified claims and blockers.',
         'grants_authority':False,'independent_review_complete':False}}
+
+
+
+_FEEDBACK_FIELDS = {'contract_id','obligation','observed_ref','gap','impact','result','suggestion'}
+_REVIEW_FIELDS = {'gap_id','observed_refs','material','dependencies_ready','required','independent','route'}
+_FEEDBACK_ROUTES = ('none','direct','skill','specialist')
+_FOLLOWUP_LIMIT = 2
+
+
+def _feedback_ref(value):
+    return isinstance(value,str) and bool(_OPAQUE_REF.fullmatch(value))
+
+
+def review_followup(contract, proposal, review=None, *, history=None, assignment=None, observations=None):
+    """Review one worker hypothesis. All observations/history are caller-verified.
+    No dispatch, authority, semantic authentication or evidence acceptance.
+    Preserve the returned history in the existing checkpoint for the same owner lock.
+    """
+    state = prompt(contract, 'pre', compact=True)
+    owner_lock = state.get('owner_lock', contract.get('owner_lock'))
+    if history is None:
+        history = {'owner_lock':owner_lock,'admitted':[]}
+    if (not isinstance(history,dict) or set(history) != {'owner_lock','admitted'}
+            or history['owner_lock'] != owner_lock
+            or not isinstance(history['admitted'],list) or len(history['admitted']) > _FOLLOWUP_LIMIT
+            or any(not isinstance(row,list) or len(row)!=3 or not all(_feedback_ref(x) for x in row)
+                   for row in history['admitted'])):
+        raise ValueError('invalid coordinator history')
+    history = copy.deepcopy(history)
+    out = {'status':state['status'],'assurance':'GUIDED_ONLY','dispatched':False,
+           'grants_authority':False,'independent_review_complete':False,'history':history}
+    def decision(code, reason):
+        return {**out,'decision':code,'reason':reason}
+
+    if state['status'] != 'READY_GUIDED':
+        return decision('HOLD_AFFECTED','Resolve the contract hold; other authorized direct work stays separate.')
+    if proposal == {}:
+        return decision('NO_FOLLOWUP','No gap proposed; preserve existing acceptance checks.')
+    if (not isinstance(proposal,dict) or set(proposal) != _FEEDBACK_FIELDS
+            or not isinstance(proposal['contract_id'],str) or not re.fullmatch(r'[0-9a-f]{64}',proposal['contract_id'])
+            or not all(_feedback_ref(proposal[k]) for k in ('obligation','observed_ref'))
+            or proposal['suggestion'] not in _FEEDBACK_ROUTES
+            or any(not isinstance(proposal[k],str) or not proposal[k].strip() or len(proposal[k])>240
+                   for k in ('gap','impact','result'))):
+        raise ValueError('invalid worker hypothesis')
+    if proposal['contract_id'] != state['contract_id']:
+        return decision('RECHECK_SNAPSHOT','Refresh the observation against the exact current contract.')
+    obligation, ref = proposal['obligation'], proposal['observed_ref']
+    if not any(r['id']==obligation for r in contract['rules']):
+        return decision('HOLD_AFFECTED','Do not expand the frozen contract from a worker submission.')
+    if (not isinstance(review,dict) or set(review) != _REVIEW_FIELDS or not _feedback_ref(review['gap_id'])
+            or review['route'] not in _FEEDBACK_ROUTES
+            or any(type(review[k]) is not bool for k in ('material','dependencies_ready','required','independent'))):
+        raise ValueError('invalid coordinator review')
+    refs = strings(review['observed_refs'],'coordinator observations')
+    if len(refs)>8 or not all(_feedback_ref(x) for x in refs):
+        raise ValueError('invalid coordinator observation refs')
+    route = review['route']
+    hold = 'HOLD_REQUIRED' if review['required'] or review['independent'] else 'DISMISS_OPTIONAL'
+    if any(row[0]==obligation and row[2]==ref for row in history['admitted']):
+        return decision('NO_NEW_EVIDENCE','Same obligation and observed reference; do not repeat or clear acceptance holds.')
+    if not review['material'] or ref not in refs or route=='none':
+        return decision(hold,'No verified material observation or usable approved route.')
+    if not review['dependencies_ready']:
+        return decision('WAIT_DEPENDENCY','Recheck only after the actual prerequisite is observed.')
+    if review['independent'] and (route!='specialist' or not isinstance(assignment,dict)
+                                 or assignment.get('role')!='independent_review'):
+        return decision('HOLD_REQUIRED','A local or ordinary specialist check cannot replace independent review.')
+    if len(history['admitted']) >= _FOLLOWUP_LIMIT:
+        return decision(hold,'Follow-up cap reached; retain unresolved required evidence in the existing checkpoint.')
+    if route=='specialist':
+        if not isinstance(assignment,dict) or assignment.get('obligations') != [obligation]:
+            return decision('HOLD_AFFECTED','Coordinator must scope one exact obligation before proposing a handoff.')
+        if observations is None:
+            return decision('HOLD_AFFECTED','Recheck current recipient, permissions and allowed inputs.')
+        packet = specialist_packet(contract, assignment, observations)
+        if packet['decision']!='PROPOSAL_ONLY':
+            return decision(packet['decision'],packet['reason'])
+        result = {**decision('PROPOSAL_ONLY','Revalidate the packet and current scope before any separate authorized handoff.'),
+                  'packet':packet['packet']}
+    else:
+        code = {'direct':'CHECK_DIRECT','skill':'CHECK_WITH_SKILL'}[route]
+        result = {**decision(code,'Coordinator owns the check; worker prose is advisory only.'),
+                  'obligation':obligation,'observed_ref':ref}
+    history['admitted'].append([obligation,review['gap_id'],ref])
+    return result
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
@@ -205,6 +292,7 @@ def main():
     mode=p.add_mutually_exclusive_group()
     mode.add_argument('--phase',choices=PHASES)
     mode.add_argument('--specialist-packet',type=Path,help='Reviewed request/observations JSON; local proposal only')
+    mode.add_argument('--review-followup',type=Path,help='Worker hypothesis and verified coordinator review; local only')
     p.add_argument('--compact',action='store_true',help='Use advisory card references in pre/execute phase output')
     a=p.parse_args()
     if a.compact and not a.phase: p.error('--compact requires --phase')
@@ -217,6 +305,9 @@ def main():
     if a.specialist_packet:
         packet_data=json.loads(a.specialist_packet.read_text(encoding='utf-8'))
         result=specialist_packet(result,**packet_data)
+    elif a.review_followup:
+        feedback = json.loads(a.review_followup.read_text(encoding='utf-8'))
+        result = review_followup(result, **feedback)
     elif a.phase:
         result=prompt(result,a.phase,compact=a.compact)
     print(json.dumps(result,ensure_ascii=False,sort_keys=True))
