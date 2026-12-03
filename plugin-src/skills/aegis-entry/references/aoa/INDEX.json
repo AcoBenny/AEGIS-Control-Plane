@@ -735,6 +735,539 @@
         "livrare executabil"
       ],
       "source": "DESIGN_DELIVERY_METHODS.md"
+    },
+    {
+      "id": "aoa/seeded-variation",
+      "title": "Reproducible generative variation",
+      "trigger": "Generative art or procedural simulation must support repeatable variations",
+      "owners": [
+        "creative/morphological-map",
+        "experiment/sensitivity-design"
+      ],
+      "phases": [
+        "pre",
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "seeded randomness",
+        "generative parameters",
+        "repeatable art",
+        "variatie parametrica"
+      ],
+      "source": "AUTHORING_METHODS.md"
+    },
+    {
+      "id": "aoa/theme-fidelity",
+      "title": "Theme token fidelity and fallback",
+      "trigger": "A document, dashboard or slide set needs a consistent theme across renderers",
+      "owners": [
+        "integrations/design-handoff",
+        "ux/contrast-state"
+      ],
+      "phases": [
+        "pre",
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "brand theme font fallback",
+        "semantic color tokens",
+        "tema fonturi",
+        "contrast branding"
+      ],
+      "source": "AUTHORING_METHODS.md"
+    },
+    {
+      "id": "aoa/subject-led-design",
+      "title": "Subject-specific visual direction",
+      "trigger": "New visual or UI concepts risk looking interchangeable despite different briefs",
+      "owners": [
+        "aoa/design-intent",
+        "creative/counterfactual-design"
+      ],
+      "phases": [
+        "pre",
+        "execute"
+      ],
+      "aliases": [
+        "generic visual default",
+        "subject grounded design",
+        "distinctive typography",
+        "design specific subiect"
+      ],
+      "source": "AUTHORING_METHODS.md"
+    },
+    {
+      "id": "aoa/tracked-edit-integrity",
+      "title": "Tracked document edit integrity",
+      "trigger": "A word-processing document must be changed while preserving tracked edits and original structure",
+      "owners": [
+        "data/import-provenance",
+        "security/artifact-supply-chain"
+      ],
+      "phases": [
+        "pre",
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "docx tracked changes redline",
+        "word revision integrity",
+        "modificari urmarite"
+      ],
+      "source": "AUTHORING_METHODS.md"
+    },
+    {
+      "id": "aoa/audience-report",
+      "title": "Audience-shaped progress communication",
+      "trigger": "An internal status, decision update or incident briefing must be actionable",
+      "owners": [
+        "operations/knowledge-handoff",
+        "operations/responsibility-matrix"
+      ],
+      "phases": [
+        "pre",
+        "accept"
+      ],
+      "aliases": [
+        "progress plans problems",
+        "leadership update",
+        "status report",
+        "raport progres probleme"
+      ],
+      "source": "AUTHORING_METHODS.md"
+    },
+    {
+      "id": "aoa/tool-contract",
+      "title": "Composable tool contract and behavioral coverage",
+      "trigger": "A new agent-facing tool surface must be discoverable and safe",
+      "owners": [
+        "ai/tool-call-reliability",
+        "architecture/interface-contract"
+      ],
+      "phases": [
+        "pre",
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "tool schema structured result",
+        "MCP annotations",
+        "one job per tool",
+        "contract instrument"
+      ],
+      "source": "AUTHORING_METHODS.md"
+    },
+    {
+      "id": "aoa/document-evidence",
+      "title": "Document extraction and render concordance",
+      "trigger": "A PDF or paginated artifact supplies evidence or needs visual validation",
+      "owners": [
+        "data/import-provenance",
+        "aoa/documentation-surface"
+      ],
+      "phases": [
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "PDF page extraction render",
+        "table layout provenance",
+        "document page concordance",
+        "verificare PDF"
+      ],
+      "source": "AUTHORING_METHODS.md"
+    },
+    {
+      "id": "aoa/presentation-file-qa",
+      "title": "Presentation structure and editability QA",
+      "trigger": "A presentation must remain editable and open correctly after creation or template changes",
+      "owners": [
+        "aoa/documentation-surface",
+        "architecture/interface-contract"
+      ],
+      "phases": [
+        "pre",
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "pptx chart schema",
+        "slide relationships",
+        "native editable chart",
+        "verificare prezentare"
+      ],
+      "source": "AUTHORING_METHODS.md"
+    },
+    {
+      "id": "aoa/trigger-contrast",
+      "title": "Skill trigger discrimination",
+      "trigger": "A skill description or selector is being optimized for correct activation",
+      "owners": [
+        "aoa/evaluation-contract",
+        "ai/retrieval-ranking"
+      ],
+      "phases": [
+        "pre",
+        "correct",
+        "accept"
+      ],
+      "aliases": [
+        "should trigger should not",
+        "near miss query",
+        "skill trigger evaluation",
+        "selectie agenti"
+      ],
+      "source": "AUTHORING_METHODS.md"
+    },
+    {
+      "id": "aoa/animation-delivery",
+      "title": "Animated asset delivery envelope",
+      "trigger": "An animated GIF or similar asset has display and file-size constraints",
+      "owners": [
+        "aoa/motion-replay",
+        "aoa/delivery-path"
+      ],
+      "phases": [
+        "pre",
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "GIF duration frame count palette",
+        "animation size budget",
+        "animatie dimensiuni"
+      ],
+      "source": "AUTHORING_METHODS.md"
+    },
+    {
+      "id": "aoa/rendered-state-locator",
+      "title": "Rendered state locator discipline",
+      "trigger": "A dynamic UI test or browser flow relies on element identity across changing states",
+      "owners": [
+        "ux/keyboard-focus",
+        "aoa/viewport-proof"
+      ],
+      "phases": [
+        "execute",
+        "correct",
+        "accept"
+      ],
+      "aliases": [
+        "stale element locator",
+        "DOM snapshot",
+        "dynamic UI readiness",
+        "selector dinamic"
+      ],
+      "source": "AUTHORING_METHODS.md"
+    },
+    {
+      "id": "aoa/spreadsheet-formula-qa",
+      "title": "Spreadsheet formula and value fidelity",
+      "trigger": "A calculated workbook must remain correct and usable after edits",
+      "owners": [
+        "data/import-provenance",
+        "reasoning/construct-validity"
+      ],
+      "phases": [
+        "pre",
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "xlsx formula cache",
+        "recalculation",
+        "formula semantic correctness",
+        "verificare formule"
+      ],
+      "source": "AUTHORING_METHODS.md"
+    },
+    {
+      "id": "aoa/framework-pipeline",
+      "title": "Framework and request-pipeline fit",
+      "trigger": "A versioned web framework app needs a new feature or migration",
+      "owners": [
+        "platform/toolchain-pin",
+        "architecture/interface-contract"
+      ],
+      "phases": [
+        "pre",
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "ASP.NET app model middleware DI",
+        "request pipeline order",
+        "framework version migration"
+      ],
+      "source": "PORTABLE_ENGINEERING_METHODS.md"
+    },
+    {
+      "id": "aoa/app-surface-boundary",
+      "title": "Agent app data and rendering boundary",
+      "trigger": "An agent-facing application needs a tool-only or interactive UI architecture",
+      "owners": [
+        "architecture/data-control-plane",
+        "aoa/tool-contract"
+      ],
+      "phases": [
+        "pre",
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "tool only app widget decoupled",
+        "data render separation",
+        "MCP app architecture",
+        "interfata agent"
+      ],
+      "source": "PORTABLE_ENGINEERING_METHODS.md"
+    },
+    {
+      "id": "aoa/cli-contract",
+      "title": "Durable CLI command contract",
+      "trigger": "A repeated workflow is becoming a portable command-line tool",
+      "owners": [
+        "architecture/interface-contract",
+        "aoa/developer-journey"
+      ],
+      "phases": [
+        "pre",
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "CLI doctor stable JSON discovery resolve",
+        "dry run command",
+        "contract CLI"
+      ],
+      "source": "PORTABLE_ENGINEERING_METHODS.md"
+    },
+    {
+      "id": "aoa/review-thread-scope",
+      "title": "Review thread and change-scope reconciliation",
+      "trigger": "A pull request has multiple review comments that may overlap or be outdated",
+      "owners": [
+        "aoa/finding-reuse",
+        "operations/review-separation"
+      ],
+      "phases": [
+        "pre",
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "PR review thread resolved outdated",
+        "review comment mapping",
+        "comentarii PR"
+      ],
+      "source": "PORTABLE_ENGINEERING_METHODS.md"
+    },
+    {
+      "id": "aoa/ci-receipt",
+      "title": "CI failure receipt and revision matching",
+      "trigger": "A CI failure needs root-cause diagnosis without a redundant build",
+      "owners": [
+        "aoa/checker-receipt",
+        "reliability/repro-environment"
+      ],
+      "phases": [
+        "pre",
+        "correct",
+        "accept"
+      ],
+      "aliases": [
+        "CI check job head SHA",
+        "first actionable log",
+        "eroare pipeline"
+      ],
+      "source": "PORTABLE_ENGINEERING_METHODS.md"
+    },
+    {
+      "id": "aoa/sprite-atlas-integrity",
+      "title": "State-specific sprite atlas integrity",
+      "trigger": "A mascot or agent animation needs a consistent multistate spritesheet",
+      "owners": [
+        "aoa/motion-replay",
+        "aoa/animation-delivery"
+      ],
+      "phases": [
+        "pre",
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "sprite atlas transparent unused cells",
+        "mascot state frame",
+        "pet spritesheet",
+        "animatie mascota"
+      ],
+      "source": "PORTABLE_ENGINEERING_METHODS.md"
+    },
+    {
+      "id": "aoa/notebook-replay",
+      "title": "Notebook top-to-bottom reproducibility",
+      "trigger": "A notebook is used as an experiment or teaching artifact",
+      "owners": [
+        "experiment/model-verification",
+        "data/provenance-bundle"
+      ],
+      "phases": [
+        "pre",
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "notebook clean kernel",
+        "top to bottom execution",
+        "experiment tutorial",
+        "reproducere notebook"
+      ],
+      "source": "PORTABLE_ENGINEERING_METHODS.md"
+    },
+    {
+      "id": "aoa/migration-surface",
+      "title": "Instruction and capability migration inventory",
+      "trigger": "An agent configuration or workflow moves between hosts",
+      "owners": [
+        "security/update-integrity",
+        "architecture/version-negotiation"
+      ],
+      "phases": [
+        "pre",
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "agent skill migration dry run",
+        "hooks mapping",
+        "config compatibility",
+        "migrare instructiuni"
+      ],
+      "source": "PORTABLE_ENGINEERING_METHODS.md"
+    },
+    {
+      "id": "aoa/decision-pre-read",
+      "title": "Decision-oriented meeting preparation",
+      "trigger": "A planning or decision meeting requires useful preparation instead of a generic agenda",
+      "owners": [
+        "operations/responsibility-matrix",
+        "product/value-metric"
+      ],
+      "phases": [
+        "pre",
+        "accept"
+      ],
+      "aliases": [
+        "decision meeting pre-read",
+        "agenda decision owner timebox",
+        "sedinta decizie"
+      ],
+      "source": "PORTABLE_ENGINEERING_METHODS.md"
+    },
+    {
+      "id": "aoa/qa-claim-matrix",
+      "title": "User-facing claim and state coverage",
+      "trigger": "A UI or application change is ready for functional and visual QA",
+      "owners": [
+        "aoa/check-coverage",
+        "aoa/viewport-proof"
+      ],
+      "phases": [
+        "pre",
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "QA user claims control state matrix",
+        "off happy path",
+        "functional visual QA",
+        "testare controale"
+      ],
+      "source": "PORTABLE_ENGINEERING_METHODS.md"
+    },
+    {
+      "id": "aoa/ownership-topology",
+      "title": "Evidence-scoped sensitive-code ownership topology",
+      "trigger": "A repository needs a security ownership or bus-factor analysis",
+      "owners": [
+        "operations/responsibility-matrix",
+        "data/graph-identity"
+      ],
+      "phases": [
+        "pre",
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "bus factor cochange sensitive ownership",
+        "Jaccard graph",
+        "cod sensibil mentenanta"
+      ],
+      "source": "PORTABLE_ENGINEERING_METHODS.md"
+    },
+    {
+      "id": "aoa/threat-coverage",
+      "title": "Runtime threat coverage and assumption sensitivity",
+      "trigger": "A repository-grounded threat model needs explicit coverage of entry points",
+      "owners": [
+        "security/trust-boundary",
+        "aoa/security-assurance"
+      ],
+      "phases": [
+        "pre",
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "threat model entrypoint runtime CI",
+        "asset boundary coverage",
+        "model amenintari"
+      ],
+      "source": "PORTABLE_ENGINEERING_METHODS.md"
+    },
+    {
+      "id": "aoa/audio-output-manifest",
+      "title": "Audio batch and transcript evidence manifest",
+      "trigger": "A TTS or STT workflow must preserve input, output and segment identity",
+      "owners": [
+        "voice/pronunciation-corpus",
+        "voice/stt-locale"
+      ],
+      "phases": [
+        "pre",
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "TTS batch verbatim text",
+        "STT diarization segment validation",
+        "manifest audio",
+        "transcriere voce"
+      ],
+      "source": "PORTABLE_ENGINEERING_METHODS.md"
+    },
+    {
+      "id": "aoa/desktop-launch-proof",
+      "title": "Desktop packaging and real-window launch proof",
+      "trigger": "A Windows desktop build or startup failure needs executable user-visible evidence",
+      "owners": [
+        "platform/windows-process-life",
+        "aoa/delivery-path"
+      ],
+      "phases": [
+        "pre",
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "WinUI packaged unpackaged",
+        "top level window",
+        "desktop launch proof",
+        "lansare Windows"
+      ],
+      "source": "PORTABLE_ENGINEERING_METHODS.md"
     }
   ]
 }

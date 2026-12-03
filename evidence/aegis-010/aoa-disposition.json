@@ -6,10 +6,11 @@
   "counts": {
     "PRIOR_AEGIS_008_ROLE_MAPPING": 14,
     "HOLD_EXTERNAL_RUNTIME_OR_TEAM": 5,
-    "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW": 489,
-    "RETAIN_EXISTING_SCOPED_OVERLAP": 14,
-    "ADAPTED_GUIDED_OFFLINE": 43,
-    "HOLD_EXTERNAL_OR_HOST_RUNTIME": 14,
+    "HOLD_EXTERNAL_OR_HOST_RUNTIME": 30,
+    "ADAPTED_GUIDED_OFFLINE": 74,
+    "RETAIN_EXISTING_SCOPED_OVERLAP": 23,
+    "HOLD_LICENSE_UNVERIFIED": 1,
+    "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW": 432,
     "HOLD_HOST_HOOK_RUNTIME": 2,
     "REJECT_TEST_FIXTURE": 2,
     "PRIOR_SLUG_MATCH_NOT_EQUIVALENCE": 15
@@ -200,8 +201,18 @@
       "revision": "2c5958ecac7cee2b583967a2c4981d0f4a75c579",
       "path": "skills/academy-guide",
       "declared_license": "Complete terms in LICENSE.txt",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
+      "mapping": "learning/knowledge-prereq + aoa/question-economy",
+      "review": {
+        "revision": "2c5958ecac7cee2b583967a2c4981d0f4a75c579",
+        "blob": "cefeaeb20cc29a803af0335d7c7155b066d8770f",
+        "reviewed_lines": "1-65",
+        "license": "Apache-2.0",
+        "license_blob": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+        "decision": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
+        "reason": "Claude Academy external catalog is specific to its service; existing relevance and low-friction guidance retained, no runtime recommendations or stale catalog import.",
+        "scope": "Selected workflow sections only; exact pinned source inspected; upstream referenced scripts and assets not imported or fully audited."
+      }
     },
     {
       "id": "skill:anthropic/algorithmic-art",
@@ -211,8 +222,18 @@
       "revision": "2c5958ecac7cee2b583967a2c4981d0f4a75c579",
       "path": "skills/algorithmic-art",
       "declared_license": "Complete terms in LICENSE.txt",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/seeded-variation",
+      "review": {
+        "revision": "2c5958ecac7cee2b583967a2c4981d0f4a75c579",
+        "blob": "634f6fa42e4e697fa6afd293acd7fb8246574876",
+        "reviewed_lines": "1-65,221-258",
+        "license": "Apache-2.0",
+        "license_blob": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+        "decision": "ADOPT_DISTINCT_STEP",
+        "reason": "Distinct seeded parameter mechanism and repeatable variants beyond general creativity; no p5 template, brand or asset import.",
+        "scope": "Selected workflow sections only; exact pinned source inspected; upstream referenced scripts and assets not imported or fully audited."
+      }
     },
     {
       "id": "skill:anthropic/brand-guidelines",
@@ -222,8 +243,18 @@
       "revision": "2c5958ecac7cee2b583967a2c4981d0f4a75c579",
       "path": "skills/brand-guidelines",
       "declared_license": "Complete terms in LICENSE.txt",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/theme-fidelity",
+      "review": {
+        "revision": "2c5958ecac7cee2b583967a2c4981d0f4a75c579",
+        "blob": "47c72c607bdb5dd81bdea5de2b5e4f3992a5fd59",
+        "reviewed_lines": "1-65",
+        "license": "Apache-2.0",
+        "license_blob": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+        "decision": "MERGE_DISTINCT_STEP",
+        "reason": "Transfer role-based styling and fallback, not Anthropic brand colors/fonts; combine with theme-factory and existing design-handoff.",
+        "scope": "Selected workflow sections only; exact pinned source inspected; upstream referenced scripts and assets not imported or fully audited."
+      }
     },
     {
       "id": "skill:anthropic/canvas-design",
@@ -233,8 +264,18 @@
       "revision": "2c5958ecac7cee2b583967a2c4981d0f4a75c579",
       "path": "skills/canvas-design",
       "declared_license": "Complete terms in LICENSE.txt",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/subject-led-design",
+      "review": {
+        "revision": "2c5958ecac7cee2b583967a2c4981d0f4a75c579",
+        "blob": "9f63fee82de84cd4230e1d0e322247b61eb4c94c",
+        "reviewed_lines": "1-65",
+        "license": "Apache-2.0",
+        "license_blob": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+        "decision": "MERGE_DISTINCT_STEP",
+        "reason": "Visual philosophy and composition serve the subject; existing design-intent/variant-contrast preserved; no fixed output format or template assets.",
+        "scope": "Selected workflow sections only; exact pinned source inspected; upstream referenced scripts and assets not imported or fully audited."
+      }
     },
     {
       "id": "skill:anthropic/discernment-nudge",
@@ -244,8 +285,18 @@
       "revision": "2c5958ecac7cee2b583967a2c4981d0f4a75c579",
       "path": "skills/discernment-nudge",
       "declared_license": "Complete terms in LICENSE.txt",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "aoa/question-economy + reasoning/construct-validity",
+      "review": {
+        "revision": "2c5958ecac7cee2b583967a2c4981d0f4a75c579",
+        "blob": "49ebbcad692ffdf70e518087468609a5c4ab9e22",
+        "reviewed_lines": "1-65,72-100",
+        "license": "Apache-2.0",
+        "license_blob": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+        "decision": "RETAIN_EXISTING_SCOPED_OVERLAP",
+        "reason": "Existing critical assumption and user-decision check covers relevant step. No automatic follow-up nudges or repeated interrogations.",
+        "scope": "Selected workflow sections only; exact pinned source inspected; upstream referenced scripts and assets not imported or fully audited."
+      }
     },
     {
       "id": "skill:anthropic/doc-coauthoring",
@@ -255,8 +306,18 @@
       "revision": "2c5958ecac7cee2b583967a2c4981d0f4a75c579",
       "path": "skills/doc-coauthoring",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "HOLD_LICENSE_UNVERIFIED",
+      "mapping": null,
+      "review": {
+        "revision": "2c5958ecac7cee2b583967a2c4981d0f4a75c579",
+        "blob": "a5a69839ef4a161131d80b6daef10037a9686f4a",
+        "reviewed_lines": "1-65",
+        "license": null,
+        "license_blob": null,
+        "decision": "HOLD_LICENSE_UNVERIFIED",
+        "reason": "Per-skill LICENSE.txt unavailable at pinned revision; no verified redistribution grant for this entry. No imported body; existing task-contract and documentation guidance unaffected.",
+        "scope": "Selected workflow sections only; exact pinned source inspected; upstream referenced scripts and assets not imported or fully audited."
+      }
     },
     {
       "id": "skill:anthropic/docx",
@@ -266,8 +327,18 @@
       "revision": "2c5958ecac7cee2b583967a2c4981d0f4a75c579",
       "path": "skills/docx",
       "declared_license": "Complete terms in LICENSE.txt",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/tracked-edit-integrity",
+      "review": {
+        "revision": "2c5958ecac7cee2b583967a2c4981d0f4a75c579",
+        "blob": "acc50ea0729fc4b22319b25f1277d0db6f3b429a",
+        "reviewed_lines": "1-65",
+        "license": "Apache-2.0",
+        "license_blob": "7a4a3ea2424c09fbe48d455aed1eaa94d9124835",
+        "decision": "ADOPT_DISTINCT_STEP",
+        "reason": "Distinct tracked-change accepted/rejected-view and package validation; no npm scripts, dependencies or upstream editor.",
+        "scope": "Selected workflow sections only; exact pinned source inspected; upstream referenced scripts and assets not imported or fully audited."
+      }
     },
     {
       "id": "skill:anthropic/frontend-design",
@@ -277,8 +348,18 @@
       "revision": "2c5958ecac7cee2b583967a2c4981d0f4a75c579",
       "path": "skills/frontend-design",
       "declared_license": "Complete terms in LICENSE.txt",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/subject-led-design",
+      "review": {
+        "revision": "2c5958ecac7cee2b583967a2c4981d0f4a75c579",
+        "blob": "a5333457c414d20d625f307df945842c0952ecc3",
+        "reviewed_lines": "1-65",
+        "license": "Apache-2.0",
+        "license_blob": "f433b1a53f5b830a205fd2df78e2b34974656c7b",
+        "decision": "ADOPT_DISTINCT_STEP",
+        "reason": "Subject-specific counterfactual design check complements existing design-intent; preserve requirements and accessibility.",
+        "scope": "Selected workflow sections only; exact pinned source inspected; upstream referenced scripts and assets not imported or fully audited."
+      }
     },
     {
       "id": "skill:anthropic/internal-comms",
@@ -288,8 +369,18 @@
       "revision": "2c5958ecac7cee2b583967a2c4981d0f4a75c579",
       "path": "skills/internal-comms",
       "declared_license": "Complete terms in LICENSE.txt",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/audience-report",
+      "review": {
+        "revision": "2c5958ecac7cee2b583967a2c4981d0f4a75c579",
+        "blob": "56ea935b74f371bfeb4c7d3c19d5139df866e73b",
+        "reviewed_lines": "1-33",
+        "license": "Apache-2.0",
+        "license_blob": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+        "decision": "ADOPT_DISTINCT_STEP",
+        "reason": "Progress/plans/problems and purpose-specific communication beyond generic handoff; no external sends or template import.",
+        "scope": "Selected workflow sections only; exact pinned source inspected; upstream referenced scripts and assets not imported or fully audited."
+      }
     },
     {
       "id": "skill:anthropic/mcp-builder",
@@ -299,8 +390,18 @@
       "revision": "2c5958ecac7cee2b583967a2c4981d0f4a75c579",
       "path": "skills/mcp-builder",
       "declared_license": "Complete terms in LICENSE.txt",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/tool-contract",
+      "review": {
+        "revision": "2c5958ecac7cee2b583967a2c4981d0f4a75c579",
+        "blob": "d61a9056202a0f8b2d064c896e62f415c45b1bf1",
+        "reviewed_lines": "1-65,104-136,162-190",
+        "license": "Apache-2.0",
+        "license_blob": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+        "decision": "ADOPT_DISTINCT_STEP",
+        "reason": "Tool discoverability, input/output typing and stable multi-step read-only evaluation complement existing schema and tool reliability; no SDK or external service.",
+        "scope": "Selected workflow sections only; exact pinned source inspected; upstream referenced scripts and assets not imported or fully audited."
+      }
     },
     {
       "id": "skill:anthropic/pdf",
@@ -310,8 +411,18 @@
       "revision": "2c5958ecac7cee2b583967a2c4981d0f4a75c579",
       "path": "skills/pdf",
       "declared_license": "Complete terms in LICENSE.txt",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/document-evidence",
+      "review": {
+        "revision": "2c5958ecac7cee2b583967a2c4981d0f4a75c579",
+        "blob": "9f606f1cd68dcab9dabb75b548e90c1de028b8a2",
+        "reviewed_lines": "1-65,250-315",
+        "license": "Apache-2.0",
+        "license_blob": "7a4a3ea2424c09fbe48d455aed1eaa94d9124835",
+        "decision": "MERGE_DISTINCT_STEP",
+        "reason": "Format-aware extraction and page identity combined with OpenAI visual evidence method; no PDF/OCR dependencies bundled.",
+        "scope": "Selected workflow sections only; exact pinned source inspected; upstream referenced scripts and assets not imported or fully audited."
+      }
     },
     {
       "id": "skill:anthropic/pptx",
@@ -321,8 +432,18 @@
       "revision": "2c5958ecac7cee2b583967a2c4981d0f4a75c579",
       "path": "skills/pptx",
       "declared_license": "Complete terms in LICENSE.txt",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/presentation-file-qa",
+      "review": {
+        "revision": "2c5958ecac7cee2b583967a2c4981d0f4a75c579",
+        "blob": "a90df9c7e8f47c474c58f367faba57b66ff14cbb",
+        "reviewed_lines": "1-65,166-220",
+        "license": "Apache-2.0",
+        "license_blob": "7a4a3ea2424c09fbe48d455aed1eaa94d9124835",
+        "decision": "ADOPT_DISTINCT_STEP",
+        "reason": "Separate package/chart correctness, editability and render/placeholder QA; no script or generator import.",
+        "scope": "Selected workflow sections only; exact pinned source inspected; upstream referenced scripts and assets not imported or fully audited."
+      }
     },
     {
       "id": "skill:anthropic/skill-creator",
@@ -332,8 +453,18 @@
       "revision": "2c5958ecac7cee2b583967a2c4981d0f4a75c579",
       "path": "skills/skill-creator",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/trigger-contrast",
+      "review": {
+        "revision": "2c5958ecac7cee2b583967a2c4981d0f4a75c579",
+        "blob": "65b3a402dbd09b8e83f9d637c6b553875189085c",
+        "reviewed_lines": "1-65,292-360",
+        "license": "Apache-2.0",
+        "license_blob": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+        "decision": "ADOPT_DISTINCT_STEP",
+        "reason": "Near-miss trigger negatives and distinct routing versus quality metrics complement existing PPE, precommit and skill-edit-ladder. No comparator agent or optimizer calls.",
+        "scope": "Selected workflow sections only; exact pinned source inspected; upstream referenced scripts and assets not imported or fully audited."
+      }
     },
     {
       "id": "skill:anthropic/slack-gif-creator",
@@ -343,8 +474,18 @@
       "revision": "2c5958ecac7cee2b583967a2c4981d0f4a75c579",
       "path": "skills/slack-gif-creator",
       "declared_license": "Complete terms in LICENSE.txt",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/animation-delivery",
+      "review": {
+        "revision": "2c5958ecac7cee2b583967a2c4981d0f4a75c579",
+        "blob": "16660d8ceb77af47986bba1c9176c2ff3f287a91",
+        "reviewed_lines": "1-65",
+        "license": "Apache-2.0",
+        "license_blob": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+        "decision": "ADOPT_DISTINCT_STEP",
+        "reason": "Target dimensions, cadence, palette and file-size envelope complement existing motion replay; no Slack upload or tools.",
+        "scope": "Selected workflow sections only; exact pinned source inspected; upstream referenced scripts and assets not imported or fully audited."
+      }
     },
     {
       "id": "skill:anthropic/theme-factory",
@@ -354,8 +495,18 @@
       "revision": "2c5958ecac7cee2b583967a2c4981d0f4a75c579",
       "path": "skills/theme-factory",
       "declared_license": "Complete terms in LICENSE.txt",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/theme-fidelity",
+      "review": {
+        "revision": "2c5958ecac7cee2b583967a2c4981d0f4a75c579",
+        "blob": "90dfceaf2ecdc191a4dcfb0069768a9560638998",
+        "reviewed_lines": "1-60",
+        "license": "Apache-2.0",
+        "license_blob": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+        "decision": "ADOPT_DISTINCT_STEP",
+        "reason": "Merge user-approved token roles and consistent cross-format styling with brand-guidelines; no theme files, branding or fonts.",
+        "scope": "Selected workflow sections only; exact pinned source inspected; upstream referenced scripts and assets not imported or fully audited."
+      }
     },
     {
       "id": "skill:anthropic/web-artifacts-builder",
@@ -365,8 +516,18 @@
       "revision": "2c5958ecac7cee2b583967a2c4981d0f4a75c579",
       "path": "skills/web-artifacts-builder",
       "declared_license": "Complete terms in LICENSE.txt",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "platform/web-offline-cache + aoa/delivery-path",
+      "review": {
+        "revision": "2c5958ecac7cee2b583967a2c4981d0f4a75c579",
+        "blob": "8b39b19f259b4216ecb07574741dd8eaa9863a07",
+        "reviewed_lines": "1-65",
+        "license": "Apache-2.0",
+        "license_blob": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+        "decision": "RETAIN_EXISTING_SCOPED_OVERLAP",
+        "reason": "Existing offline asset inventory, cold launch and delivery path retain the portable invariant; upstream npm bundling and host artifact tooling excluded.",
+        "scope": "Selected workflow sections only; exact pinned source inspected; upstream referenced scripts and assets not imported or fully audited."
+      }
     },
     {
       "id": "skill:anthropic/webapp-testing",
@@ -376,8 +537,18 @@
       "revision": "2c5958ecac7cee2b583967a2c4981d0f4a75c579",
       "path": "skills/webapp-testing",
       "declared_license": "Complete terms in LICENSE.txt",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/rendered-state-locator",
+      "review": {
+        "revision": "2c5958ecac7cee2b583967a2c4981d0f4a75c579",
+        "blob": "4726215301db64a0cc4d41fc3219c61f37a30f4a",
+        "reviewed_lines": "1-65,65-96",
+        "license": "Apache-2.0",
+        "license_blob": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+        "decision": "ADOPT_DISTINCT_STEP",
+        "reason": "Rendered DOM inspection before action and stable locators; combine with OpenAI playwright refresh; no server or browser dependency.",
+        "scope": "Selected workflow sections only; exact pinned source inspected; upstream referenced scripts and assets not imported or fully audited."
+      }
     },
     {
       "id": "skill:anthropic/xlsx",
@@ -387,8 +558,18 @@
       "revision": "2c5958ecac7cee2b583967a2c4981d0f4a75c579",
       "path": "skills/xlsx",
       "declared_license": "Complete terms in LICENSE.txt",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/spreadsheet-formula-qa",
+      "review": {
+        "revision": "2c5958ecac7cee2b583967a2c4981d0f4a75c579",
+        "blob": "cc347203f2247b009b8ea34574bccfa62fce3669",
+        "reviewed_lines": "1-65",
+        "license": "Apache-2.0",
+        "license_blob": "7a4a3ea2424c09fbe48d455aed1eaa94d9124835",
+        "decision": "ADOPT_DISTINCT_STEP",
+        "reason": "Separate formulas from cached values, semantic correctness from clean recalc, preserve external links; no recalculation engine imported.",
+        "scope": "Selected workflow sections only; exact pinned source inspected; upstream referenced scripts and assets not imported or fully audited."
+      }
     },
     {
       "id": "skill:aoa-curated/aoa-design-shotgun-html",
@@ -6470,8 +6651,18 @@
       "revision": "49f948faa9258a0c61caceaf225e179651397431",
       "path": "skills/.curated/aspnet-core",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/framework-pipeline",
+      "review": {
+        "revision": "49f948faa9258a0c61caceaf225e179651397431",
+        "blob": "c71ed6e705c44038fbcd2e37a3e12c3a81683fdf",
+        "reviewed_lines": "1-62",
+        "license": "Apache-2.0",
+        "license_blob": "7a4a3ea2424c09fbe48d455aed1eaa94d9124835",
+        "decision": "ADOPT_DISTINCT_STEP",
+        "reason": "Framework model and middleware/pipeline contract before features or migration; no fixed current version or reference dependencies copied.",
+        "scope": "Selected workflow sections only; exact pinned source inspected; upstream referenced scripts and assets not imported or fully audited."
+      }
     },
     {
       "id": "skill:github-skills/openai/skills/chatgpt-apps",
@@ -6481,8 +6672,18 @@
       "revision": "49f948faa9258a0c61caceaf225e179651397431",
       "path": "skills/.curated/chatgpt-apps",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/app-surface-boundary",
+      "review": {
+        "revision": "49f948faa9258a0c61caceaf225e179651397431",
+        "blob": "6280a08c57db44ab622dcccbd853e01005edfcbd",
+        "reviewed_lines": "1-85,80-155",
+        "license": "Apache-2.0",
+        "license_blob": "145d9443e3e7da910ac0b1e7c8afda86cfefde3a",
+        "decision": "ADOPT_DISTINCT_STEP",
+        "reason": "App archetype and decoupled data/render interaction surface complement MCP tool contract; no SDK, service or submission.",
+        "scope": "Selected workflow sections only; exact pinned source inspected; upstream referenced scripts and assets not imported or fully audited."
+      }
     },
     {
       "id": "skill:github-skills/openai/skills/cli-creator",
@@ -6492,8 +6693,18 @@
       "revision": "49f948faa9258a0c61caceaf225e179651397431",
       "path": "skills/.curated/cli-creator",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/cli-contract",
+      "review": {
+        "revision": "49f948faa9258a0c61caceaf225e179651397431",
+        "blob": "60e5a9a03f89cf66a60aa798bfc6f3c3fa5ed8c4",
+        "reviewed_lines": "1-85,86-161",
+        "license": "Apache-2.0",
+        "license_blob": "13e25df86ce06eb6488e6a6bc5c5847f5dedc352",
+        "decision": "ADOPT_DISTINCT_STEP",
+        "reason": "Durable command shape with doctor/resolve/read/write and cross-working-directory proof distinct from generic setup UX; no install/auth/API.",
+        "scope": "Selected workflow sections only; exact pinned source inspected; upstream referenced scripts and assets not imported or fully audited."
+      }
     },
     {
       "id": "skill:github-skills/openai/skills/cloudflare-deploy",
@@ -6503,8 +6714,18 @@
       "revision": "49f948faa9258a0c61caceaf225e179651397431",
       "path": "skills/.curated/cloudflare-deploy",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
+      "mapping": "cloud/cloud-fit + cloud/serverless-state",
+      "review": {
+        "revision": "49f948faa9258a0c61caceaf225e179651397431",
+        "blob": "e2d73abb7e5a550af3d9e40797a28259bddba97d",
+        "reviewed_lines": "1-85",
+        "license": "Apache-2.0",
+        "license_blob": "13e25df86ce06eb6488e6a6bc5c5847f5dedc352",
+        "decision": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
+        "reason": "Provider deployment, auth and privileged network calls require external runtime; retain generic hosting and state decisions, no Cloudflare service import.",
+        "scope": "Selected workflow sections only; exact pinned source inspected; upstream referenced scripts and assets not imported or fully audited."
+      }
     },
     {
       "id": "skill:github-skills/openai/skills/define-goal",
@@ -6514,8 +6735,18 @@
       "revision": "49f948faa9258a0c61caceaf225e179651397431",
       "path": "skills/.curated/define-goal",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "ACP owner lock + product/value-metric + ACE",
+      "review": {
+        "revision": "49f948faa9258a0c61caceaf225e179651397431",
+        "blob": "87f111bd700e0d993465f7ac741847b5daee57d6",
+        "reviewed_lines": "1-85,86-100",
+        "license": "Apache-2.0",
+        "license_blob": "13e25df86ce06eb6488e6a6bc5c5847f5dedc352",
+        "decision": "RETAIN_EXISTING_SCOPED_OVERLAP",
+        "reason": "Measurable objective, verification and stop conditions already stronger in ACP; no host goal tool or new ledger.",
+        "scope": "Selected workflow sections only; exact pinned source inspected; upstream referenced scripts and assets not imported or fully audited."
+      }
     },
     {
       "id": "skill:github-skills/openai/skills/figma",
@@ -6525,8 +6756,18 @@
       "revision": "49f948faa9258a0c61caceaf225e179651397431",
       "path": "skills/.curated/figma",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
+      "mapping": "integrations/design-handoff",
+      "review": {
+        "revision": "49f948faa9258a0c61caceaf225e179651397431",
+        "blob": "b4f18d2969fe827778b13b5a0fb08a158ec091b1",
+        "reviewed_lines": "1-43",
+        "license": "Figma Developer Terms; redistribution not qualified",
+        "license_blob": "61ff4a8ed958746367201cbedaf4a0d5dc407e42",
+        "decision": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
+        "reason": "Figma MCP dependency and Figma Developer Terms not cleared for redistribution; existing design handoff covers portable parity.",
+        "scope": "Selected workflow sections only; exact pinned source inspected; upstream referenced scripts and assets not imported or fully audited."
+      }
     },
     {
       "id": "skill:github-skills/openai/skills/figma-code-connect-components",
@@ -6536,8 +6777,18 @@
       "revision": "49f948faa9258a0c61caceaf225e179651397431",
       "path": "skills/.curated/figma-code-connect-components",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
+      "mapping": "integrations/design-handoff",
+      "review": {
+        "revision": "49f948faa9258a0c61caceaf225e179651397431",
+        "blob": "d417e16baf15bad3f1dd147d562c8b2578e4b4bd",
+        "reviewed_lines": "1-55",
+        "license": null,
+        "license_blob": null,
+        "decision": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
+        "reason": "Provider-specific mapping mutation, published team library and plan dependency; no individual license file confirmed; no import.",
+        "scope": "Selected workflow sections only; exact pinned source inspected; upstream referenced scripts and assets not imported or fully audited."
+      }
     },
     {
       "id": "skill:github-skills/openai/skills/figma-create-design-system-rules",
@@ -6547,8 +6798,18 @@
       "revision": "49f948faa9258a0c61caceaf225e179651397431",
       "path": "skills/.curated/figma-create-design-system-rules",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
+      "mapping": "integrations/design-handoff + aoa/theme-fidelity",
+      "review": {
+        "revision": "49f948faa9258a0c61caceaf225e179651397431",
+        "blob": "42cc4ce838276cb68a14bbb29c5a6f1e19b6e50d",
+        "reviewed_lines": "1-55",
+        "license": null,
+        "license_blob": null,
+        "decision": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
+        "reason": "Requires Figma MCP and project rule mutation; license unavailable. Existing token and source provenance covers portable need.",
+        "scope": "Selected workflow sections only; exact pinned source inspected; upstream referenced scripts and assets not imported or fully audited."
+      }
     },
     {
       "id": "skill:github-skills/openai/skills/figma-create-new-file",
@@ -6558,8 +6819,18 @@
       "revision": "49f948faa9258a0c61caceaf225e179651397431",
       "path": "skills/.curated/figma-create-new-file",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
+      "mapping": null,
+      "review": {
+        "revision": "49f948faa9258a0c61caceaf225e179651397431",
+        "blob": "8f74967b9bb4c26b3b8e2a8d102f004d6962ae0d",
+        "reviewed_lines": "1-55",
+        "license": null,
+        "license_blob": null,
+        "decision": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
+        "reason": "External workspace file creation with plan selection; license unavailable; no standalone offline method.",
+        "scope": "Selected workflow sections only; exact pinned source inspected; upstream referenced scripts and assets not imported or fully audited."
+      }
     },
     {
       "id": "skill:github-skills/openai/skills/figma-generate-design",
@@ -6569,8 +6840,18 @@
       "revision": "49f948faa9258a0c61caceaf225e179651397431",
       "path": "skills/.curated/figma-generate-design",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
+      "mapping": "integrations/design-handoff + aoa/viewport-proof",
+      "review": {
+        "revision": "49f948faa9258a0c61caceaf225e179651397431",
+        "blob": "f71d7e71600e84e95639ca2b3e2b8578ac50c3ea",
+        "reviewed_lines": "1-55",
+        "license": null,
+        "license_blob": null,
+        "decision": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
+        "reason": "Requires MCP canvas mutations, screenshot capture and published libraries; license unavailable; no raw script or deletion operation.",
+        "scope": "Selected workflow sections only; exact pinned source inspected; upstream referenced scripts and assets not imported or fully audited."
+      }
     },
     {
       "id": "skill:github-skills/openai/skills/figma-generate-library",
@@ -6580,8 +6861,18 @@
       "revision": "49f948faa9258a0c61caceaf225e179651397431",
       "path": "skills/.curated/figma-generate-library",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
+      "mapping": "aoa/theme-fidelity + integrations/design-handoff",
+      "review": {
+        "revision": "49f948faa9258a0c61caceaf225e179651397431",
+        "blob": "0c162901c29dba36094c324cd9ffabd2a6b33498",
+        "reviewed_lines": "1-65",
+        "license": null,
+        "license_blob": null,
+        "decision": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
+        "reason": "Mandatory many external canvas calls/checkpoints and libraries; no license verified. Existing scope and token guidance retained.",
+        "scope": "Selected workflow sections only; exact pinned source inspected; upstream referenced scripts and assets not imported or fully audited."
+      }
     },
     {
       "id": "skill:github-skills/openai/skills/figma-implement-design",
@@ -6591,8 +6882,18 @@
       "revision": "49f948faa9258a0c61caceaf225e179651397431",
       "path": "skills/.curated/figma-implement-design",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
+      "mapping": "integrations/design-handoff + aoa/viewport-proof",
+      "review": {
+        "revision": "49f948faa9258a0c61caceaf225e179651397431",
+        "blob": "9aacde6657a913db819d7938f3fd1888ff643c6a",
+        "reviewed_lines": "1-65",
+        "license": "Figma Developer Terms; redistribution not qualified",
+        "license_blob": "61ff4a8ed958746367201cbedaf4a0d5dc407e42",
+        "decision": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
+        "reason": "Figma-specific source access and terms not cleared; no external server or artifacts copied.",
+        "scope": "Selected workflow sections only; exact pinned source inspected; upstream referenced scripts and assets not imported or fully audited."
+      }
     },
     {
       "id": "skill:github-skills/openai/skills/figma-use",
@@ -6602,8 +6903,18 @@
       "revision": "49f948faa9258a0c61caceaf225e179651397431",
       "path": "skills/.curated/figma-use",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
+      "mapping": "reliability/idempotent-effects + architecture/interface-contract",
+      "review": {
+        "revision": "49f948faa9258a0c61caceaf225e179651397431",
+        "blob": "4b0e23f53d8160e1623177f518535d1588a53c69",
+        "reviewed_lines": "1-65",
+        "license": null,
+        "license_blob": null,
+        "decision": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
+        "reason": "Specific API JavaScript execution and remote mutation; license unavailable; no bypass of effect reconciliation.",
+        "scope": "Selected workflow sections only; exact pinned source inspected; upstream referenced scripts and assets not imported or fully audited."
+      }
     },
     {
       "id": "skill:github-skills/openai/skills/gh-address-comments",
@@ -6613,8 +6924,18 @@
       "revision": "49f948faa9258a0c61caceaf225e179651397431",
       "path": "skills/.curated/gh-address-comments",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/review-thread-scope",
+      "review": {
+        "revision": "49f948faa9258a0c61caceaf225e179651397431",
+        "blob": "0ee19e080dc9f0b082157080d1e65511ddc49e7e",
+        "reviewed_lines": "1-26",
+        "license": "Apache-2.0",
+        "license_blob": "7a4a3ea2424c09fbe48d455aed1eaa94d9124835",
+        "decision": "ADOPT_DISTINCT_STEP",
+        "reason": "Review comment-to-fix mapping and scoped selection, reuse finding-reuse; no gh CLI, auth escalation or posting.",
+        "scope": "Selected workflow sections only; exact pinned source inspected; upstream referenced scripts and assets not imported or fully audited."
+      }
     },
     {
       "id": "skill:github-skills/openai/skills/gh-fix-ci",
@@ -6624,8 +6945,18 @@
       "revision": "49f948faa9258a0c61caceaf225e179651397431",
       "path": "skills/.curated/gh-fix-ci",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/ci-receipt",
+      "review": {
+        "revision": "49f948faa9258a0c61caceaf225e179651397431",
+        "blob": "76bdeb6a7bff93cbe924c0652f1fd7a3c3ffc46c",
+        "reviewed_lines": "1-65",
+        "license": "Apache-2.0",
+        "license_blob": "13e25df86ce06eb6488e6a6bc5c5847f5dedc352",
+        "decision": "ADOPT_DISTINCT_STEP",
+        "reason": "Exact check/run/log-to-revision mapping and missing-log classification distinct from generic checker receipt; no new Actions or external tool requirement.",
+        "scope": "Selected workflow sections only; exact pinned source inspected; upstream referenced scripts and assets not imported or fully audited."
+      }
     },
     {
       "id": "skill:github-skills/openai/skills/hatch-pet",
@@ -6635,8 +6966,18 @@
       "revision": "49f948faa9258a0c61caceaf225e179651397431",
       "path": "skills/.curated/hatch-pet",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/sprite-atlas-integrity",
+      "review": {
+        "revision": "49f948faa9258a0c61caceaf225e179651397431",
+        "blob": "5f6e79a444d2a1ccb38cec02fa6830c7bb2521ba",
+        "reviewed_lines": "1-65,120-180",
+        "license": "Apache-2.0",
+        "license_blob": "13e25df86ce06eb6488e6a6bc5c5847f5dedc352",
+        "decision": "ADOPT_DISTINCT_STEP",
+        "reason": "Canonical visual identity, distinct state poses and atlas validation; no imagegen, worker orchestration, cleanup or fixed host atlas dimensions.",
+        "scope": "Selected workflow sections only; exact pinned source inspected; upstream referenced scripts and assets not imported or fully audited."
+      }
     },
     {
       "id": "skill:github-skills/openai/skills/jupyter-notebook",
@@ -6646,8 +6987,18 @@
       "revision": "49f948faa9258a0c61caceaf225e179651397431",
       "path": "skills/.curated/jupyter-notebook",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/notebook-replay",
+      "review": {
+        "revision": "49f948faa9258a0c61caceaf225e179651397431",
+        "blob": "e1d1748cac9e9313c8229763751714628d1f6853",
+        "reviewed_lines": "1-65,65-108",
+        "license": "Apache-2.0",
+        "license_blob": "13e25df86ce06eb6488e6a6bc5c5847f5dedc352",
+        "decision": "ADOPT_DISTINCT_STEP",
+        "reason": "Experiment/tutorial intent and top-to-bottom reproducibility as a distinct deliverable; no notebook dependencies/templates.",
+        "scope": "Selected workflow sections only; exact pinned source inspected; upstream referenced scripts and assets not imported or fully audited."
+      }
     },
     {
       "id": "skill:github-skills/openai/skills/linear",
@@ -6657,8 +7008,18 @@
       "revision": "49f948faa9258a0c61caceaf225e179651397431",
       "path": "skills/.curated/linear",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
+      "mapping": "operations/knowledge-handoff + integrations/workspace-access",
+      "review": {
+        "revision": "49f948faa9258a0c61caceaf225e179651397431",
+        "blob": "6982ccbe4835ed207f6c7c0b2f011d903dbe2960",
+        "reviewed_lines": "1-65",
+        "license": "Apache-2.0",
+        "license_blob": "7a4a3ea2424c09fbe48d455aed1eaa94d9124835",
+        "decision": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
+        "reason": "External issue/project creation and OAuth setup; existing planning and scope control retained.",
+        "scope": "Selected workflow sections only; exact pinned source inspected; upstream referenced scripts and assets not imported or fully audited."
+      }
     },
     {
       "id": "skill:github-skills/openai/skills/migrate-to-codex",
@@ -6668,8 +7029,18 @@
       "revision": "49f948faa9258a0c61caceaf225e179651397431",
       "path": "skills/.curated/migrate-to-codex",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/migration-surface",
+      "review": {
+        "revision": "49f948faa9258a0c61caceaf225e179651397431",
+        "blob": "b1c001b70e8cf326b8196e153b87811a43b23d48",
+        "reviewed_lines": "1-65",
+        "license": "Apache-2.0",
+        "license_blob": "7a4a3ea2424c09fbe48d455aed1eaa94d9124835",
+        "decision": "ADOPT_DISTINCT_STEP",
+        "reason": "Active/inactive migration surfaces and manual unsupported-item dispositions distinct from generic artifact update; no migrator, hooks, configs or writes.",
+        "scope": "Selected workflow sections only; exact pinned source inspected; upstream referenced scripts and assets not imported or fully audited."
+      }
     },
     {
       "id": "skill:github-skills/openai/skills/netlify-deploy",
@@ -6679,8 +7050,18 @@
       "revision": "49f948faa9258a0c61caceaf225e179651397431",
       "path": "skills/.curated/netlify-deploy",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
+      "mapping": "cloud/cloud-fit + aoa/bounded-health-check",
+      "review": {
+        "revision": "49f948faa9258a0c61caceaf225e179651397431",
+        "blob": "52075090a6644b104fc34837c9923b403d949369",
+        "reviewed_lines": "1-65",
+        "license": "Apache-2.0",
+        "license_blob": "13e25df86ce06eb6488e6a6bc5c5847f5dedc352",
+        "decision": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
+        "reason": "External deploy and auth operations; generic deployment decisions already present, no service installation.",
+        "scope": "Selected workflow sections only; exact pinned source inspected; upstream referenced scripts and assets not imported or fully audited."
+      }
     },
     {
       "id": "skill:github-skills/openai/skills/notion-knowledge-capture",
@@ -6690,8 +7071,18 @@
       "revision": "49f948faa9258a0c61caceaf225e179651397431",
       "path": "skills/.curated/notion-knowledge-capture",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "APM + decision_memory + AKG",
+      "review": {
+        "revision": "49f948faa9258a0c61caceaf225e179651397431",
+        "blob": "5d347f66e6b494328a81f3ecb4fd7865f95b0067",
+        "reviewed_lines": "1-57",
+        "license": "MIT",
+        "license_blob": "08717083b66cc66a7d45267fd9a6998e79bddf04",
+        "decision": "RETAIN_EXISTING_SCOPED_OVERLAP",
+        "reason": "Existing typed scoped memory, provenance and graph links cover capture and relations without Notion workspace mutation.",
+        "scope": "Selected workflow sections only; exact pinned source inspected; upstream referenced scripts and assets not imported or fully audited."
+      }
     },
     {
       "id": "skill:github-skills/openai/skills/notion-meeting-intelligence",
@@ -6701,8 +7092,18 @@
       "revision": "49f948faa9258a0c61caceaf225e179651397431",
       "path": "skills/.curated/notion-meeting-intelligence",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/decision-pre-read",
+      "review": {
+        "revision": "49f948faa9258a0c61caceaf225e179651397431",
+        "blob": "efc716839ee614cf57efb3858fcfb538e0c4a8d9",
+        "reviewed_lines": "1-61",
+        "license": "MIT",
+        "license_blob": "08717083b66cc66a7d45267fd9a6998e79bddf04",
+        "decision": "ADOPT_DISTINCT_STEP",
+        "reason": "Distinct agenda/pre-read outputs with decisions and role/timebox; no Notion, meeting data transfer or external publication.",
+        "scope": "Selected workflow sections only; exact pinned source inspected; upstream referenced scripts and assets not imported or fully audited."
+      }
     },
     {
       "id": "skill:github-skills/openai/skills/notion-research-documentation",
@@ -6712,8 +7113,18 @@
       "revision": "49f948faa9258a0c61caceaf225e179651397431",
       "path": "skills/.curated/notion-research-documentation",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "DRP/ARD + aoa/documentation-surface",
+      "review": {
+        "revision": "49f948faa9258a0c61caceaf225e179651397431",
+        "blob": "4bd40dbe0eb8d9d8920e3a4d705b38b4887623c7",
+        "reviewed_lines": "1-60",
+        "license": "MIT",
+        "license_blob": "08717083b66cc66a7d45267fd9a6998e79bddf04",
+        "decision": "RETAIN_EXISTING_SCOPED_OVERLAP",
+        "reason": "Source-linked brief/summary/comparison and gaps already covered by progressive research; no external workspace writes.",
+        "scope": "Selected workflow sections only; exact pinned source inspected; upstream referenced scripts and assets not imported or fully audited."
+      }
     },
     {
       "id": "skill:github-skills/openai/skills/notion-spec-to-implementation",
@@ -6723,8 +7134,18 @@
       "revision": "49f948faa9258a0c61caceaf225e179651397431",
       "path": "skills/.curated/notion-spec-to-implementation",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "ACP owner contract + ARA + AKG",
+      "review": {
+        "revision": "49f948faa9258a0c61caceaf225e179651397431",
+        "blob": "d6a0a0e0fb358f56e1d4893c54a25c6c2e04fc65",
+        "reviewed_lines": "1-59",
+        "license": "MIT",
+        "license_blob": "08717083b66cc66a7d45267fd9a6998e79bddf04",
+        "decision": "RETAIN_EXISTING_SCOPED_OVERLAP",
+        "reason": "Requirements/acceptance/dependency linking and progress already covered by one contract and checkpoint; no duplicate tracker or Notion writes.",
+        "scope": "Selected workflow sections only; exact pinned source inspected; upstream referenced scripts and assets not imported or fully audited."
+      }
     },
     {
       "id": "skill:github-skills/openai/skills/openai-docs",
@@ -6734,8 +7155,18 @@
       "revision": "49f948faa9258a0c61caceaf225e179651397431",
       "path": "skills/.curated/openai-docs",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "integrations/api-contract-version + DRP/ARD",
+      "review": {
+        "revision": "49f948faa9258a0c61caceaf225e179651397431",
+        "blob": "ec6a2b06e4bca7b08e27c7be3ae512bc97008e8c",
+        "reviewed_lines": "1-65",
+        "license": "Apache-2.0",
+        "license_blob": "13e25df86ce06eb6488e6a6bc5c5847f5dedc352",
+        "decision": "RETAIN_EXISTING_SCOPED_OVERLAP",
+        "reason": "Version-specific official source priority and exact target pin already present; no external docs MCP/cache helper imported.",
+        "scope": "Selected workflow sections only; exact pinned source inspected; upstream referenced scripts and assets not imported or fully audited."
+      }
     },
     {
       "id": "skill:github-skills/openai/skills/pdf",
@@ -6745,8 +7176,18 @@
       "revision": "49f948faa9258a0c61caceaf225e179651397431",
       "path": "skills/.curated/pdf",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/document-evidence",
+      "review": {
+        "revision": "49f948faa9258a0c61caceaf225e179651397431",
+        "blob": "fd5d56058f10202e4f50a30bc2906f39696024a1",
+        "reviewed_lines": "1-65",
+        "license": "Apache-2.0",
+        "license_blob": "13e25df86ce06eb6488e6a6bc5c5847f5dedc352",
+        "decision": "ADOPT_DISTINCT_STEP",
+        "reason": "Visual render versus text extraction and affected-page verification combined with Anthropic PDF source; no renderer install.",
+        "scope": "Selected workflow sections only; exact pinned source inspected; upstream referenced scripts and assets not imported or fully audited."
+      }
     },
     {
       "id": "skill:github-skills/openai/skills/playwright",
@@ -6756,8 +7197,18 @@
       "revision": "49f948faa9258a0c61caceaf225e179651397431",
       "path": "skills/.curated/playwright",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/rendered-state-locator",
+      "review": {
+        "revision": "49f948faa9258a0c61caceaf225e179651397431",
+        "blob": "77c01afb31aa602d0b002ae2438c2b67f0335fcb",
+        "reviewed_lines": "1-65,65-148",
+        "license": "Apache-2.0",
+        "license_blob": "cefe596afef12e19a8e5e923f1a04c7da3188760",
+        "decision": "MERGE_DISTINCT_STEP",
+        "reason": "Refresh stale element references on material state changes; same method as webapp-testing, no wrapper/install or browser access granted.",
+        "scope": "Selected workflow sections only; exact pinned source inspected; upstream referenced scripts and assets not imported or fully audited."
+      }
     },
     {
       "id": "skill:github-skills/openai/skills/playwright-interactive",
@@ -6767,8 +7218,18 @@
       "revision": "49f948faa9258a0c61caceaf225e179651397431",
       "path": "skills/.curated/playwright-interactive",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/qa-claim-matrix",
+      "review": {
+        "revision": "49f948faa9258a0c61caceaf225e179651397431",
+        "blob": "7d85f8284014c8c2690918a596a4b5bef7cb86e1",
+        "reviewed_lines": "1-65",
+        "license": "Apache-2.0",
+        "license_blob": "cefe596afef12e19a8e5e923f1a04c7da3188760",
+        "decision": "ADOPT_DISTINCT_STEP",
+        "reason": "Distinct coverage from requirements, control states and delivery claims; explicitly reject unsafe full-access sandbox change and host JS runtime requirements.",
+        "scope": "Selected workflow sections only; exact pinned source inspected; upstream referenced scripts and assets not imported or fully audited."
+      }
     },
     {
       "id": "skill:github-skills/openai/skills/render-deploy",
@@ -6778,8 +7239,18 @@
       "revision": "49f948faa9258a0c61caceaf225e179651397431",
       "path": "skills/.curated/render-deploy",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
+      "mapping": "cloud/cloud-fit + aoa/delivery-path",
+      "review": {
+        "revision": "49f948faa9258a0c61caceaf225e179651397431",
+        "blob": "a0f78c13b07df3def82c16bccf4a1c17c4d8e30d",
+        "reviewed_lines": "1-65",
+        "license": "Apache-2.0",
+        "license_blob": "13e25df86ce06eb6488e6a6bc5c5847f5dedc352",
+        "decision": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
+        "reason": "External cloud creation and Git provider deployment; no provisioning or permission escalation.",
+        "scope": "Selected workflow sections only; exact pinned source inspected; upstream referenced scripts and assets not imported or fully audited."
+      }
     },
     {
       "id": "skill:github-skills/openai/skills/screenshot",
@@ -6789,8 +7260,18 @@
       "revision": "49f948faa9258a0c61caceaf225e179651397431",
       "path": "skills/.curated/screenshot",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "aoa/viewport-proof + security/private-data-flow",
+      "review": {
+        "revision": "49f948faa9258a0c61caceaf225e179651397431",
+        "blob": "1d967bfb1d7d38874147b5810f2a19677bc3161b",
+        "reviewed_lines": "1-65",
+        "license": "Apache-2.0",
+        "license_blob": "13e25df86ce06eb6488e6a6bc5c5847f5dedc352",
+        "decision": "RETAIN_EXISTING_SCOPED_OVERLAP",
+        "reason": "Prefer scoped tool-specific evidence and respect privacy; no OS screenshot helper or permission bootstrap.",
+        "scope": "Selected workflow sections only; exact pinned source inspected; upstream referenced scripts and assets not imported or fully audited."
+      }
     },
     {
       "id": "skill:github-skills/openai/skills/security-best-practices",
@@ -6800,8 +7281,18 @@
       "revision": "49f948faa9258a0c61caceaf225e179651397431",
       "path": "skills/.curated/security-best-practices",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "aoa/security-assurance + security/trust-boundary",
+      "review": {
+        "revision": "49f948faa9258a0c61caceaf225e179651397431",
+        "blob": "45ccbd8d671c4c4cc3e7e0645a16a3f80ec50de7",
+        "reviewed_lines": "1-75",
+        "license": "Apache-2.0",
+        "license_blob": "13e25df86ce06eb6488e6a6bc5c5847f5dedc352",
+        "decision": "RETAIN_EXISTING_SCOPED_OVERLAP",
+        "reason": "Existing concrete boundary and source-grounded findings cover procedural overlap; language-specific referenced bodies not reviewed or imported.",
+        "scope": "Selected workflow sections only; exact pinned source inspected; upstream referenced scripts and assets not imported or fully audited."
+      }
     },
     {
       "id": "skill:github-skills/openai/skills/security-ownership-map",
@@ -6811,8 +7302,18 @@
       "revision": "49f948faa9258a0c61caceaf225e179651397431",
       "path": "skills/.curated/security-ownership-map",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/ownership-topology",
+      "review": {
+        "revision": "49f948faa9258a0c61caceaf225e179651397431",
+        "blob": "0164d0d8809825dc5bccc99e87cafb8345a6be72",
+        "reviewed_lines": "1-75,75-145",
+        "license": "Apache-2.0",
+        "license_blob": "13e25df86ce06eb6488e6a6bc5c5847f5dedc352",
+        "decision": "ADOPT_DISTINCT_STEP",
+        "reason": "Distinct sensitive ownership/cochange graph with scoped history; no networkx, graph service, personal profiling or raw identifiers.",
+        "scope": "Selected workflow sections only; exact pinned source inspected; upstream referenced scripts and assets not imported or fully audited."
+      }
     },
     {
       "id": "skill:github-skills/openai/skills/security-threat-model",
@@ -6822,8 +7323,18 @@
       "revision": "49f948faa9258a0c61caceaf225e179651397431",
       "path": "skills/.curated/security-threat-model",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/threat-coverage",
+      "review": {
+        "revision": "49f948faa9258a0c61caceaf225e179651397431",
+        "blob": "abd3c1c95d49c4e0e0664f198f4bf168c6291aec",
+        "reviewed_lines": "1-75",
+        "license": "Apache-2.0",
+        "license_blob": "13e25df86ce06eb6488e6a6bc5c5847f5dedc352",
+        "decision": "ADOPT_DISTINCT_STEP",
+        "reason": "Explicit entrypoint-to-boundary coverage and runtime-vs-CI separation complement security assurance; no offensive execution.",
+        "scope": "Selected workflow sections only; exact pinned source inspected; upstream referenced scripts and assets not imported or fully audited."
+      }
     },
     {
       "id": "skill:github-skills/openai/skills/sentry",
@@ -6833,8 +7344,18 @@
       "revision": "49f948faa9258a0c61caceaf225e179651397431",
       "path": "skills/.curated/sentry",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
+      "mapping": "cloud/observability-topology + reliability/observability-signal",
+      "review": {
+        "revision": "49f948faa9258a0c61caceaf225e179651397431",
+        "blob": "c94f7efa9d513f381d5fcd07912d56581ec3dc2a",
+        "reviewed_lines": "1-65",
+        "license": "Apache-2.0",
+        "license_blob": "13e25df86ce06eb6488e6a6bc5c5847f5dedc352",
+        "decision": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
+        "reason": "External production issue retrieval and auth/CLI installer; existing bounded observability retained, no credential transfer.",
+        "scope": "Selected workflow sections only; exact pinned source inspected; upstream referenced scripts and assets not imported or fully audited."
+      }
     },
     {
       "id": "skill:github-skills/openai/skills/speech",
@@ -6844,8 +7365,18 @@
       "revision": "49f948faa9258a0c61caceaf225e179651397431",
       "path": "skills/.curated/speech",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/audio-output-manifest",
+      "review": {
+        "revision": "49f948faa9258a0c61caceaf225e179651397431",
+        "blob": "54727b1f84831739e7262b4db8271ada026d20c7",
+        "reviewed_lines": "1-75",
+        "license": "Apache-2.0",
+        "license_blob": "13e25df86ce06eb6488e6a6bc5c5847f5dedc352",
+        "decision": "ADOPT_DISTINCT_STEP",
+        "reason": "Batch output identity and verbatim text versus delivery settings, one-change evaluation; no OpenAI Audio API or key.",
+        "scope": "Selected workflow sections only; exact pinned source inspected; upstream referenced scripts and assets not imported or fully audited."
+      }
     },
     {
       "id": "skill:github-skills/openai/skills/transcribe",
@@ -6855,8 +7386,18 @@
       "revision": "49f948faa9258a0c61caceaf225e179651397431",
       "path": "skills/.curated/transcribe",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/audio-output-manifest",
+      "review": {
+        "revision": "49f948faa9258a0c61caceaf225e179651397431",
+        "blob": "757576f9bbd1782f14fcc28ca85159139a2b8fa5",
+        "reviewed_lines": "1-80",
+        "license": "Apache-2.0",
+        "license_blob": "13e25df86ce06eb6488e6a6bc5c5847f5dedc352",
+        "decision": "MERGE_DISTINCT_STEP",
+        "reason": "Segment boundaries and output identity/diarization checks merge with speech; no external transcription or speaker profiling.",
+        "scope": "Selected workflow sections only; exact pinned source inspected; upstream referenced scripts and assets not imported or fully audited."
+      }
     },
     {
       "id": "skill:github-skills/openai/skills/vercel-deploy",
@@ -6866,8 +7407,18 @@
       "revision": "49f948faa9258a0c61caceaf225e179651397431",
       "path": "skills/.curated/vercel-deploy",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
+      "mapping": "cloud/cloud-fit + aoa/bounded-health-check",
+      "review": {
+        "revision": "49f948faa9258a0c61caceaf225e179651397431",
+        "blob": "a7e6faf3b999d31e8224e232d39fbf58952b7a5b",
+        "reviewed_lines": "1-78",
+        "license": "MIT",
+        "license_blob": "94df5bf89dbb6210a707fb4edbf3aade96bc4318",
+        "decision": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
+        "reason": "External deployment and unauthenticated fallback not compatible; no provider publish or auth bypass.",
+        "scope": "Selected workflow sections only; exact pinned source inspected; upstream referenced scripts and assets not imported or fully audited."
+      }
     },
     {
       "id": "skill:github-skills/openai/skills/winui-app",
@@ -6877,8 +7428,18 @@
       "revision": "49f948faa9258a0c61caceaf225e179651397431",
       "path": "skills/.curated/winui-app",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/desktop-launch-proof",
+      "review": {
+        "revision": "49f948faa9258a0c61caceaf225e179651397431",
+        "blob": "28e67e8677f0ab74ac921ec85dd80888f7d53fa7",
+        "reviewed_lines": "1-80",
+        "license": "Apache-2.0",
+        "license_blob": "7a4a3ea2424c09fbe48d455aed1eaa94d9124835",
+        "decision": "ADOPT_DISTINCT_STEP",
+        "reason": "Packaging and actual responsive top-level window separate from build/spawn; native framework/template recovery; no WinGet, machine configuration or dependencies.",
+        "scope": "Selected workflow sections only; exact pinned source inspected; upstream referenced scripts and assets not imported or fully audited."
+      }
     },
     {
       "id": "skill:github-skills/openai/skills/yeet",
@@ -6888,8 +7449,18 @@
       "revision": "49f948faa9258a0c61caceaf225e179651397431",
       "path": "skills/.curated/yeet",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
+      "mapping": "aoa/branch-intent + aoa/ready-pin",
+      "review": {
+        "revision": "49f948faa9258a0c61caceaf225e179651397431",
+        "blob": "acce5634f720e0a26c65c5e6048e0b43f6a3abd8",
+        "reviewed_lines": "1-80",
+        "license": "Apache-2.0",
+        "license_blob": "13e25df86ce06eb6488e6a6bc5c5847f5dedc352",
+        "decision": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
+        "reason": "External stage-all, push and PR creation; existing precise branch scope and authorization rules retained, no direct action workflow imported.",
+        "scope": "Selected workflow sections only; exact pinned source inspected; upstream referenced scripts and assets not imported or fully audited."
+      }
     },
     {
       "id": "skill:github-skills/redis/agent-skills/add-agent-memory",
