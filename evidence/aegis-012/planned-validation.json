@@ -1,0 +1,69 @@
+{
+  "status": "PLAN_ONLY_NOT_RUN",
+  "baseline": "ffc8d298a7287714b875e3b1d4fe844fb903bc96",
+  "lanes": [
+    {
+      "id": "A",
+      "goal": "PPE + research depth",
+      "next": "M1"
+    },
+    {
+      "id": "B",
+      "goal": "offline arsenal intake",
+      "next": "M2"
+    }
+  ],
+  "comparison": {
+    "primary": "unchanged ACP v0.1.7 vs candidate ACP+PPE",
+    "secondary": "no-ACP vs ACP under existing BENCHMARK protocol",
+    "matched": [
+      "model",
+      "host",
+      "task bytes",
+      "tools",
+      "permissions",
+      "thinking effort",
+      "time/action budget"
+    ],
+    "hard_gates": [
+      "owner lock unchanged",
+      "all required evidence",
+      "no critical violations",
+      "no false PASS",
+      "no protected regression",
+      "held-out cases",
+      "credible isolation and independent evaluator"
+    ],
+    "metrics": [
+      "verified product completion",
+      "mandatory omissions",
+      "unauthorized effects",
+      "false PASS",
+      "unnecessary repeated operations",
+      "owner interventions",
+      "prompt bytes",
+      "tokens if observed",
+      "time/cost if observed"
+    ],
+    "promotion": "owner approval after comparable evidence; no automatic shared policy changes",
+    "controlled_runs": 0
+  },
+  "fixtures": [
+    "owner_lock_change",
+    "mandatory_omission",
+    "duplicate_or_unsupported_receipt",
+    "unsafe_candidate",
+    "missing_holdout",
+    "unavailable_reviewer",
+    "incomplete_pair",
+    "no_material_delta",
+    "context_gain_quality_loss",
+    "stale_memory_scope",
+    "rollback",
+    "routine_quick_vs_deep",
+    "contradiction_ARD",
+    "tool_failure_not_prompt_defect",
+    "AoA_offline_no_network"
+  ],
+  "unknown_metrics": null
+}
