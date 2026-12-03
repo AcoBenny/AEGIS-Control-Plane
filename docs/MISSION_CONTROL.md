@@ -25,6 +25,7 @@ Web-first, model-agnostic, GitHub durable source of truth. No mandatory paid API
 - AEGIS-021 candidate: 95 Workspace entries closed in one batch, reusable pinned intake helper and registry, 4 distinct methods, 249 total, 175 pending. ACP-only local qualification 316/316; sampled reinspection tightened forwarding attachment coverage. See docs/AEGIS-021-WORKSPACE-BATCH.md.
 - AEGIS-022 candidate: 51 edge-provider entries, 4 distinct methods, 253 total and 124 pending; 318/318. Independent rc.4 source disposition PASS, promotion HOLD; repaired standalone packaging and verified a fresh rc.5 ZIP locally. See docs/AEGIS-022-EDGE-PORTFOLIO.md.
 - AEGIS-023 candidate: all 598 entries dispositioned, 258 methods, 321/321 local tests; standalone rc.6 verified locally. See docs/AEGIS-023-CATALOG-CLOSURE.md. Stable promotion remains gated.
+- AEGIS-025 candidate: advisory evidence and source-hold routing refinements from AEGIS-024; 325/325 local tests. No promotion or native account change. See docs/AEGIS-025-EVIDENCE-MATURITY.md.
 - Draft PR #1; base main initial commit 6bc3a7de148e1827444cd88f927646951ba8c868. No merge or release.
 
 ## Next usable milestone

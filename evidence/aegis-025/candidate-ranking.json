@@ -1,0 +1,92 @@
+{
+  "source-original": [
+    "security/artifact-supply-chain",
+    "aoa/animation-delivery",
+    "aoa/signal-stage-receipt",
+    "aoa/constraint-headroom-diff",
+    "aoa/shared-cache-eligibility",
+    "aoa/typed-inventory-edges",
+    "aoa/executable-example-provenance",
+    "aoa/index-health"
+  ],
+  "source-path": [
+    "security/artifact-supply-chain",
+    "aoa/retrieval-budget-receipt",
+    "aoa/shared-code-proof",
+    "aoa/access-notice-separation",
+    "aoa/delivery-path",
+    "aoa/executable-example-provenance",
+    "aoa/qa-claim-matrix",
+    "aoa/served-diagnostic-asset"
+  ],
+  "source-grant": [
+    "security/artifact-supply-chain",
+    "aoa/shared-code-proof",
+    "aoa/review-thread-scope",
+    "aoa/check-coverage",
+    "aoa/executable-example-provenance",
+    "aoa/tracked-edit-integrity",
+    "aoa/phase-deliverables",
+    "aoa/staged-update"
+  ],
+  "source-existing": [
+    "security/artifact-supply-chain",
+    "security/update-integrity",
+    "aoa/checker-receipt",
+    "aoa/sprite-atlas-integrity",
+    "aoa/tracked-edit-integrity",
+    "data/graph-identity",
+    "integrations/webhook-delivery",
+    "security/private-data-flow"
+  ],
+  "audience-control": [
+    "aoa/outbound-audience-delta",
+    "aoa/access-notice-separation",
+    "aoa/audience-report",
+    "aoa/flaky-test-lineage",
+    "product/nonconsumer",
+    "aoa/derived-context-transfer",
+    "aoa/migration-environment-proof",
+    "integrations/email-delivery"
+  ],
+  "benchmark-control": [
+    "aoa/benchmark-cohort-gate",
+    "aoa/evaluation-contract",
+    "aoa/performance-variance",
+    "ai/quantization-tradeoff",
+    "reasoning/external-validity",
+    "aoa/migration-environment-proof",
+    "ai/memory-envelope",
+    "ai/model-task-fit"
+  ],
+  "negative-ui": [
+    "aoa/animation-delivery",
+    "aoa/motion-replay",
+    "aoa/sprite-atlas-integrity",
+    "ux/motion-control",
+    "aoa/qa-claim-matrix",
+    "aoa/delivery-path",
+    "integrations/email-delivery",
+    "integrations/webhook-delivery"
+  ],
+  "negative-retrieval": [
+    "aoa/retrieval-budget-receipt",
+    "aoa/index-health",
+    "ai/retrieval-ranking",
+    "architecture/complexity-budget",
+    "aoa/connection-load-envelope",
+    "aoa/turn-trace-receipt",
+    "learning/retrieval-practice",
+    "aoa/row-to-effect-reconciliation"
+  ],
+  "negative-approvals": [
+    "security/authorization-consistency",
+    "aoa/lesson-conflict",
+    "aoa/served-diagnostic-asset",
+    "aoa/sprite-atlas-integrity",
+    "aoa/update-eligibility-matrix",
+    "aoa/identity-remap-impact",
+    "aoa/rendered-state-locator",
+    "aoa/runaway-prevention"
+  ]
+}

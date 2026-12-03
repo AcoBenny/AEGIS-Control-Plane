@@ -1,0 +1,31 @@
+[
+  {
+    "query": "licența nu e verificată la sursa din catalog",
+    "top": [
+      "security/artifact-supply-chain"
+    ]
+  },
+  {
+    "query": "cale lipsă în repo și licență declarată fără dovadă",
+    "top": [
+      "security/artifact-supply-chain",
+      "aoa/security-assurance",
+      "aoa/turn-trace-receipt"
+    ]
+  },
+  {
+    "query": "licență software neverificată, nu găsesc sursa exactă",
+    "top": [
+      "security/artifact-supply-chain",
+      "aoa/checkpoint-provenance"
+    ]
+  },
+  {
+    "query": "layout responsive pe mobil butoane compacte",
+    "top": [
+      "aoa/viewport-proof",
+      "ux/responsive-density",
+      "aoa/document-evidence"
+    ]
+  }
+]

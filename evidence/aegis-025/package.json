@@ -1,0 +1,19 @@
+{
+  "archive_sha256": "1f1ede3d8c3052d54a0965e163db899c702ba7a4d0bdc2e3ff18a8fd6c9956f1",
+  "archive_files": 76,
+  "exact_contents": true,
+  "cli_help_pass": [
+    "arsenal",
+    "strategy",
+    "discovery",
+    "pilot",
+    "ppe",
+    "apm",
+    "akg",
+    "ace",
+    "control",
+    "continuity"
+  ],
+  "first_candidate": "security/artifact-supply-chain",
+  "scope": "standalone extracted ZIP, not native private plugin"
+}

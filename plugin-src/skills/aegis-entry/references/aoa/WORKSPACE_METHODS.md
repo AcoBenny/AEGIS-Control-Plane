@@ -4,9 +4,9 @@ Original advisory adaptations; no Workspace access, identity, authorization, rem
 
 ## aoa/outbound-audience-delta
 
-Resolve the effective recipients for a proposed reply, forward, or notification. Compare the final To, Cc and Bcc sets against the approved audience; make additions, removals, inherited recipients and hidden recipients visible to the authorized reviewer. Preserve the separate approval boundary for the exact audience, text and attachments. Explicitly account for original attachments that a forward may include by default. A known thread or group is not consent to contact everyone.
+Resolve the effective recipients for a proposed reply, forward, or notification. Compare the final To, Cc and Bcc sets against the approved audience; make additions, removals, inherited recipients and hidden recipients visible to the authorized reviewer. Preserve the separate approval boundary for the exact audience, text and attachments. Explicitly account for original attachments that a forward may include by default. A known thread or group is not consent to contact everyone. Cite the source revision, file and line range for default, inherited and conditional behavior. If a locator or behavior is unknown, record that gap instead of presenting it as verified.
 
-Output: Frozen audience delta and review requirement; no send.
+Output: Frozen audience delta with source anchors and review requirement; no send.
 
 ## aoa/access-notice-separation
 

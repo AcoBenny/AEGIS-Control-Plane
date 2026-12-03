@@ -1,0 +1,14 @@
+{
+  "scope": "Fixed lexical qualification dataset, not model-answer scoring",
+  "queries": [
+    {"id":"source-original","text":"pinned source catalog absent similar alias license declared unverified","expect":"security/artifact-supply-chain","top":2},
+    {"id":"source-path","text":"missing exact source path catalog alias upstream grant not verified","expect":"security/artifact-supply-chain","top":3},
+    {"id":"source-grant","text":"third-party package has no verified redistribution license or provenance at exact revision","expect":"security/artifact-supply-chain","top":3},
+    {"id":"source-existing","text":"external binaries models scripts adopted artifact integrity digests","expect":"security/artifact-supply-chain","top":2},
+    {"id":"audience-control","text":"forward reply all inherited attachments actual recipient audience","expect":"aoa/outbound-audience-delta","top":1},
+    {"id":"benchmark-control","text":"benchmark cohort dataset split benchmark exact harness model comparison","expect":"aoa/benchmark-cohort-gate","top":1},
+    {"id":"negative-ui","text":"ui animation playback fps decoded visual motion delivery","reject":"security/artifact-supply-chain","limit":3},
+    {"id":"negative-retrieval","text":"retrieval budget per source chunk cutoff threshold","expect":"aoa/retrieval-budget-receipt","top":1},
+    {"id":"negative-approvals","text":"approval stale target-specific authorization mismatch","expect":"security/authorization-consistency","top":1}
+  ]
+}

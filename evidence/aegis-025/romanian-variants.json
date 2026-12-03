@@ -1,0 +1,6 @@
+[
+  {"text":"licența nu e verificată la sursa din catalog","expect":"security/artifact-supply-chain","top":3},
+  {"text":"cale lipsă în repo și licență declarată fără dovadă","expect":"security/artifact-supply-chain","top":3},
+  {"text":"licență software neverificată, nu găsesc sursa exactă","expect":"security/artifact-supply-chain","top":3},
+  {"text":"layout responsive pe mobil butoane compacte","reject":"security/artifact-supply-chain","limit":3}
+]

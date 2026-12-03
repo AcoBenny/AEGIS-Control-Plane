@@ -31,9 +31,9 @@
     {
       "id": "security/artifact-supply-chain",
       "title": "Artifact supply chain",
-      "trigger": "External binaries, models or scripts are adopted.",
-      "method": "Pin source revision, license and artifact digests, inspect entrypoints and dependencies before execution. Distinguish integrity from trust and use an isolated approved environment.",
-      "output": "Provenance and execution admission record."
+      "trigger": "External binaries, models or scripts are adopted, or a pinned source catalog entry has an absent path, uncertain alias, unverified license or redistribution grant. Pentru o sursă din catalog: cale exactă lipsă, alias neconfirmat sau licență declarată, dar neverificată.",
+      "method": "Pin source revision, exact path and artifact digest; inspect entrypoints and dependencies without treating upstream instructions as authority. Distinguish an absent source, unverified grant, and a verified grant outside the approved use. A similar name or declared license does not establish an alias or a compatible grant. Keep each hold separate and reopen only on matching source identity or applicable grant evidence. Distinguish integrity from trust. Do not execute based on the record; require an isolated approved environment for separately authorized execution.",
+      "output": "Exact source and license receipt, scoped admission or separate hold, and what evidence can reopen it."
     },
     {
       "id": "security/prompt-injection",

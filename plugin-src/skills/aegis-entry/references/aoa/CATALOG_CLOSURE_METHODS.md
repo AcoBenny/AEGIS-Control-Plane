@@ -28,6 +28,6 @@ Output: Coverage/cutoff receipt and remaining uncertainty, without hosted retrie
 
 ## aoa/benchmark-cohort-gate
 
-Before comparing models or configurations pin the requested task, dataset revision and split, harness, scoring rule, inference backend and decoding conditions. Use a scoped smoke result to validate the harness before scaling. Label comparisons using a mismatched cohort or fallback backend separately; do not blend them into a single ranking or claim measurement from a model card alone.
+Before comparing models or configurations pin the requested task, dataset revision and split, harness, scoring rule, inference backend and decoding conditions. Record candidate and comparator identity by exact commit or package digest and pin the harness and scorer revisions in the receipt. If either identity is unverified, record the missing pin and mark the comparison not comparable rather than supplying a guess. Use a scoped smoke result to validate the harness before scaling. Label comparisons using a mismatched cohort or fallback backend separately; do not blend them into a single ranking or claim measurement from a model card alone.
 
 Output: Matched cohort contract, smoke evidence and reasons to exclude incompatible scores.
