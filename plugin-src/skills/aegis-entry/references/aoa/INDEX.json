@@ -1861,6 +1861,98 @@
         "cancel observation not process"
       ],
       "source": "EDGE_METHODS.md"
+    },
+    {
+      "id": "aoa/executable-example-provenance",
+      "title": "Documentation examples backed by one runnable source",
+      "trigger": "documentation snippet test region provenance",
+      "owners": [
+        "data/provenance-bundle"
+      ],
+      "phases": [
+        "pre",
+        "accept"
+      ],
+      "aliases": [
+        "documentation snippet test region provenance",
+        "code sample region marker verification",
+        "example source drift"
+      ],
+      "source": "CATALOG_CLOSURE_METHODS.md"
+    },
+    {
+      "id": "aoa/native-binding-regeneration",
+      "title": "Regenerate native bindings against the ABI contract",
+      "trigger": "generated native ffi bindings header",
+      "owners": [
+        "platform/native-abi"
+      ],
+      "phases": [
+        "pre",
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "generated native ffi bindings header",
+        "ABI regenerated generator diff",
+        "native asset package headers"
+      ],
+      "source": "CATALOG_CLOSURE_METHODS.md"
+    },
+    {
+      "id": "aoa/constraint-headroom-diff",
+      "title": "Dependency version headroom across constraints",
+      "trigger": "dependency currently locked resolvable latest",
+      "owners": [
+        "platform/toolchain-pin"
+      ],
+      "phases": [
+        "pre",
+        "correct"
+      ],
+      "aliases": [
+        "dependency currently locked resolvable latest",
+        "declared bounds versus lockfile",
+        "dependency conflict headroom"
+      ],
+      "source": "CATALOG_CLOSURE_METHODS.md"
+    },
+    {
+      "id": "aoa/retrieval-budget-receipt",
+      "title": "Evidence retrieval budget and cutoff receipt",
+      "trigger": "retrieval budget per source chunk cutoff",
+      "owners": [
+        "ai/retrieval-ranking"
+      ],
+      "phases": [
+        "execute",
+        "correct",
+        "accept"
+      ],
+      "aliases": [
+        "retrieval budget per source chunk cutoff",
+        "token truncation evidence boundary",
+        "source threshold missing evidence"
+      ],
+      "source": "CATALOG_CLOSURE_METHODS.md"
+    },
+    {
+      "id": "aoa/benchmark-cohort-gate",
+      "title": "Verify the benchmark comparison cohort",
+      "trigger": "benchmark cohort dataset split benchmark exact",
+      "owners": [
+        "reasoning/precommit-evaluation"
+      ],
+      "phases": [
+        "pre",
+        "accept"
+      ],
+      "aliases": [
+        "benchmark cohort dataset split benchmark exact",
+        "evaluation harness backend task set",
+        "leaderboard comparability"
+      ],
+      "source": "CATALOG_CLOSURE_METHODS.md"
     }
   ]
 }

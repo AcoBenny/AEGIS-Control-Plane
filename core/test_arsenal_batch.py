@@ -64,3 +64,19 @@ class BatchIntake(unittest.TestCase):
         p=dict(id='x',blob=row['blob'],reviewed_lines='6-7',decision='ADOPT_DISTINCT_STEP',mapping='aoa/new',reason='test',group='fixture')
         with self.assertRaises(ValueError):
             reconcile(self.ledger,inv,[p],set(),{'aoa/new'})
+
+    def test_explicit_copyleft_is_not_adopted_from_verified_source(self):
+        (self.root/'skills/x/LICENSE.txt').write_text('GNU General Public License, either version 2 of the License or later')
+        self.git('add','.')
+        self.git('-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit','-qm','grant')
+        pin=self.git('rev-parse','HEAD').strip()
+        self.ledger['records'][0]['revision']=pin
+        inv=inventory(self.ledger,'test/demo',pin,self.root,[])
+        row,=inv['records']
+        self.assertEqual(row['license'],'GPL-2.0-or-later')
+        plan=dict(id='x',blob=row['blob'],reviewed_lines='6-7',decision='ADOPT_DISTINCT_STEP',mapping='aoa/new',reason='test',group='fixture')
+        with self.assertRaises(ValueError):
+            reconcile(self.ledger,inv,[plan],set(),{'aoa/new'})
+        plan.update(decision='HOLD_LICENSE_OUTSIDE_APPROVED_SET',mapping=None)
+        updated,_=reconcile(self.ledger,inv,[plan],set(),set())
+        self.assertEqual(updated['records'][0]['status'],'HOLD_LICENSE_OUTSIDE_APPROVED_SET')

@@ -11,7 +11,7 @@ import subprocess
 
 ADOPT = {'ADOPT_DISTINCT_STEP', 'MERGE_DISTINCT_STEP'}
 RETAIN = 'RETAIN_EXISTING_SCOPED_OVERLAP'
-HOLDS = {'HOLD_EXTERNAL_OR_HOST_RUNTIME', 'HOLD_LICENSE_UNVERIFIED'}
+HOLDS = {'HOLD_EXTERNAL_OR_HOST_RUNTIME', 'HOLD_LICENSE_UNVERIFIED', 'HOLD_LICENSE_OUTSIDE_APPROVED_SET'}
 HEX = re.compile(r'[0-9a-f]{40}')
 SPANS = re.compile(r'[1-9][0-9]*-[1-9][0-9]*(?:,[1-9][0-9]*-[1-9][0-9]*)*')
 NEW_ID = re.compile(r'aoa/[a-z0-9-]+')
@@ -111,6 +111,14 @@ def inventory(ledger,provider,pin,source,method_ids=()):
     for ident,path,oid,lp,lb in files:
         grant=texts.get(lb,'')
         license='MIT' if 'MIT License' in grant and 'Permission is hereby granted' in grant else 'UNVERIFIED'
+        if ('Redistribution and use in source and binary forms' in grant
+                and 'Redistributions of source code must retain' in grant
+                and 'Redistributions in binary form must reproduce' in grant
+                and 'may be used to endorse or promote products derived' in grant
+                and 'THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS' in grant):
+            license='BSD-3-Clause'
+        if 'GNU General Public License' in grant and 'either version 2 of the License' in grant:
+            license='GPL-2.0-or-later'
         if 'Apache License' in grant and 'Version 2.0, January 2004' in grant and len(grant)>9000:
             license='Apache-2.0'
         lines=texts[oid].splitlines()
@@ -148,7 +156,7 @@ def reconcile(ledger,inv,plan,existing,new):
         if not all(isinstance(p[key],str) and p[key].strip() for key in ('reason','group')):
             raise ValueError('missing review reason or group')
         d,m=p['decision'],p['mapping']
-        if d in ADOPT and m in new and src['license'] in {'MIT','Apache-2.0'}:
+        if d in ADOPT and m in new and src['license'] in {'MIT','Apache-2.0','BSD-3-Clause'}:
             status='ADAPTED_GUIDED_OFFLINE';used.add(m)
         elif d==RETAIN and m in existing:
             status=d

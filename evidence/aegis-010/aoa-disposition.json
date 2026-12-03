@@ -6,11 +6,12 @@
   "counts": {
     "PRIOR_AEGIS_008_ROLE_MAPPING": 14,
     "HOLD_EXTERNAL_RUNTIME_OR_TEAM": 5,
-    "HOLD_EXTERNAL_OR_HOST_RUNTIME": 183,
-    "ADAPTED_GUIDED_OFFLINE": 132,
-    "RETAIN_EXISTING_SCOPED_OVERLAP": 120,
-    "HOLD_LICENSE_UNVERIFIED": 1,
-    "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW": 124,
+    "HOLD_EXTERNAL_OR_HOST_RUNTIME": 218,
+    "ADAPTED_GUIDED_OFFLINE": 141,
+    "RETAIN_EXISTING_SCOPED_OVERLAP": 160,
+    "HOLD_LICENSE_UNVERIFIED": 20,
+    "HOLD_LICENSE_OUTSIDE_APPROVED_SET": 20,
+    "HOLD_SOURCE_UNAVAILABLE": 1,
     "HOLD_HOST_HOOK_RUNTIME": 2,
     "REJECT_TEST_FIXTURE": 2,
     "PRIOR_SLUG_MATCH_NOT_EQUIVALENCE": 15
@@ -601,7 +602,7 @@
       "revision": "7374e6f1c913b3b02b25465d266d9c0e0a04fc96",
       "path": "skills/blueprint",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_LICENSE_OUTSIDE_APPROVED_SET",
       "mapping": null
     },
     {
@@ -612,7 +613,7 @@
       "revision": "7374e6f1c913b3b02b25465d266d9c0e0a04fc96",
       "path": "skills/wordpress-router",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_LICENSE_OUTSIDE_APPROVED_SET",
       "mapping": null
     },
     {
@@ -623,7 +624,7 @@
       "revision": "7374e6f1c913b3b02b25465d266d9c0e0a04fc96",
       "path": "skills/wp-abilities-api",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_LICENSE_OUTSIDE_APPROVED_SET",
       "mapping": null
     },
     {
@@ -634,7 +635,7 @@
       "revision": "7374e6f1c913b3b02b25465d266d9c0e0a04fc96",
       "path": "skills/wp-abilities-audit",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_LICENSE_OUTSIDE_APPROVED_SET",
       "mapping": null
     },
     {
@@ -645,7 +646,7 @@
       "revision": "7374e6f1c913b3b02b25465d266d9c0e0a04fc96",
       "path": "skills/wp-abilities-verify",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_LICENSE_OUTSIDE_APPROVED_SET",
       "mapping": null
     },
     {
@@ -656,7 +657,7 @@
       "revision": "7374e6f1c913b3b02b25465d266d9c0e0a04fc96",
       "path": "skills/wp-ability-development",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_LICENSE_OUTSIDE_APPROVED_SET",
       "mapping": null
     },
     {
@@ -667,7 +668,7 @@
       "revision": "7374e6f1c913b3b02b25465d266d9c0e0a04fc96",
       "path": "skills/wp-block-development",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_LICENSE_OUTSIDE_APPROVED_SET",
       "mapping": null
     },
     {
@@ -678,7 +679,7 @@
       "revision": "7374e6f1c913b3b02b25465d266d9c0e0a04fc96",
       "path": "skills/wp-block-themes",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_LICENSE_OUTSIDE_APPROVED_SET",
       "mapping": null
     },
     {
@@ -689,7 +690,7 @@
       "revision": "7374e6f1c913b3b02b25465d266d9c0e0a04fc96",
       "path": "skills/wp-env",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_LICENSE_OUTSIDE_APPROVED_SET",
       "mapping": null
     },
     {
@@ -700,7 +701,7 @@
       "revision": "7374e6f1c913b3b02b25465d266d9c0e0a04fc96",
       "path": "skills/wp-interactivity-api",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_LICENSE_OUTSIDE_APPROVED_SET",
       "mapping": null
     },
     {
@@ -711,7 +712,7 @@
       "revision": "7374e6f1c913b3b02b25465d266d9c0e0a04fc96",
       "path": "skills/wp-patterns",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_LICENSE_OUTSIDE_APPROVED_SET",
       "mapping": null
     },
     {
@@ -722,7 +723,7 @@
       "revision": "7374e6f1c913b3b02b25465d266d9c0e0a04fc96",
       "path": "skills/wp-performance",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_LICENSE_OUTSIDE_APPROVED_SET",
       "mapping": null
     },
     {
@@ -733,7 +734,7 @@
       "revision": "7374e6f1c913b3b02b25465d266d9c0e0a04fc96",
       "path": "skills/wp-phpstan",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_LICENSE_OUTSIDE_APPROVED_SET",
       "mapping": null
     },
     {
@@ -744,7 +745,7 @@
       "revision": "7374e6f1c913b3b02b25465d266d9c0e0a04fc96",
       "path": "skills/wp-playground",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_LICENSE_OUTSIDE_APPROVED_SET",
       "mapping": null
     },
     {
@@ -755,7 +756,7 @@
       "revision": "7374e6f1c913b3b02b25465d266d9c0e0a04fc96",
       "path": "skills/wp-plugin-development",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_LICENSE_OUTSIDE_APPROVED_SET",
       "mapping": null
     },
     {
@@ -766,7 +767,7 @@
       "revision": "7374e6f1c913b3b02b25465d266d9c0e0a04fc96",
       "path": "skills/wp-plugin-directory-guidelines",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_LICENSE_OUTSIDE_APPROVED_SET",
       "mapping": null
     },
     {
@@ -777,7 +778,7 @@
       "revision": "7374e6f1c913b3b02b25465d266d9c0e0a04fc96",
       "path": "skills/wp-project-triage",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_LICENSE_OUTSIDE_APPROVED_SET",
       "mapping": null
     },
     {
@@ -788,7 +789,7 @@
       "revision": "7374e6f1c913b3b02b25465d266d9c0e0a04fc96",
       "path": "skills/wp-rest-api",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_LICENSE_OUTSIDE_APPROVED_SET",
       "mapping": null
     },
     {
@@ -799,7 +800,7 @@
       "revision": "7374e6f1c913b3b02b25465d266d9c0e0a04fc96",
       "path": "skills/wp-wpcli-and-ops",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_LICENSE_OUTSIDE_APPROVED_SET",
       "mapping": null
     },
     {
@@ -810,7 +811,7 @@
       "revision": "7374e6f1c913b3b02b25465d266d9c0e0a04fc96",
       "path": "skills/wpds",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_LICENSE_OUTSIDE_APPROVED_SET",
       "mapping": null
     },
     {
@@ -821,7 +822,7 @@
       "revision": "2727ba4533feeabe18c395f59ee4ed182dd4b5c7",
       "path": "angular-developer",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_LICENSE_UNVERIFIED",
       "mapping": null
     },
     {
@@ -832,7 +833,7 @@
       "revision": "2727ba4533feeabe18c395f59ee4ed182dd4b5c7",
       "path": "angular-new-app",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_LICENSE_UNVERIFIED",
       "mapping": null
     },
     {
@@ -1008,7 +1009,7 @@
       "revision": "6331cf05ef6bbc6999d7a7b98a583e7429ebe3f6",
       "path": "plugins/auth0/skills/auth0",
       "declared_license": "Apache-2.0",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -1019,7 +1020,7 @@
       "revision": "62793e0c49ed2fc7c8f0c99a8ab8898abdf32a1d",
       "path": "skills/answers",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -1030,8 +1031,8 @@
       "revision": "62793e0c49ed2fc7c8f0c99a8ab8898abdf32a1d",
       "path": "skills/bx",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/retrieval-budget-receipt"
     },
     {
       "id": "skill:github-skills/brave/brave-search-skills/images-search",
@@ -1041,7 +1042,7 @@
       "revision": "62793e0c49ed2fc7c8f0c99a8ab8898abdf32a1d",
       "path": "skills/images-search",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -1052,8 +1053,8 @@
       "revision": "62793e0c49ed2fc7c8f0c99a8ab8898abdf32a1d",
       "path": "skills/llm-context",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/retrieval-budget-receipt"
     },
     {
       "id": "skill:github-skills/brave/brave-search-skills/local-descriptions",
@@ -1063,7 +1064,7 @@
       "revision": "62793e0c49ed2fc7c8f0c99a8ab8898abdf32a1d",
       "path": "skills/local-descriptions",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -1074,7 +1075,7 @@
       "revision": "62793e0c49ed2fc7c8f0c99a8ab8898abdf32a1d",
       "path": "skills/local-place-search",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -1085,7 +1086,7 @@
       "revision": "62793e0c49ed2fc7c8f0c99a8ab8898abdf32a1d",
       "path": "skills/local-pois",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -1096,7 +1097,7 @@
       "revision": "62793e0c49ed2fc7c8f0c99a8ab8898abdf32a1d",
       "path": "skills/news-search",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -1107,7 +1108,7 @@
       "revision": "62793e0c49ed2fc7c8f0c99a8ab8898abdf32a1d",
       "path": "skills/search",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_SOURCE_UNAVAILABLE",
       "mapping": null
     },
     {
@@ -1118,8 +1119,8 @@
       "revision": "62793e0c49ed2fc7c8f0c99a8ab8898abdf32a1d",
       "path": "skills/spellcheck",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "ai/retrieval-ranking"
     },
     {
       "id": "skill:github-skills/brave/brave-search-skills/suggest",
@@ -1129,8 +1130,8 @@
       "revision": "62793e0c49ed2fc7c8f0c99a8ab8898abdf32a1d",
       "path": "skills/suggest",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "ai/retrieval-ranking"
     },
     {
       "id": "skill:github-skills/brave/brave-search-skills/videos-search",
@@ -1140,7 +1141,7 @@
       "revision": "62793e0c49ed2fc7c8f0c99a8ab8898abdf32a1d",
       "path": "skills/videos-search",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -1151,8 +1152,8 @@
       "revision": "62793e0c49ed2fc7c8f0c99a8ab8898abdf32a1d",
       "path": "skills/web-search",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "integrations/pagination-consistency"
     },
     {
       "id": "skill:github-skills/cloudflare/skills/agents-sdk",
@@ -1404,8 +1405,8 @@
       "revision": "778c35a36e0afd2549c3fba86ec6e64afe649df3",
       "path": "skills/autofix",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "aoa/ready-pin"
     },
     {
       "id": "skill:github-skills/coderabbitai/skills/code-review",
@@ -1415,8 +1416,8 @@
       "revision": "778c35a36e0afd2549c3fba86ec6e64afe649df3",
       "path": "skills/code-review",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "operations/review-separation"
     },
     {
       "id": "skill:github-skills/datadog-labs/agent-skills/agent-observability/agent-observability-auto-experiment",
@@ -2427,7 +2428,7 @@
       "revision": "19be8d51c6a2f8ca949d33e5cd8e9662c5d243e8",
       "path": "skills/figma-code-connect",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_LICENSE_UNVERIFIED",
       "mapping": null
     },
     {
@@ -2438,7 +2439,7 @@
       "revision": "19be8d51c6a2f8ca949d33e5cd8e9662c5d243e8",
       "path": "skills/figma-code-workflows",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_LICENSE_UNVERIFIED",
       "mapping": null
     },
     {
@@ -2449,7 +2450,7 @@
       "revision": "19be8d51c6a2f8ca949d33e5cd8e9662c5d243e8",
       "path": "skills/figma-create-new-file",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_LICENSE_UNVERIFIED",
       "mapping": null
     },
     {
@@ -2460,7 +2461,7 @@
       "revision": "19be8d51c6a2f8ca949d33e5cd8e9662c5d243e8",
       "path": "skills/figma-design-to-code",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_LICENSE_UNVERIFIED",
       "mapping": null
     },
     {
@@ -2471,7 +2472,7 @@
       "revision": "19be8d51c6a2f8ca949d33e5cd8e9662c5d243e8",
       "path": "skills/figma-generate-design",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_LICENSE_UNVERIFIED",
       "mapping": null
     },
     {
@@ -2482,7 +2483,7 @@
       "revision": "19be8d51c6a2f8ca949d33e5cd8e9662c5d243e8",
       "path": "skills/figma-generate-diagram",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_LICENSE_UNVERIFIED",
       "mapping": null
     },
     {
@@ -2493,7 +2494,7 @@
       "revision": "19be8d51c6a2f8ca949d33e5cd8e9662c5d243e8",
       "path": "skills/figma-generate-library",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_LICENSE_UNVERIFIED",
       "mapping": null
     },
     {
@@ -2504,7 +2505,7 @@
       "revision": "19be8d51c6a2f8ca949d33e5cd8e9662c5d243e8",
       "path": "skills/figma-generative-plugins",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_LICENSE_UNVERIFIED",
       "mapping": null
     },
     {
@@ -2515,7 +2516,7 @@
       "revision": "19be8d51c6a2f8ca949d33e5cd8e9662c5d243e8",
       "path": "skills/figma-implement-motion",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_LICENSE_UNVERIFIED",
       "mapping": null
     },
     {
@@ -2526,7 +2527,7 @@
       "revision": "19be8d51c6a2f8ca949d33e5cd8e9662c5d243e8",
       "path": "skills/figma-shaders",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_LICENSE_UNVERIFIED",
       "mapping": null
     },
     {
@@ -2537,7 +2538,7 @@
       "revision": "19be8d51c6a2f8ca949d33e5cd8e9662c5d243e8",
       "path": "skills/figma-spec",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_LICENSE_UNVERIFIED",
       "mapping": null
     },
     {
@@ -2548,7 +2549,7 @@
       "revision": "19be8d51c6a2f8ca949d33e5cd8e9662c5d243e8",
       "path": "skills/figma-swiftui",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_LICENSE_UNVERIFIED",
       "mapping": null
     },
     {
@@ -2559,7 +2560,7 @@
       "revision": "19be8d51c6a2f8ca949d33e5cd8e9662c5d243e8",
       "path": "skills/figma-use",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_LICENSE_UNVERIFIED",
       "mapping": null
     },
     {
@@ -2570,7 +2571,7 @@
       "revision": "19be8d51c6a2f8ca949d33e5cd8e9662c5d243e8",
       "path": "skills/figma-use-figjam",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_LICENSE_UNVERIFIED",
       "mapping": null
     },
     {
@@ -2581,7 +2582,7 @@
       "revision": "19be8d51c6a2f8ca949d33e5cd8e9662c5d243e8",
       "path": "skills/figma-use-motion",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_LICENSE_UNVERIFIED",
       "mapping": null
     },
     {
@@ -2592,7 +2593,7 @@
       "revision": "19be8d51c6a2f8ca949d33e5cd8e9662c5d243e8",
       "path": "skills/figma-use-slides",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_LICENSE_UNVERIFIED",
       "mapping": null
     },
     {
@@ -2757,8 +2758,8 @@
       "revision": "b7d5a0be4195b82fe073620fb52f594b0809eacf",
       "path": "skills/dart-add-unit-test",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "aoa/test-value"
     },
     {
       "id": "skill:github-skills/flutter/skills/dart-build-cli-app",
@@ -2768,8 +2769,8 @@
       "revision": "b7d5a0be4195b82fe073620fb52f594b0809eacf",
       "path": "skills/dart-build-cli-app",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "aoa/checker-receipt"
     },
     {
       "id": "skill:github-skills/flutter/skills/dart-collect-coverage",
@@ -2779,8 +2780,8 @@
       "revision": "b7d5a0be4195b82fe073620fb52f594b0809eacf",
       "path": "skills/dart-collect-coverage",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "aoa/check-coverage"
     },
     {
       "id": "skill:github-skills/flutter/skills/dart-fix-runtime-errors",
@@ -2790,8 +2791,8 @@
       "revision": "b7d5a0be4195b82fe073620fb52f594b0809eacf",
       "path": "skills/dart-fix-runtime-errors",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "reliability/observability-signal"
     },
     {
       "id": "skill:github-skills/flutter/skills/dart-generate-test-mocks",
@@ -2801,8 +2802,8 @@
       "revision": "b7d5a0be4195b82fe073620fb52f594b0809eacf",
       "path": "skills/dart-generate-test-mocks",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "platform/fixture-isolation"
     },
     {
       "id": "skill:github-skills/flutter/skills/dart-migrate-to-checks-package",
@@ -2812,8 +2813,8 @@
       "revision": "b7d5a0be4195b82fe073620fb52f594b0809eacf",
       "path": "skills/dart-migrate-to-checks-package",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "aoa/effective-default-parity"
     },
     {
       "id": "skill:github-skills/flutter/skills/dart-resolve-package-conflicts",
@@ -2823,8 +2824,8 @@
       "revision": "b7d5a0be4195b82fe073620fb52f594b0809eacf",
       "path": "skills/dart-resolve-package-conflicts",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/constraint-headroom-diff"
     },
     {
       "id": "skill:github-skills/flutter/skills/dart-run-static-analysis",
@@ -2834,8 +2835,8 @@
       "revision": "b7d5a0be4195b82fe073620fb52f594b0809eacf",
       "path": "skills/dart-run-static-analysis",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "aoa/checker-receipt"
     },
     {
       "id": "skill:github-skills/flutter/skills/dart-setup-ffi-assets",
@@ -2845,8 +2846,8 @@
       "revision": "b7d5a0be4195b82fe073620fb52f594b0809eacf",
       "path": "skills/dart-setup-ffi-assets",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/native-binding-regeneration"
     },
     {
       "id": "skill:github-skills/flutter/skills/dart-use-doc-examples",
@@ -2856,8 +2857,8 @@
       "revision": "b7d5a0be4195b82fe073620fb52f594b0809eacf",
       "path": "skills/dart-use-doc-examples",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/executable-example-provenance"
     },
     {
       "id": "skill:github-skills/flutter/skills/dart-use-ffigen",
@@ -2867,8 +2868,8 @@
       "revision": "b7d5a0be4195b82fe073620fb52f594b0809eacf",
       "path": "skills/dart-use-ffigen",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/native-binding-regeneration"
     },
     {
       "id": "skill:github-skills/flutter/skills/dart-use-path-package",
@@ -2878,8 +2879,8 @@
       "revision": "b7d5a0be4195b82fe073620fb52f594b0809eacf",
       "path": "skills/dart-use-path-package",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "platform/portability-scope"
     },
     {
       "id": "skill:github-skills/flutter/skills/dart-use-pattern-matching",
@@ -2889,8 +2890,8 @@
       "revision": "b7d5a0be4195b82fe073620fb52f594b0809eacf",
       "path": "skills/dart-use-pattern-matching",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "integrations/api-contract-version"
     },
     {
       "id": "skill:github-skills/flutter/skills/dart-use-primary-constructors",
@@ -2900,8 +2901,8 @@
       "revision": "b7d5a0be4195b82fe073620fb52f594b0809eacf",
       "path": "skills/dart-use-primary-constructors",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "integrations/api-contract-version"
     },
     {
       "id": "skill:github-skills/flutter/skills/dart-write-documentation",
@@ -2911,8 +2912,8 @@
       "revision": "b7d5a0be4195b82fe073620fb52f594b0809eacf",
       "path": "skills/dart-write-documentation",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/executable-example-provenance"
     },
     {
       "id": "skill:github-skills/flutter/skills/flutter-add-integration-test",
@@ -2922,8 +2923,8 @@
       "revision": "b7d5a0be4195b82fe073620fb52f594b0809eacf",
       "path": "skills/flutter-add-integration-test",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "aoa/device-state-replay"
     },
     {
       "id": "skill:github-skills/flutter/skills/flutter-add-widget-preview",
@@ -2933,8 +2934,8 @@
       "revision": "b7d5a0be4195b82fe073620fb52f594b0809eacf",
       "path": "skills/flutter-add-widget-preview",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "aoa/viewport-proof"
     },
     {
       "id": "skill:github-skills/flutter/skills/flutter-add-widget-test",
@@ -2944,8 +2945,8 @@
       "revision": "b7d5a0be4195b82fe073620fb52f594b0809eacf",
       "path": "skills/flutter-add-widget-test",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "aoa/test-value"
     },
     {
       "id": "skill:github-skills/flutter/skills/flutter-apply-architecture-best-practices",
@@ -2955,8 +2956,8 @@
       "revision": "b7d5a0be4195b82fe073620fb52f594b0809eacf",
       "path": "skills/flutter-apply-architecture-best-practices",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "architecture/cohesion-boundary"
     },
     {
       "id": "skill:github-skills/flutter/skills/flutter-build-responsive-layout",
@@ -2966,8 +2967,8 @@
       "revision": "b7d5a0be4195b82fe073620fb52f594b0809eacf",
       "path": "skills/flutter-build-responsive-layout",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "aoa/viewport-proof"
     },
     {
       "id": "skill:github-skills/flutter/skills/flutter-fix-layout-issues",
@@ -2977,8 +2978,8 @@
       "revision": "b7d5a0be4195b82fe073620fb52f594b0809eacf",
       "path": "skills/flutter-fix-layout-issues",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "aoa/viewport-proof"
     },
     {
       "id": "skill:github-skills/flutter/skills/flutter-implement-json-serialization",
@@ -2988,8 +2989,8 @@
       "revision": "b7d5a0be4195b82fe073620fb52f594b0809eacf",
       "path": "skills/flutter-implement-json-serialization",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "architecture/interface-contract"
     },
     {
       "id": "skill:github-skills/flutter/skills/flutter-setup-declarative-routing",
@@ -2999,8 +3000,8 @@
       "revision": "b7d5a0be4195b82fe073620fb52f594b0809eacf",
       "path": "skills/flutter-setup-declarative-routing",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "aoa/route-precedence-receipt"
     },
     {
       "id": "skill:github-skills/flutter/skills/flutter-setup-localization",
@@ -3010,8 +3011,8 @@
       "revision": "b7d5a0be4195b82fe073620fb52f594b0809eacf",
       "path": "skills/flutter-setup-localization",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "aoa/effective-default-parity"
     },
     {
       "id": "skill:github-skills/flutter/skills/flutter-use-http-package",
@@ -3021,8 +3022,8 @@
       "revision": "b7d5a0be4195b82fe073620fb52f594b0809eacf",
       "path": "skills/flutter-use-http-package",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "architecture/interface-contract"
     },
     {
       "id": "skill:github-skills/garrytan/gstack/SKILL.md",
@@ -3252,7 +3253,7 @@
       "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
       "path": "connect-chrome",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null,
       "review_attempt": {
         "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
@@ -4495,7 +4496,7 @@
       "revision": "7cfc690ba9c8efe36a5316e6d4000e2b6aa25dbf",
       "path": "skills/gemini-api-cli",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -4506,7 +4507,7 @@
       "revision": "7cfc690ba9c8efe36a5316e6d4000e2b6aa25dbf",
       "path": "skills/gemini-api-dev",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -4517,7 +4518,7 @@
       "revision": "7cfc690ba9c8efe36a5316e6d4000e2b6aa25dbf",
       "path": "skills/gemini-live-api-dev",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -4528,7 +4529,7 @@
       "revision": "7cfc690ba9c8efe36a5316e6d4000e2b6aa25dbf",
       "path": "skills/gemini-omni-flash-api",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -5584,7 +5585,7 @@
       "revision": "25910b3d0ba31a2ba102f901cdc9e008c278a69c",
       "path": "skills/hf-cli",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -5595,7 +5596,7 @@
       "revision": "25910b3d0ba31a2ba102f901cdc9e008c278a69c",
       "path": "skills/hf-cloud-aws-context-discovery",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -5606,8 +5607,8 @@
       "revision": "25910b3d0ba31a2ba102f901cdc9e008c278a69c",
       "path": "skills/hf-cloud-python-env-setup",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "reliability/repro-environment"
     },
     {
       "id": "skill:github-skills/huggingface/skills/hf-cloud-sagemaker-deployment-planner",
@@ -5617,8 +5618,8 @@
       "revision": "25910b3d0ba31a2ba102f901cdc9e008c278a69c",
       "path": "skills/hf-cloud-sagemaker-deployment-planner",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "aoa/capacity-quota-fit"
     },
     {
       "id": "skill:github-skills/huggingface/skills/hf-cloud-sagemaker-iam-preflight",
@@ -5628,7 +5629,7 @@
       "revision": "25910b3d0ba31a2ba102f901cdc9e008c278a69c",
       "path": "skills/hf-cloud-sagemaker-iam-preflight",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -5639,8 +5640,8 @@
       "revision": "25910b3d0ba31a2ba102f901cdc9e008c278a69c",
       "path": "skills/hf-cloud-sagemaker-production-defaults",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "aoa/binding-mode-proof"
     },
     {
       "id": "skill:github-skills/huggingface/skills/hf-cloud-serving-image-selection",
@@ -5650,8 +5651,8 @@
       "revision": "25910b3d0ba31a2ba102f901cdc9e008c278a69c",
       "path": "skills/hf-cloud-serving-image-selection",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "platform/toolchain-pin"
     },
     {
       "id": "skill:github-skills/huggingface/skills/hf-mem",
@@ -5661,8 +5662,8 @@
       "revision": "25910b3d0ba31a2ba102f901cdc9e008c278a69c",
       "path": "skills/hf-mem",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "ai/memory-envelope"
     },
     {
       "id": "skill:github-skills/huggingface/skills/huggingface-best",
@@ -5672,8 +5673,8 @@
       "revision": "25910b3d0ba31a2ba102f901cdc9e008c278a69c",
       "path": "skills/huggingface-best",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/benchmark-cohort-gate"
     },
     {
       "id": "skill:github-skills/huggingface/skills/huggingface-community-evals",
@@ -5683,8 +5684,8 @@
       "revision": "25910b3d0ba31a2ba102f901cdc9e008c278a69c",
       "path": "skills/huggingface-community-evals",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "ADAPTED_GUIDED_OFFLINE",
+      "mapping": "aoa/benchmark-cohort-gate"
     },
     {
       "id": "skill:github-skills/huggingface/skills/huggingface-datasets",
@@ -5694,8 +5695,8 @@
       "revision": "25910b3d0ba31a2ba102f901cdc9e008c278a69c",
       "path": "skills/huggingface-datasets",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "data/import-provenance"
     },
     {
       "id": "skill:github-skills/huggingface/skills/huggingface-gradio",
@@ -5705,7 +5706,7 @@
       "revision": "25910b3d0ba31a2ba102f901cdc9e008c278a69c",
       "path": "skills/huggingface-gradio",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -5716,7 +5717,7 @@
       "revision": "25910b3d0ba31a2ba102f901cdc9e008c278a69c",
       "path": "skills/huggingface-llm-trainer",
       "declared_license": "Complete terms in LICENSE.txt",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_LICENSE_UNVERIFIED",
       "mapping": null
     },
     {
@@ -5727,8 +5728,8 @@
       "revision": "25910b3d0ba31a2ba102f901cdc9e008c278a69c",
       "path": "skills/huggingface-local-models",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "ai/model-resource-routing"
     },
     {
       "id": "skill:github-skills/huggingface/skills/huggingface-lora-space-builder",
@@ -5738,7 +5739,7 @@
       "revision": "25910b3d0ba31a2ba102f901cdc9e008c278a69c",
       "path": "skills/huggingface-lora-space-builder",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -5749,7 +5750,7 @@
       "revision": "25910b3d0ba31a2ba102f901cdc9e008c278a69c",
       "path": "skills/huggingface-paper-publisher",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -5760,8 +5761,8 @@
       "revision": "25910b3d0ba31a2ba102f901cdc9e008c278a69c",
       "path": "skills/huggingface-papers",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "data/provenance-bundle"
     },
     {
       "id": "skill:github-skills/huggingface/skills/huggingface-spaces",
@@ -5771,7 +5772,7 @@
       "revision": "25910b3d0ba31a2ba102f901cdc9e008c278a69c",
       "path": "skills/huggingface-spaces",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -5782,7 +5783,7 @@
       "revision": "25910b3d0ba31a2ba102f901cdc9e008c278a69c",
       "path": "skills/huggingface-tool-builder",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -5793,8 +5794,8 @@
       "revision": "25910b3d0ba31a2ba102f901cdc9e008c278a69c",
       "path": "skills/huggingface-trackio",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "reasoning/measurement-repeatability"
     },
     {
       "id": "skill:github-skills/huggingface/skills/huggingface-vision-trainer",
@@ -5804,7 +5805,7 @@
       "revision": "25910b3d0ba31a2ba102f901cdc9e008c278a69c",
       "path": "skills/huggingface-vision-trainer",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -5815,7 +5816,7 @@
       "revision": "25910b3d0ba31a2ba102f901cdc9e008c278a69c",
       "path": "skills/huggingface-zerogpu",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -5826,7 +5827,7 @@
       "revision": "25910b3d0ba31a2ba102f901cdc9e008c278a69c",
       "path": "skills/train-sentence-transformers",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -5837,8 +5838,8 @@
       "revision": "25910b3d0ba31a2ba102f901cdc9e008c278a69c",
       "path": "skills/transformers-js",
       "declared_license": "Apache-2.0",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "ai/model-resource-routing"
     },
     {
       "id": "skill:github-skills/huggingface/skills/trl-training",
@@ -5848,7 +5849,7 @@
       "revision": "25910b3d0ba31a2ba102f901cdc9e008c278a69c",
       "path": "skills/trl-training",
       "declared_license": "Apache-2.0",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -7624,7 +7625,7 @@
       "revision": "389de56a2e48903c4b8ac7b8f2b8ee1f2c1bb9df",
       "path": "skills/agent-email-inbox",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -7635,8 +7636,8 @@
       "revision": "389de56a2e48903c4b8ac7b8f2b8ee1f2c1bb9df",
       "path": "skills/email-best-practices",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "integrations/email-delivery"
     },
     {
       "id": "skill:github-skills/resend/resend-skills/react-email",
@@ -7646,8 +7647,8 @@
       "revision": "389de56a2e48903c4b8ac7b8f2b8ee1f2c1bb9df",
       "path": "skills/react-email",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "aoa/delivery-path"
     },
     {
       "id": "skill:github-skills/resend/resend-skills/resend",
@@ -7657,7 +7658,7 @@
       "revision": "389de56a2e48903c4b8ac7b8f2b8ee1f2c1bb9df",
       "path": "skills/resend",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -7668,7 +7669,7 @@
       "revision": "389de56a2e48903c4b8ac7b8f2b8ee1f2c1bb9df",
       "path": "skills/resend-cli",
       "declared_license": "MIT",
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -7679,7 +7680,7 @@
       "revision": "38fa04542e4d8f41e5ee4349a141ac308a0c26d1",
       "path": "skills/connect-recommend",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -7690,7 +7691,7 @@
       "revision": "38fa04542e4d8f41e5ee4349a141ac308a0c26d1",
       "path": "skills/connect-required-verification-information",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -7701,7 +7702,7 @@
       "revision": "38fa04542e4d8f41e5ee4349a141ac308a0c26d1",
       "path": "skills/metronome",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -7712,7 +7713,7 @@
       "revision": "38fa04542e4d8f41e5ee4349a141ac308a0c26d1",
       "path": "skills/stripe-apps",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -7723,8 +7724,8 @@
       "revision": "38fa04542e4d8f41e5ee4349a141ac308a0c26d1",
       "path": "skills/stripe-best-practices",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "integrations/payment-boundary"
     },
     {
       "id": "skill:github-skills/stripe/ai/stripe-directory",
@@ -7734,7 +7735,7 @@
       "revision": "38fa04542e4d8f41e5ee4349a141ac308a0c26d1",
       "path": "skills/stripe-directory",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -7745,8 +7746,8 @@
       "revision": "38fa04542e4d8f41e5ee4349a141ac308a0c26d1",
       "path": "skills/stripe-docs",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "integrations/api-contract-version"
     },
     {
       "id": "skill:github-skills/stripe/ai/stripe-pay",
@@ -7756,7 +7757,7 @@
       "revision": "38fa04542e4d8f41e5ee4349a141ac308a0c26d1",
       "path": "skills/stripe-pay",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -7767,7 +7768,7 @@
       "revision": "38fa04542e4d8f41e5ee4349a141ac308a0c26d1",
       "path": "skills/stripe-projects",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
+      "status": "HOLD_EXTERNAL_OR_HOST_RUNTIME",
       "mapping": null
     },
     {
@@ -7778,8 +7779,8 @@
       "revision": "38fa04542e4d8f41e5ee4349a141ac308a0c26d1",
       "path": "skills/upgrade-stripe",
       "declared_license": null,
-      "status": "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW",
-      "mapping": null
+      "status": "RETAIN_EXISTING_SCOPED_OVERLAP",
+      "mapping": "aoa/effective-default-parity"
     },
     {
       "id": "team:aoa-curated/default-crew",

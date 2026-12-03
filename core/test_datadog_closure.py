@@ -56,7 +56,7 @@ class DatadogClosure(unittest.TestCase):
                 self.assertIsNone(r['mapping'])
         self.assertEqual({e['mapping'] for e in new if e['decision'] in ADAPTED}, {x[0] for x in CASES})
         later = registered_batches(AOA, after='DATADOG_CLOSURE_REVIEW.json')
-        self.assertEqual(ledger['counts']['PENDING_SOURCE_LICENSE_OVERLAP_REVIEW'] + len(later),305)
+        self.assertEqual(ledger['counts'].get('PENDING_SOURCE_LICENSE_OVERLAP_REVIEW',0) + len(later),305)
 
     def test_acp_phases_only_no_new_authority(self):
         base = make_contract()

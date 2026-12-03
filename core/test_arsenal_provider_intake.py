@@ -34,7 +34,7 @@ class ProviderIntake(unittest.TestCase):
         self.assertEqual(len(ledger['records']), 598)
         batch = registered_batches(AOA)
         self.assertEqual(len({r['id'] for r in batch}),len(batch))
-        self.assertEqual(ledger['counts']['PENDING_SOURCE_LICENSE_OVERLAP_REVIEW'], 373 - len(batch))
+        self.assertEqual(ledger['counts'].get('PENDING_SOURCE_LICENSE_OVERLAP_REVIEW',0), 373 - len(batch))
         index = {x['id']: x for x in ledger['records']}
         overlays = arsenal.load_overlays()
         for row in rows:
