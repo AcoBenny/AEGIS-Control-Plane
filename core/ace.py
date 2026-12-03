@@ -67,6 +67,7 @@ class Convergence:
         self.memory = Memory(path)
         self.db = self.memory.db
         self.db.execute('CREATE TABLE IF NOT EXISTS ace_journal (owner_lock TEXT PRIMARY KEY, body TEXT NOT NULL, digest TEXT NOT NULL)')
+        self.db.execute('CREATE TABLE IF NOT EXISTS ace_handoff (owner_lock TEXT PRIMARY KEY, bundle_id TEXT NOT NULL)')
         self.db.commit()
     def __enter__(self): return self
     def __exit__(self,*args): self.memory.__exit__(*args)
@@ -77,6 +78,7 @@ class Convergence:
         s=json.loads(row[0]);require(digest(s)==row[1] and s['root']['owner_lock']==lock, 'journal integrity mismatch')
         return s
     def _save(self,s):
+        require(self.db.execute('SELECT 1 FROM ace_handoff WHERE owner_lock=?',(s['root']['owner_lock'],)).fetchone() is None, 'HOLD: journal sealed for portable handoff')
         self.db.execute('UPDATE ace_journal SET body=?,digest=? WHERE owner_lock=?',(canonical(s),digest(s),s['root']['owner_lock']))
     def start(self, contract, questions, *, budget, reserve=1):
         root=contract_fields(contract)
@@ -189,7 +191,8 @@ class Convergence:
         missing=[q for q,v in s['questions'].items() if v['required'] and q not in s['resolved']]
         pending=[a['id'] for a in attempts if a.get('outcome') in (None,'UNCERTAIN')]
         unresolved_optional=[q for q,v in s['questions'].items() if not v['required'] and q not in s['resolved']]
-        if contract['status']=='RECONCILE':decision='REFOCUS'
+        if self.db.execute('SELECT 1 FROM ace_handoff WHERE owner_lock=?',(s['root']['owner_lock'],)).fetchone():decision='HANDOFF_SEALED'
+        elif contract['status']=='RECONCILE':decision='REFOCUS'
         elif pending:decision='HOLD_PENDING_EFFECT'
         elif not missing:decision='CONVERGE_RESEARCH_REVIEW' # not task acceptance, optional frontier can be deferred
         elif remaining<=0:decision='BUDGET_LIMIT_PARTIAL'

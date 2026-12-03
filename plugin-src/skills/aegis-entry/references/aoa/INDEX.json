@@ -135,6 +135,115 @@
         "preferinte deduse"
       ],
       "source": "OFFLINE_METHODS.md"
+    },
+    {
+      "id": "aoa/checkpoint-provenance",
+      "title": "Checkpoint provenance and safe resume",
+      "trigger": "Resume a handoff, especially changed branch or uncertain unfinished write",
+      "owners": [
+        "operations/knowledge-handoff",
+        "data/memory-freshness",
+        "reliability/timeout-reconcile"
+      ],
+      "phases": [
+        "pre",
+        "correct"
+      ],
+      "aliases": [
+        "resume checkpoint provenance",
+        "dirty working tree",
+        "verify first",
+        "reluare checkpoint",
+        "stare tinta neverificata"
+      ],
+      "source": "CONTINUITY_METHODS.md"
+    },
+    {
+      "id": "aoa/shared-premise",
+      "title": "Common failed premise and caller guards",
+      "trigger": "Several failed fixes share a premise, or apparently duplicate helpers have different callers",
+      "owners": [
+        "reasoning/competing-explanation",
+        "aoa/shared-code-proof",
+        "ai-psychiatry/all-the-medicine"
+      ],
+      "phases": [
+        "correct"
+      ],
+      "aliases": [
+        "common failed premise",
+        "caller guards",
+        "shared hypothesis failed",
+        "premisa comuna",
+        "apelanti diferiti"
+      ],
+      "source": "CONTINUITY_METHODS.md"
+    },
+    {
+      "id": "aoa/check-coverage",
+      "title": "Check provenance and coverage",
+      "trigger": "Checks return green with unclear selected tests, environment or changed-file coverage",
+      "owners": [
+        "aoa/test-value",
+        "reliability/repro-environment",
+        "superpowers/verification-before-completion"
+      ],
+      "phases": [
+        "pre",
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "zero tests selected",
+        "unmapped files",
+        "environment failure",
+        "test provenance",
+        "zero teste rulate",
+        "acoperire fisiere"
+      ],
+      "source": "CONTINUITY_METHODS.md"
+    },
+    {
+      "id": "aoa/lesson-conflict",
+      "title": "Learning conflict and retirement review",
+      "trigger": "Stored methodological lessons disagree or refer to missing dependencies",
+      "owners": [
+        "data/semantic-conflict",
+        "data/memory-freshness",
+        "operations/decision-expiry"
+      ],
+      "phases": [
+        "pre",
+        "correct"
+      ],
+      "aliases": [
+        "stale lesson",
+        "conflicting lesson",
+        "retire memory",
+        "lectii contradictorii",
+        "memorie expirata"
+      ],
+      "source": "CONTINUITY_METHODS.md"
+    },
+    {
+      "id": "aoa/debt-followthrough",
+      "title": "Accepted shortcut debt and recommendation follow-through",
+      "trigger": "Review an earlier deliberate trade-off or recommendation across milestones",
+      "owners": [
+        "operations/benefit-realization",
+        "operations/decision-expiry"
+      ],
+      "phases": [
+        "accept"
+      ],
+      "aliases": [
+        "shortcut debt",
+        "upgrade trigger",
+        "recommendation follow through",
+        "datorie tehnica asumata",
+        "urmarire recomandari"
+      ],
+      "source": "CONTINUITY_METHODS.md"
     }
   ]
 }

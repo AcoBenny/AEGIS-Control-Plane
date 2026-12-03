@@ -1,0 +1,56 @@
+{
+  "baseline": "7b41d6dd4db8297b970a69250579830f3038b181",
+  "version": "0.2.0",
+  "local": {
+    "python": "3.13.5",
+    "sqlite": "3.46.1",
+    "suite": "python -B -m unittest -v test_continuity test_akg_ace test_adaptive test_ppe_apm",
+    "passed": 144,
+    "failed": 0,
+    "seconds": 1.208,
+    "new": 21,
+    "regression": 123,
+    "log_sha256": "978c1f3b28d2ba0a6b9b6780d0cdc2e45734dc5050863ef16de3a9f5757c64e3"
+  },
+  "demo": {
+    "scope": "synthetic",
+    "processes": 7,
+    "source": "HANDOFF_SEALED",
+    "destination": "PIVOT_OR_HOLD",
+    "initial_units": 4,
+    "remaining_units": 3,
+    "memory_records": 2,
+    "retired": 1,
+    "imported_approval": false,
+    "bundle_pin": "d780977efdd43c614c389734b281c2a0f579f52d932322e2a2541438a3c27a68"
+  },
+  "package": {
+    "sha256": "21c62532d62c0bedc70361a0311e617bf548c7507f483ad8a05591542d360f3f",
+    "release": "pluginrel_6b1168b36a088191ab33861555995acd",
+    "matched_primary_blobs": 11,
+    "files": 51,
+    "legacy_manifest": "host reserialized"
+  },
+  "catalog": {
+    "total": 598,
+    "reviewed_in_increment": 8,
+    "new_methods": 5,
+    "source_entries_adapted": 6,
+    "host_hook_holds": 2,
+    "counts": {
+      "PRIOR_AEGIS_008_ROLE_MAPPING": 14,
+      "HOLD_EXTERNAL_RUNTIME_OR_TEAM": 5,
+      "PENDING_SOURCE_LICENSE_OVERLAP_REVIEW": 550,
+      "ADAPTED_GUIDED_OFFLINE": 12,
+      "HOLD_HOST_HOOK_RUNTIME": 2,
+      "PRIOR_SLUG_MATCH_NOT_EQUIVALENCE": 15
+    }
+  },
+  "not_run": [
+    "live private GitHub transfer",
+    "actual fresh-session model benchmark",
+    "independent review",
+    "Windows retest",
+    "full base-library suite"
+  ]
+}
