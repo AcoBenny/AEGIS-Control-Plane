@@ -1,0 +1,10 @@
+[
+  {"case":"q1","expects_intent":true,"query":"Verifica cine apare in CC cand trimitem un reply in aplicatie si setarea e mostenita."},
+  {"case":"q2","expects_intent":true,"query":"Care sunt destinatarii impliciți ai notificărilor cu escaladare activată, față de audiența aprobată?"},
+  {"case":"q3","expects_intent":true,"query":"Review additions and removals to outbound recipients when notification is enabled, and cite the source."},
+  {"case":"q4","expects_intent":true,"query":"Cine ajunge în copia ascunsă a mesajului dacă redirecționăm conversația către altă echipă?"},
+  {"case":"q5","expects_intent":false,"query":"Nu mă interesează destinatarii moșteniți ai mailului; arată unde e depozitat atașamentul PDF."},
+  {"case":"q6","expects_intent":false,"query":"Citește noua regulă de trimitere a notificării și spune doar ce format are corpul mesajului."},
+  {"case":"q7","expects_intent":false,"query":"Audit a local schema backfill batch with short transactions and review rollback order."},
+  {"case":"q8","expects_intent":false,"query":"Caută modelul de voce offline potrivit pentru un mesaj în română: sub 5 GB RAM, rulează pe Android."}
+]

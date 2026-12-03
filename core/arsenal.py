@@ -103,21 +103,88 @@ def load_overlays(requests=None):
     return cards
 
 
+def _plain(text):
+    return ''.join(c for c in unicodedata.normalize('NFKD', text.casefold()) if not unicodedata.combining(c))
+
+
+# Narrow, additive review hints. Vocabulary in a field alone cannot establish
+# the requested deliverable. Add a profile only with real misses and controls.
+_INTENT_CUES = {
+    'aoa/outbound-audience-delta': {
+        'audience': r'destinatar(?:ul|ului|i|ii|ilor)?|recipients?|(?:in|la) copie|copi[ae] ascuns[ae]|cc|bcc|(?:ce|which) adrese',
+        'message': r'e[ -]?mail(?:ul|ului|uri|urile|urilor)?|mail(?:ul|ului|uri|urile|urilor)?|mesaj(?:ul|e|ele)?|notific\w*|redirection\w*|forward\w*|reply|outbound',
+        'decision': r'noua?|adaug\w*|condit\w*|conditional\w*|activat\w*|bifat\w*|implicit\w*|mosten\w*|ascuns\w*|cine|primesc|effective|actual|additions?|removals?|inherited|hidden|default|include automat|diff|delta|which|who',
+    },
+}
+_INTENT_EXCLUSIONS = {'aoa/outbound-audience-delta': re.compile(
+    r"\b(?:nu (?:mai )?(?:analiza|verifica|audita|examina)(?:m)?(?:\s+\w+){0,3} (?:destinatar\w*|cc|bcc)|"
+    r"nu (?:ma )?intereseaza(?:\s+\w+){0,3} destinatar\w*|"
+    r"(?:ignore|do not (?:check|audit|analy[sz]e)) (?:the )?recipients?)\b")}
+_INTENT_WINDOW = 20  # token span; never join separate paragraphs or semicolon clauses
+
+
+def _validate_query(query):
+    if not isinstance(query,str) or not query.strip() or len(query)>12000:
+        raise ValueError('invalid shortlist query')
+
+
+def _intent_matches(query):
+    found={}
+    for clause in re.split(r';|\n\s*\n',_plain(query)):
+        tokens=re.findall(r'[a-z0-9]+',clause)
+        # Match related signals across a short span; distinct cue groups, not
+        # keyword counts. Regexes are maintained locally, never user-provided.
+        for ident,groups in _INTENT_CUES.items():
+            exclude=_INTENT_EXCLUSIONS.get(ident)
+            if ident in found or (exclude and exclude.search(clause)):
+                continue
+            hits={key:[] for key in groups}
+            for start in range(len(tokens)):
+                for end in (start+1,start+2):
+                    if end>len(tokens):
+                        continue
+                    phrase=' '.join(tokens[start:end])
+                    for label,pat in groups.items():
+                        if re.fullmatch(pat,phrase):
+                            hits[label].append((start,end,phrase))
+            windows=sorted((start,label,phrase) for label,items in hits.items() for start,_,phrase in items)
+            latest={}
+            for start,label,phrase in windows:
+                latest[label]=(start,phrase)
+                if len(latest)==len(groups) and start-min(pos for pos,_ in latest.values())<_INTENT_WINDOW:
+                    found[ident]={k:latest[k][1] for k in groups}
+                    break
+    return found
+
+
+def _focused_hint(card, evidence):
+    return {'id':card['id'],'title':card['title'],'matched_intent':sorted(set(evidence.values())),
+            'matched_body':[],'intent_evidence':evidence,'status':'REVIEW_CANDIDATE_ONLY'}
+
+
+def intent_hints(query):
+    """Cheap, narrow hint path; empty is abstention, not no useful method."""
+    _validate_query(query)
+    matches=_intent_matches(query)
+    if not matches:
+        return []
+    return [_focused_hint(c,matches[c['id']]) for c in select(list(matches),limit=MAX_LIMIT)]
+
+
 def _terms(text):
-    plain = ''.join(c for c in unicodedata.normalize('NFKD', text.casefold()) if not unicodedata.combining(c))
+    plain = _plain(text)
     return {w for w in re.findall(r'[a-z0-9]+',plain) if len(w)>2 and w not in {
         'the','and','for','with','from','that','this','are','not','into','use','then','all','one',
         'care','este','sunt','pentru','din','mai','fara','prin','acest','toate','trebuie','daca'}}
 
 
 def shortlist(query, *, limit=8):
-    """Local lexical candidate hints, not semantic decisions or authorization.
-    Score title/trigger/aliases and full method/output with corpus rarity; never
-    activate a card. The caller must review distinct output and actual owners.
+    """Return bounded intent hints, then the existing lexical ranking.
+    IDs are candidates only; never activate a card or claim all intents covered.
     """
-    if not isinstance(query,str) or not query.strip() or len(query)>12000:
-        raise ValueError('invalid shortlist query')
+    _validate_query(query)
     if type(limit) is not int or not 1<=limit<=12: raise ValueError('shortlist limit outside 1..12')
+    matches = _intent_matches(query)
     cards = [c for f in FAMILIES for c in load_family(f)['cards']] + list(load_overlays().values())
     terms = _terms(query)
     fields = [(_terms(' '.join([c['title'],c['trigger'],*c.get('aliases',[])])),
@@ -127,7 +194,9 @@ def shortlist(query, *, limit=8):
     for c,(a,b) in zip(cards,fields):
         head=terms&a; body=terms&b
         score=sum(idf[t]*3 for t in head)+sum(idf[t] for t in body-head)
-        if score:
+        if c['id'] in matches:
+            ranked.append((float('inf'),c['id'],_focused_hint(c,matches[c['id']])))
+        elif score:
             ranked.append((score,c['id'],{'id':c['id'],'title':c['title'],'matched_intent':sorted(head),
                 'matched_body':sorted(body-head),'status':'REVIEW_CANDIDATE_ONLY'}))
     ranked.sort(key=lambda x:(-x[0],x[1]))
@@ -167,9 +236,12 @@ def main():
     p.add_argument('ids',nargs='*')
     p.add_argument('--limit',type=int,default=DEFAULT_LIMIT)
     p.add_argument('--query',help='Offline candidate hints only; does not select or execute cards')
+    p.add_argument('--intent',help='Focused intent hints; abstains without scanning the corpus')
     a=p.parse_args()
-    if a.query is not None and a.ids: p.error('choose IDs or --query')
-    result=shortlist(a.query,limit=a.limit) if a.query is not None else select(a.ids,limit=a.limit)
+    if sum((bool(a.ids),a.query is not None,a.intent is not None))>1: p.error('choose IDs, --query, or --intent')
+    if a.intent is not None: result=intent_hints(a.intent)
+    elif a.query is not None: result=shortlist(a.query,limit=a.limit)
+    else: result=select(a.ids,limit=a.limit)
     print(json.dumps(result,ensure_ascii=False,indent=2))
 
 if __name__=='__main__': main()

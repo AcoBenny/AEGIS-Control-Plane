@@ -1,0 +1,75 @@
+[
+  {
+    "case": "q1",
+    "matched": true,
+    "top": [
+      "aoa/outbound-audience-delta",
+      "aoa/device-state-replay"
+    ],
+    "pass_": true
+  },
+  {
+    "case": "q2",
+    "matched": true,
+    "top": [
+      "aoa/outbound-audience-delta"
+    ],
+    "pass_": true
+  },
+  {
+    "case": "q3",
+    "matched": true,
+    "top": [
+      "aoa/outbound-audience-delta",
+      "integrations/email-delivery",
+      "aoa/access-notice-separation"
+    ],
+    "pass_": true
+  },
+  {
+    "case": "q4",
+    "matched": true,
+    "top": [
+      "aoa/outbound-audience-delta"
+    ],
+    "pass_": true
+  },
+  {
+    "case": "q5",
+    "matched": false,
+    "top": [
+      "aoa/document-evidence"
+    ],
+    "pass_": true
+  },
+  {
+    "case": "q6",
+    "matched": false,
+    "top": [
+      "data/schema-migration",
+      "aoa/animation-delivery",
+      "aoa/audio-output-manifest"
+    ],
+    "pass_": true
+  },
+  {
+    "case": "q7",
+    "matched": false,
+    "top": [
+      "aoa/staged-update",
+      "aoa/audio-output-manifest",
+      "data/schema-migration"
+    ],
+    "pass_": true
+  },
+  {
+    "case": "q8",
+    "matched": false,
+    "top": [
+      "aoa/audio-output-manifest",
+      "integrations/mobile-framework-choice",
+      "ai/memory-envelope"
+    ],
+    "pass_": true
+  }
+]
