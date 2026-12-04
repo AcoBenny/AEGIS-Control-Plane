@@ -8,10 +8,12 @@ import unicodedata
 from pathlib import Path
 from ppe import canonical, digest, require, string, unique_strings, hexhash
 from apm import Memory
+from discovery import PROOF_KINDS
 
 ASSURANCE = 'ADVISORY_METADATA_ONLY'
 LANES = ('project', 'ppe')
 KINDS = ('GAP', 'CHALLENGE', 'EXPLORE')
+AEE_BATCH_PREFIX = 'aee-batch:'
 OUTCOMES = ('INSPECTED', 'FAILED', 'BLOCKED', 'UNCERTAIN')
 
 
@@ -37,7 +39,11 @@ def contract_fields(contract):
     rules = contract.get('rules')
     require(isinstance(rules,list) and len(rules)==len(expected) and all(isinstance(r,dict) and r.get('mandatory') is True for r in rules), 'invalid mandatory rules')
     for r,owner in zip(rules,reqs):
-        require(r == {'id':'R-'+owner['id'],'trigger':owner['trigger'],'instruction':owner['instruction'],'evidence':owner['evidence'],'resource':owner['resource'],'mandatory':True}, 'mandatory rule drift')
+        expected_rule = {'id':'R-'+owner['id'],'trigger':owner['trigger'],'instruction':owner['instruction'],'evidence':owner['evidence'],'resource':owner['resource'],'mandatory':True}
+        if 'proof_kind' in owner:
+            require(isinstance(owner['proof_kind'],str) and owner['proof_kind'] in PROOF_KINDS, 'invalid frozen proof kind')
+            expected_rule['proof_kind'] = owner['proof_kind']
+        require(r == expected_rule, 'mandatory rule drift')
     return {'owner_lock':contract['owner_lock'],'revision':lock['revision'],'project':lock['project'],'objective':lock['objective'],'rules':expected}
 
 
@@ -63,9 +69,10 @@ class Convergence:
     journal per exact owner lock, regardless of route changes. Budget is reserved
     research-step units, not dollars, tool calls, time or host enforcement.
     """
-    def __init__(self, path):
-        self.memory = Memory(path)
+    def __init__(self, path, *, existing=False, read_only=False):
+        self.memory = Memory(path, existing=existing, read_only=read_only)
         self.db = self.memory.db
+        if existing or read_only:return
         self.db.execute('CREATE TABLE IF NOT EXISTS ace_journal (owner_lock TEXT PRIMARY KEY, body TEXT NOT NULL, digest TEXT NOT NULL)')
         self.db.execute('CREATE TABLE IF NOT EXISTS ace_handoff (owner_lock TEXT PRIMARY KEY, bundle_id TEXT NOT NULL)')
         self.db.commit()
@@ -127,34 +134,44 @@ class Convergence:
         """Reserve one unit before the caller acts; no external execution here."""
         require(relevance_reviewed is True and type(ppe_depth) is int and ppe_depth==0,'goal review required; no recursive PPE trial')
         strategy=ident(strategy)
+        require(not strategy.startswith(AEE_BATCH_PREFIX),'AEE strategies require the batch planner')
         with self.db:
-            self.db.execute('BEGIN IMMEDIATE');s=self._contract(contract)
-            qid=s['aliases'].get(question_id,{}).get('target',question_id)
-            require(qid in s['questions'],'REFOCUS: question not anchored')
-            require(contract['status']!='RECONCILE','REFOCUS: contract conflict')
-            require(not any(a.get('outcome') in (None,'UNCERTAIN') for a in s['attempts']),'HOLD: reconcile pending effect before new work')
-            require(qid not in s['resolved'],'REUSE: evidence already sufficient for this question')
-            remaining=s['budget']-len(s['attempts']);require(remaining>0,'BUDGET_LIMIT')
-            q=s['questions'][qid];missing=[x for x,v in s['questions'].items() if v['required'] and x not in s['resolved']]
-            require(bool(missing),'CONVERGE: required research already resolved')
-            # Keep at least one potential step per unresolved required question,
-            # and the configured reserve, before optional directions can run.
-            if not q['required'] and missing:require(remaining>max(s['reserve'],len(missing)),'DEFER: preserve required research capacity')
-            history=[a for a in s['attempts'] if a['question']==qid and a['strategy']==strategy]
-            require(len(history)<2,'PIVOT: strategy attempt ceiling reached')
-            if history:
-                prior=history[-1]
-                require(prior['outcome']!='BLOCKED' and prior.get('recoverable') is True,'PIVOT: prior strategy not recoverable')
-                require(string(change_ref) and change_ref!=prior.get('change_ref') and change_ref!=prior.get('receipt'),'PIVOT: specific changed condition required')
-            else:require(change_ref is None or string(change_ref),'invalid change reference')
-            # After two consecutive inspected no-delta steps, require a distinct
-            # strategy + reviewed change. Do not equate inaccessible sources with saturation.
-            last=s['attempts'][-2:]
-            if len(last)==2 and all(a.get('outcome')=='INSPECTED' and not a.get('new_findings') for a in last):
-                require(not history and string(change_ref) and change_ref not in {a.get('receipt') for a in last},'PIVOT: two no-delta rounds; changed approach required')
-            aid=digest([s['plan_id'],len(s['attempts'])+1,qid,strategy])
-            s['attempts'].append({'id':aid,'question':qid,'strategy':strategy,'change_ref':change_ref,'contract_id':contract['contract_id'],'outcome':None})
-            self._save(s);return {'attempt_id':aid,'remaining':remaining-1,'status':'RESERVED','assurance':ASSURANCE}
+            self.db.execute('BEGIN IMMEDIATE')
+            return self._begin_locked(self._contract(contract),contract,question_id,strategy,change_ref)
+
+    def _begin_locked(self,s,contract,question_id,strategy,change_ref,*,aee_snapshot=None):
+        # Shared reservation gates. Caller must hold the same write transaction.
+        require(self.db.in_transaction,'reservation transaction required')
+        qid=s['aliases'].get(question_id,{}).get('target',question_id)
+        require(qid in s['questions'],'REFOCUS: question not anchored')
+        require(contract['status']!='RECONCILE','REFOCUS: contract conflict')
+        require(not any(a.get('outcome') in (None,'UNCERTAIN') for a in s['attempts']),'HOLD: reconcile pending effect before new work')
+        require(qid not in s['resolved'],'REUSE: evidence already sufficient for this question')
+        remaining=s['budget']-len(s['attempts']);require(remaining>0,'BUDGET_LIMIT')
+        q=s['questions'][qid];missing=[x for x,v in s['questions'].items() if v['required'] and x not in s['resolved']]
+        require(bool(missing),'CONVERGE: required research already resolved')
+        # Keep at least one potential step per unresolved required question,
+        # and the configured reserve, before optional directions can run.
+        if not q['required'] and missing:require(remaining>max(s['reserve'],len(missing)),'DEFER: preserve required research capacity')
+        history=[a for a in s['attempts'] if a['question']==qid and a['strategy']==strategy]
+        require(len(history)<2,'PIVOT: strategy attempt ceiling reached')
+        if history:
+            prior=history[-1]
+            require(prior['outcome']!='BLOCKED' and prior.get('recoverable') is True,'PIVOT: prior strategy not recoverable')
+            require(string(change_ref) and change_ref!=prior.get('change_ref') and change_ref!=prior.get('receipt'),'PIVOT: specific changed condition required')
+        else:require(change_ref is None or string(change_ref),'invalid change reference')
+        # After two consecutive inspected no-delta steps, require a distinct
+        # strategy + reviewed change. Do not equate inaccessible sources with saturation.
+        last=s['attempts'][-2:]
+        if len(last)==2 and all(a.get('outcome')=='INSPECTED' and not a.get('new_findings') for a in last):
+            require(not history and string(change_ref) and change_ref not in {a.get('receipt') for a in last},'PIVOT: two no-delta rounds; changed approach required')
+        aid=digest([s['plan_id'],len(s['attempts'])+1,qid,strategy])
+        attempt={'id':aid,'question':qid,'strategy':strategy,'change_ref':change_ref,'contract_id':contract['contract_id'],'outcome':None}
+        if aee_snapshot is not None:
+            require(strategy.startswith(AEE_BATCH_PREFIX) and hexhash(aee_snapshot),'invalid AEE snapshot')
+            attempt['aee_snapshot']=aee_snapshot
+        s['attempts'].append(attempt)
+        self._save(s);return {'attempt_id':aid,'remaining':remaining-1,'status':'RESERVED','assurance':ASSURANCE}
     def finish(self,contract,attempt_id,*,outcome,receipt,findings=None,resolved=False,recoverable=False,reconciled=False):
         """Evidence findings are canonical IDs + origin + exact inspected locator.
         A new label or mirrored URL is not distinct evidence by itself. Caller

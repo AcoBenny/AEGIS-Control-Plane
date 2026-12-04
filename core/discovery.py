@@ -4,6 +4,14 @@ fetch the catalog, install tools, or approve its own output.
 """
 from governed import plan_task
 
+# Explicit classes, not an assurance ranking. None is a substitute for another.
+PROOF_KINDS = frozenset({
+    'artifact-download', 'build-compile', 'source-verification', 'synthetic-fixture',
+    'interactive-desktop', 'runtime-measurement', 'paired-measurement',
+    'target-readback', 'lifecycle-event', 'owner-grant', 'ui-observation',
+})
+
+
 
 def assess(kind, text, caps, visible, observed, domain='generic', high_risk=False,
            *, needs=(), hints=()):
@@ -41,15 +49,21 @@ def candidate_decision(missing, candidate, already_suggested):
 
 
 def completion(revision, required, observations, trusted_sources, blocked,
-               *, independent=(), implementer=None):
+               *, independent=(), implementer=None, required_kinds=None):
     """Check supplied receipt metadata against a frozen checklist, not proof origin.
     Caller must independently verify observations and retain the approved checklist.
+    Supply required_kinds from the same frozen owner contract; never infer it
+    from the receipt, change it on resume, or treat a supplied label as proof.
     Even READY_FOR_REVIEW is not acceptance, authorization, or permission to merge.
     """
     required, independent, blocked = set(required), set(independent), set(blocked)
     if not revision or not required or not independent <= required:
         raise ValueError('invalid frozen checklist')
-    missing = []
+    kinds = {} if required_kinds is None else required_kinds
+    if (not isinstance(kinds, dict) or not kinds.keys() <= required
+            or any(not isinstance(kind, str) or kind not in PROOF_KINDS for kind in kinds.values())):
+        raise ValueError('invalid frozen proof kinds')
+    missing, kind_mismatch = [], []
     for gate in sorted(required):
         obs = observations.get(gate, {})
         valid = (isinstance(obs, dict) and obs.get('revision') == revision
@@ -58,10 +72,18 @@ def completion(revision, required, observations, trusted_sources, blocked,
         if gate in independent:
             valid = (valid and bool(implementer) and obs.get('source') != implementer
                      and obs.get('independent') is True)
+        # Only an owner-declared, frozen kind changes eligibility. Keep
+        # stale/scope/authentication failures distinct from type mismatch.
+        if valid and gate in kinds and obs.get('proof_kind') != kinds[gate]:
+            valid = False
+            kind_mismatch.append(gate)
         if not valid: missing.append(gate)
-    return {'status': 'BLOCKED' if missing or blocked else 'READY_FOR_REVIEW',
-            'missing': missing, 'blocked': sorted(blocked),
-            'assurance': 'METADATA_CHECK_ONLY'}
+    result = {'status': 'BLOCKED' if missing or blocked else 'READY_FOR_REVIEW',
+              'missing': missing, 'blocked': sorted(blocked),
+              'assurance': 'METADATA_CHECK_ONLY'}
+    if kind_mismatch:
+        result['kind_mismatch'] = kind_mismatch
+    return result
 
 
 def main():

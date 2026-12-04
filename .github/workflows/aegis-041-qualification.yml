@@ -1,0 +1,79 @@
+name: ACP AEGIS-041 integrated qualification
+on:
+  push:
+    branches:
+      - candidate/aegis-037-evolution-refresh
+    paths:
+      - .github/workflows/aegis-041-qualification.yml
+
+permissions: {}
+jobs:
+  qualify:
+    runs-on: windows-2022
+    timeout-minutes: 8
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: Fetch exact reviewed public candidate
+        run: |
+          git init
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git config core.autocrlf false
+          git fetch --depth=1 https://github.com/AcoBenny/AEGIS-Control-Plane.git $env:GITHUB_SHA
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git checkout --detach FETCH_HEAD
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ((git rev-parse HEAD) -ne $env:GITHUB_SHA) { throw 'Revision mismatch' }
+          python -B -c "import platform, sqlite3; print(platform.platform(), platform.python_version(), sqlite3.sqlite_version)"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Verify executable source identity
+        run: |
+          @'
+          import hashlib
+          from pathlib import Path
+          expected = {
+            'apm.py':'74d7d00c5e18141df837b4c61414a590e41891a96e49cebe6ea8ba33049cef7c',
+            'continuity.py':'11129228ea853a9b25663674f81516a107f29ab77faeedc178b49da881197419',
+            'discovery.py':'a240ffdaefe09cb04ab705e416b2d4d9bf258a2e70a9f4c57cd61cdf9b7c7bc7',
+            'strategy.py':'c36daf24dc4c0e60094bcd546e5ab3da5f15cff1a13c7796e472eb9f423731f2',
+            'aee_batch.py':'66ff485524ec0aab901812f424193dfe259b26efbccaabe3331b341db8d3f558',
+            'aee_observer.py':'85cc44a039a473d6f01d5f9d053e024bdcb7967b868f47846ec826045dcb600c',
+            'akg.py':'6e7f744efc8443e24334e8e124d1a8171e00ea7ddb3fb257638325a0e58d73a4',
+            'arsenal.py':'436cbde18b5da740754d4ecb2374ac8670c1d4c183631569ddbd991a21b3e62a',
+            'control.py':'2905dd05ffdef8e0f3000ee71870042a119a35e0fdc0387c2a6d0d34e00725ef',
+            'core.py':'10727ec183d5f5bf7364e448a199aa5dfd5b98235cae03a0628065e344a01546',
+            'governed.py':'893cb557117c8de02a7f2ec104c8677712be418614b32195374375c9eaf64b92',
+            'pilot.py':'6f3460c02f34c7a4822b72818c711cef026fadd47aa33a7585b6886171d7c414',
+            'ppe.py':'d6a9b853d4722830ec76f164249df8faa07845fa68000de0fbf6d8e143c2590c',
+            'runtime.py':'1114e3baa5aac89b16eb834319af874df904fad1b7f2415e991971ae7c876ee9',
+            'routes.json':'037badcf9d35bd8742df2168b0d6896d77e86d778d10650b6fdda5960434cbd6',
+            'review_delta.py':'f9ffa82a6ca7f43649a21a390d77910dcc4ae4c35b6000e03d72521fc0f5b3a4',
+            'test_review_delta.py':'249404470ad7821c1d84010252d8f82112b91ac25b8a8eb555bfac9f55c66fda',
+            'test_review_delta_hardening.py':'3056910efc0ac8c2bc2336904dcd80d74d0858d50e2fe3f6daa5412b0e8a88cf',
+          }
+          for name,sha in expected.items():
+              actual=hashlib.sha256((Path('core')/name).read_bytes()).hexdigest()
+              if actual!=sha: raise SystemExit('Mismatch '+name)
+              print('Verified',name,actual)
+          fixed=Path('core/ace.py').read_bytes().decode('utf-8')
+          before="        require(r == {'id':'R-'+owner['id'],'trigger':owner['trigger'],'instruction':owner['instruction'],'evidence':owner['evidence'],'resource':owner['resource'],'mandatory':True}, 'mandatory rule drift')"
+          after="        expected_rule = {'id':'R-'+owner['id'],'trigger':owner['trigger'],'instruction':owner['instruction'],'evidence':owner['evidence'],'resource':owner['resource'],'mandatory':True}\n        if 'proof_kind' in owner:\n            require(isinstance(owner['proof_kind'],str) and owner['proof_kind'] in PROOF_KINDS, 'invalid frozen proof kind')\n            expected_rule['proof_kind'] = owner['proof_kind']\n        require(r == expected_rule, 'mandatory rule drift')"
+          import_line='from discovery import PROOF_KINDS\n'
+          if fixed.count(after)!=1 or fixed.count(import_line)!=1: raise SystemExit('ACE correction mismatch')
+          reverted=fixed.replace(after,before).replace(import_line,'')
+          if hashlib.sha256(reverted.encode()).hexdigest()!='0e40c0970fed76c310fa1088dd2a1c7cd650a2986c071eb41fe2cfb5874eb640': raise SystemExit('ACE base identity mismatch')
+          print('Verified corrected ACE',hashlib.sha256(fixed.encode()).hexdigest())
+          '@ | python -B -
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Integrated core and focused regression
+        working-directory: core
+        run: |
+          python -B -m unittest discover -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Verify unchanged tracked files
+        run: |
+          git diff --exit-code
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git diff --cached --exit-code
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

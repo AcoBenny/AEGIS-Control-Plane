@@ -9,7 +9,7 @@ import json
 import re
 from pathlib import Path
 
-from discovery import assess
+from discovery import PROOF_KINDS, assess
 from arsenal import select as select_arsenal
 
 FIELDS = ('project','objective','milestone','revision','requirements','allowed','protected','budget')
@@ -79,6 +79,8 @@ def _compile_contract(owner, report, observed, previous=None, *, needs, arsenal_
     if not isinstance(reqs,list) or not reqs: raise ValueError('empty requirements')
     if any(not isinstance(r,dict) or not all(isinstance(r.get(k),str) and r[k].strip() for k in ('id','instruction','evidence')) or r.get('trigger') not in PHASES or not isinstance(r.get('resource'),str) for r in reqs): raise ValueError('invalid requirement')
     if len({r['id'] for r in reqs})!=len(reqs): raise ValueError('duplicate requirement ID')
+    if any('proof_kind' in r and (not isinstance(r['proof_kind'],str) or r['proof_kind'] not in PROOF_KINDS)
+           for r in reqs): raise ValueError('invalid requirement proof kind')
     locked=copy.deepcopy({k:owner[k] for k in FIELDS})
     lock=digest(locked)
     if previous is not None:
@@ -93,6 +95,8 @@ def _compile_contract(owner, report, observed, previous=None, *, needs, arsenal_
                 return _route_recheck(previous,_route_ids(previous))
     observed=set(strings(observed,'observed resources'))
     rules=[{'id':'R-'+r['id'],'trigger':r['trigger'],'instruction':r['instruction'],'evidence':r['evidence'],'resource':r['resource'],'mandatory':True} for r in reqs]
+    for rule, requirement in zip(rules,reqs):
+        if 'proof_kind' in requirement: rule['proof_kind']=requirement['proof_kind']
     needed={r['resource'] for r in rules if r['resource']}
     active=sorted(needed & observed)
     missing=sorted(needed-observed)
@@ -158,6 +162,10 @@ def prompt(contract,phase, *, compact=False):
         # The phase filter is useful for action prompts, but acceptance must see
         # every frozen requirement, including those from previous phases.
         output['acceptance_checklist']=[dict(r,availability='BLOCKED' if r['resource'] in contract['missing'] else 'AVAILABLE') for r in contract['rules']]
+        kinds={r['id']:r['proof_kind'] for r in contract['rules'] if 'proof_kind' in r}
+        if kinds:
+            output['required_kinds']=kinds
+            output['directive']+=' Use the frozen proof kinds only where listed; other evidence rules are unchanged.'
         if 'routing' in contract:
             route=contract['routing']['route']
             routed=route['assignments']

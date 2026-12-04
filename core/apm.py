@@ -37,9 +37,13 @@ def backend(*,github_private_rw=False,github_authorized=False,local_persistent=F
     return {'backend':choice,'assurance':'CALLER_OBSERVATIONS_ONLY','auto_sync':False}
 
 class Memory:
-    def __init__(self,path):
-        self.db=sqlite3.connect(str(path),timeout=10)
+    def __init__(self,path,*,existing=False,read_only=False):
+        uri=existing or read_only
+        target=Path(path).resolve().as_uri()+('?mode=ro' if read_only else '?mode=rw') if uri else str(path)
+        self.db=sqlite3.connect(target,timeout=10,uri=uri)
         self.db.execute('PRAGMA foreign_keys=ON')
+        if read_only:self.db.execute('PRAGMA query_only=ON')
+        if uri:return
         self.db.executescript('''CREATE TABLE IF NOT EXISTS records(id TEXT PRIMARY KEY, body TEXT NOT NULL);
         CREATE TABLE IF NOT EXISTS reviews(seq INTEGER PRIMARY KEY AUTOINCREMENT, id TEXT NOT NULL REFERENCES records(id),
         decision TEXT NOT NULL, ref TEXT NOT NULL, UNIQUE(id, decision, ref));''')

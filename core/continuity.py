@@ -5,7 +5,7 @@ retain the latest independent pin and enforce single-writer handoff across hosts
 import argparse
 import json
 from pathlib import Path
-from ace import Convergence, contract_fields, validate_question, ident, OUTCOMES
+from ace import Convergence, contract_fields, validate_question, ident, OUTCOMES, AEE_BATCH_PREFIX
 from apm import validate, scope_ok
 from ppe import canonical, digest, require, string, hexhash
 
@@ -35,9 +35,16 @@ def validate_snapshot(s,root):
     require(len({q['id'] for q in initial})==len(initial) and all(qs.get(q['id'])==q and q['required'] and q['parent_ref'] is None for q in initial),'initial frontier changed')
     require({q['id'] for q in initial}=={key for key,q in qs.items() if q['required']},'mandatory frontier drift')
     require(isinstance(ats,list) and len(ats)<=budget,'journal exceeds budget')
-    by_id={};receipts=set();counts={};pending=[]
+    by_id={};receipts=set();counts={};pending=[];aee_trials=set()
     for n,a in enumerate(ats,1):
         require(isinstance(a,dict) and a.get('question') in qs and string(a.get('strategy')) and ident(a['strategy'])==a['strategy'] and hexhash(a.get('contract_id')),'invalid attempt')
+        if a['strategy'].startswith(AEE_BATCH_PREFIX):
+            trial=a['strategy'][len(AEE_BATCH_PREFIX):]
+            require(hexhash(trial) and trial not in aee_trials and hexhash(a.get('aee_snapshot'))
+                    and qs[a['question']]['lane']=='ppe' and qs[a['question']]['scope'].startswith('aee/'),
+                    'invalid or repeated AEE reservation')
+            aee_trials.add(trial)
+        else:require('aee_snapshot' not in a,'unexpected AEE snapshot')
         key=(a['question'],a['strategy']);counts[key]=counts.get(key,0)+1
         require(counts[key]<=2 and a.get('id')==digest([s['plan_id'],n,*key]),'attempt identity/ceiling')
         outcome=a.get('outcome');require(outcome is None or outcome in OUTCOMES,'invalid outcome')
