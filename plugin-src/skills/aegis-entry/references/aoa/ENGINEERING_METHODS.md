@@ -6,6 +6,8 @@ Original narrow adaptations from inspected workflow sections at garrytan/gstack 
 
 For each applicable review discipline identify the exact expected artifact and outstanding decision. Mark inapplicable reviews with a reason, not PASS. Close prerequisite disciplines before the final engineering review of the amended plan. Bind each material autonomous decision to its approved scope, rationale and rejected alternative. Reuse earlier reviews only for unchanged dependencies; missing independent review remains blocked.
 
+Before presenting a plan review, identify the exact revision and unresolved owner decisions. Group review-only comments separately from action approvals; a reviewed plan is not consent for broader effects. See the evolution refresh reference for decision economy.
+
 Output: Phase-to-deliverable matrix and unresolved gate list.
 
 ## aoa/performance-variance

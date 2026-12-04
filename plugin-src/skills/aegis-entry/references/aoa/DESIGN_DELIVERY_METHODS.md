@@ -12,6 +12,8 @@ Output: Grounded design brief with first-impression criterion and explicit prefe
 
 Freeze representative narrow, medium and wide widths and relevant state transitions. Compare rendered evidence for overflow, lost controls, overlapping elements and text clipping. Separate a visual-only change from a behavioral change; use the relevant interaction regression for the latter. Apply one bounded correction to evidenced failures, preserving approved design decisions; lack of rendering infrastructure remains NOT_RUN.
 
+Pin the actual browser engine/runtime and required API compatibility, distinct from the SDK or fixture. Measure geometry and interaction in the isolated rendered target; compare with the embedded host and physical target as separate evidence kinds. Missing browser launch is an environment hold until evidence shows a product defect.
+
 Output: Viewport/state evidence matrix and affected visual or interaction regression results.
 
 ## aoa/motion-replay

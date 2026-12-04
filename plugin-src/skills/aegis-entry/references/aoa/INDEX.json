@@ -199,7 +199,10 @@
         "environment failure",
         "test provenance",
         "zero teste rulate",
-        "acoperire fisiere"
+        "acoperire fisiere",
+        "deterministic diff inventory",
+        "changed path coverage",
+        "inventar modificari git"
       ],
       "source": "CONTINUITY_METHODS.md"
     },
@@ -386,7 +389,10 @@
         "viewport screenshots",
         "layout overflow",
         "CSS behavior",
-        "responsive verificare"
+        "responsive verificare",
+        "runtime browser compatibility",
+        "webview native geometry",
+        "browser runtime actual"
       ],
       "source": "DESIGN_DELIVERY_METHODS.md"
     },
@@ -1162,7 +1168,10 @@
       "aliases": [
         "decision meeting pre-read",
         "agenda decision owner timebox",
-        "sedinta decizie"
+        "sedinta decizie",
+        "decision inbox",
+        "group owner decisions",
+        "decizii grupate utilizator"
       ],
       "source": "PORTABLE_ENGINEERING_METHODS.md"
     },
@@ -1342,7 +1351,10 @@
       "aliases": [
         "embedded webview bridge serializable payload",
         "native async callback teardown",
-        "contract pod web nativ"
+        "contract pod web nativ",
+        "agent UI event replay",
+        "snapshot delta reconnect",
+        "evenimente agent stare"
       ],
       "source": "PORTABLE_SYSTEMS_METHODS.md"
     },

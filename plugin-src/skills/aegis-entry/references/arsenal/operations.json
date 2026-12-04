@@ -67,7 +67,7 @@
       "id": "operations/change-impact",
       "title": "Change impact and communication",
       "trigger": "A proposed change affects several users or systems.",
-      "method": "Map affected requirements, dependencies, compatibility and necessary notifications. Seek explicit approval for external or irreversible effects; continue isolated work.",
+      "method": "Map affected requirements, dependencies, compatibility and necessary notifications. Seek explicit approval for external or irreversible effects; continue isolated work. Freeze exact base/head and complete changed-path inventory, including old and new names for renames/copies, deletions and configuration. Map paths to affected obligations as an advisory shortlist; inspect dependencies and unknown paths rather than treating an unmapped change as harmless. No automatic test waiver; use the existing acceptance contract.",
       "output": "Impact map and required approvals."
     },
     {

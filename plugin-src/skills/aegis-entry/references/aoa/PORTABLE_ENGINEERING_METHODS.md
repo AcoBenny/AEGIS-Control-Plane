@@ -54,6 +54,8 @@ Output: Source-to-target disposition and read-only dry-run/validation receipts.
 
 Specify the decision or outcome expected, attendees by role, time envelope and approved source materials. Link only relevant evidence and prior decisions; distinguish facts, options, unresolved assumptions and the person authorized to decide. Assign each agenda item an expected output and timebox; end with proposed follow-ups, not invented decisions or task assignments. No calendar, meeting capture, workspace write or external send.
 
+For asynchronous review, collect only material owner decisions into the existing tracker with exact scope/revision, options, recommendation, expiry and consequence of deferral. Separate comments from authority, preserve urgent alerts, and continue unaffected authorized work. No new inbox runtime or background scheduling is implied.
+
 Output: Decision pre-read, agenda and proposed action-owner matrix.
 
 ## aoa/qa-claim-matrix

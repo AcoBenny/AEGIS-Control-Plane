@@ -24,6 +24,8 @@ Output: Hydration and refresh state table with draft-preservation proof.
 
 For an already approved embedded web surface, define serializable inputs and explicit asynchronous native actions. Keep authority in the native host, deny unlisted actions and validate typed payloads. Test rejected inputs, missing host behavior, closing while a call is pending and ignoring the stale callback after reopening. Do not expand permission or introduce an embedded runtime to use this method.
 
+For event-driven agent UI, bind events to source, run and sequence; detect duplicates, gaps, stale events, and reconnect with authoritative snapshots before applying deltas. Keep permission and durable effect owners native; a terminal UI event cannot prove an authorized effect.
+
 Output: Boundary schema plus invalid, disposed and fresh-instance acceptance receipts.
 
 ## aoa/shard-atomicity

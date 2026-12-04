@@ -6,7 +6,9 @@ Select by actual project need and distinct decision/output, not by counting role
 
 The pinned Army of Agents catalog remains an external candidate index, not installed. These original workflows use the reviewed AoA methods and catalog domain map as inspiration; they do not reproduce the external skill bodies. Read the relevant official documentation before version-specific technical claims.
 
-For the 73 scoped, source-reviewed offline adaptations, use the [local overlay index](../aoa/INDEX.json).
+For the 98 indexed offline adaptations, use the [local overlay index](../aoa/INDEX.json).
+
+For targeted changed-file coverage, temporal research delta, browser/runtime evidence and owner decision economy, see [Evolution refresh](../EVOLUTION_REFRESH.md). Reuse the existing method IDs rather than adding duplicate cards.
 
 ## Creative and divergent reasoning (10) — [creative.json](creative.json)
 

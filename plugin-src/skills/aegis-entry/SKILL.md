@@ -36,6 +36,10 @@ Use the [local overlay index](references/aoa/INDEX.json) to locate the exact met
 
 OFFLINE_ARSENAL lock: applying an AoA method never calls the AoA platform, external model/API, source repository, telemetry, browser helper, installation or download. No remote fallback for unbundled methods; report a concrete gap or use a scoped bundled alternative. Authorized ordinary project operations are separate. Development imports require reviewed source/version/license, overlap and distinct value without external dependencies or execution directives. No auto-updates, hidden transfers or catalog-metadata-only methods.
 
+## Targeted development refresh (AEGIS-037 candidate)
+
+For substantial changed-file review, recent research refresh, UI runtime compatibility or batched owner decisions, read only the applicable subsection of [Evolution refresh](references/EVOLUTION_REFRESH.md). Reuse the existing method IDs and owners; optional deterministic impact/pulse helper is advisory only. No added mandatory workflow, automatic dependency adoption, test waiver, permission change or stable promotion.
+
 ## Dynamic resource discovery (only for a material gap)
 
 - If a required decision depends on an unverified capability or materially changed inventory, inspect only the relevant live skill descriptions and callable tools. Do not query the full inventory when the needed authorized capability is already observed. Distinguish discoverable, installed, connected, exposed, actually observed, and independently reviewed. A missing catalog result is not proof of absence. Reuse the existing 28-profile router as a baseline; selectively read relevant unprofiled skill instructions before using a session-scoped mapping. Do not re-audit the whole inventory or claim a discovered skill executed.
