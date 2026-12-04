@@ -7,3 +7,5 @@ The canonical arsenal is the 16 JSON domain files and matching INDEX.md under sk
 
 
 AEGIS-037 source refresh: additionally copy core/review_delta.py and core/test_review_delta.py into scripts/ when packaging a qualified candidate. Run `python -B -m unittest -v test_review_delta` from core and check `review_delta.py --help` in staging. Public rc.12-based candidate must not replace the private rc.14 proof-kind/AEE release without exact reconciliation and acceptance. No private metadata belongs here.
+
+AEGIS-038: additionally package core/test_review_delta_hardening.py. Run `python -B -m unittest -v test_review_delta test_review_delta_hardening` from core. Preserve all earlier gates. The private test overlay and public candidate remain distinct from stable.
