@@ -192,6 +192,22 @@ class AKG(unittest.TestCase):
         g=self.graph();r=g.recall('reconcile pending operation',max_hops=0);self.assertIn('method:aoa/runaway-prevention',r['seeds'])
     def test_control_defaults_to_selected_methods(self):
         self.guard.start(self.c,[q()],budget=3);out=prepare(self.guard,self.c,'execute',SCOPE,current_dependencies=['android-rev1']);self.assertEqual(out['graph_index']['methods'],['aoa/runaway-prevention'])
+    def test_context_pressure_preserves_real_ace_contract(self):
+        self.guard.start(self.c,[q()],budget=3)
+        normal=prepare(self.guard,self.c,'execute',SCOPE,current_dependencies=['android-rev1'])
+        for obs in [{'host':'web'}, {'host':'web','workload_bytes':10,'workload_limit':100,'upcoming_bytes':90}, {'host':'local','warning':True}]:
+            out=prepare(self.guard,self.c,'execute',SCOPE,context_observations=obs)
+            self.assertEqual(out['compiled_prompt'],normal['compiled_prompt'])
+            self.assertEqual(out['research_control'],normal['research_control'])
+            self.assertEqual(out['recall_status'],'DEFERRED')
+            self.assertIsNone(out['graph_index'])
+            self.assertIsNone(out['recall'])
+        resumed=prepare(self.guard,self.c,'execute',SCOPE,current_dependencies=['android-rev1'],context_observations={'host':'local'})
+        self.assertEqual(resumed['compiled_prompt'],normal['compiled_prompt'])
+        self.assertEqual(resumed['research_control'],normal['research_control'])
+        self.assertEqual(resumed['recall'],normal['recall'])
+        self.assertEqual(resumed['recall_status'],'AVAILABLE')
+
     def test_scope_phase_guard(self):
         self.guard.start(self.c,[q()],budget=3)
         with self.assertRaises(ValueError):prepare(self.guard,self.c,'accept',SCOPE)
