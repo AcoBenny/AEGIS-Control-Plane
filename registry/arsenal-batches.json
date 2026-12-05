@@ -1,0 +1,10 @@
+{
+  "reviews": [
+    "DATADOG_REVIEW.json",
+    "DATADOG_CLOSURE_REVIEW.json",
+    "AZURE_REVIEW.json",
+    "WORKSPACE_REVIEW.json",
+    "EDGE_REVIEW.json",
+    "CATALOG_CLOSURE_REVIEW.json"
+  ]
+}

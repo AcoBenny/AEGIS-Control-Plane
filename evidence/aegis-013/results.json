@@ -1,0 +1,49 @@
+{
+  "baseline": "ca554ebba5c1274a0c1da215d94bb034595efb74",
+  "version": "0.1.9",
+  "python": "3.13.5",
+  "sqlite": "3.46.1",
+  "local_tests": {
+    "suite": "python -B -m unittest -v test_akg_ace test_adaptive test_ppe_apm",
+    "passed": 123,
+    "failed": 0,
+    "seconds": 0.598,
+    "new": 53,
+    "regression": 70,
+    "log_sha256": "3bcbd1dabf9fd151b1215e6a42efe564403e9a702d2e94467e8d3aa6a6ce2c61",
+    "scope": "synthetic contracts and receipts, actual strategy compiler, six admitted overlay bodies, actual SQLite; one synthetic base-family distractor in legacy adaptive suite"
+  },
+  "cli_demo": {
+    "scope": "synthetic fixture only",
+    "processes": 7,
+    "start": "CONTINUE",
+    "after_first": "CONTINUE",
+    "repeat_refused": "ValueError: PIVOT: prior strategy not recoverable",
+    "recovered_units": 2,
+    "graph_nodes": 12,
+    "graph_edges": 10,
+    "compiled_prompt_unchanged": true,
+    "final": "CONVERGE_RESEARCH_REVIEW",
+    "remaining_units": 1,
+    "final_acceptance": false
+  },
+  "package": {
+    "sha256": "d4ef30a2f6d51ee8a0f5fe2c2e9e82401677d16eccf62755860b0b0b2b745537",
+    "release": "pluginrel_6b1164f3c2888191a8cdf6cafe710a7e",
+    "primary_blob_matches": 7,
+    "total_files": 47,
+    "retained_dependency_and_test_reference_matches": 11,
+    "base_family_paths": 16,
+    "compatibility_manifest": "reserialized by host"
+  },
+  "not_run": [
+    "full historical suite and 160-card inventory",
+    "Windows retest",
+    "real semantic recall comparison",
+    "fresh-chat controlled model trials",
+    "private GitHub memory destination",
+    "automatic cross-device journal restore",
+    "independent review"
+  ],
+  "aoa_pending": 558
+}

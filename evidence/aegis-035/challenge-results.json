@@ -1,0 +1,118 @@
+[
+  {
+    "case": "outbound-1",
+    "matched": true,
+    "top": [
+      "aoa/outbound-audience-delta",
+      "aoa/developer-journey",
+      "aoa/effective-default-parity"
+    ],
+    "pass_": true
+  },
+  {
+    "case": "outbound-2",
+    "matched": true,
+    "top": [
+      "aoa/outbound-audience-delta",
+      "aoa/checker-receipt",
+      "aoa/ownership-topology"
+    ],
+    "pass_": true
+  },
+  {
+    "case": "outbound-3",
+    "matched": true,
+    "top": [
+      "aoa/outbound-audience-delta",
+      "aoa/bounded-health-check"
+    ],
+    "pass_": true
+  },
+  {
+    "case": "outbound-4",
+    "matched": true,
+    "top": [
+      "aoa/outbound-audience-delta",
+      "integrations/email-delivery",
+      "aoa/ci-receipt"
+    ],
+    "pass_": true
+  },
+  {
+    "case": "outbound-5",
+    "matched": true,
+    "top": [
+      "aoa/outbound-audience-delta",
+      "aoa/access-notice-separation",
+      "security/artifact-supply-chain"
+    ],
+    "pass_": true
+  },
+  {
+    "case": "outbound-6",
+    "matched": true,
+    "top": [
+      "aoa/outbound-audience-delta",
+      "aoa/effective-default-parity",
+      "aoa/app-surface-boundary"
+    ],
+    "pass_": true
+  },
+  {
+    "case": "negative-1",
+    "matched": false,
+    "top": [
+      "aoa/ci-receipt",
+      "aoa/ready-pin",
+      "aoa/document-evidence"
+    ],
+    "pass_": true
+  },
+  {
+    "case": "negative-2",
+    "matched": false,
+    "top": [
+      "reliability/timeout-reconcile",
+      "reasoning/causal-confounding",
+      "aoa/async-process-contract"
+    ],
+    "pass_": true
+  },
+  {
+    "case": "negative-3",
+    "matched": false,
+    "top": [
+      "aoa/check-coverage"
+    ],
+    "pass_": true
+  },
+  {
+    "case": "negative-4",
+    "matched": false,
+    "top": [
+      "aoa/ci-receipt",
+      "aoa/stale-content-recovery",
+      "aoa/checker-receipt"
+    ],
+    "pass_": true
+  },
+  {
+    "case": "negative-5",
+    "matched": false,
+    "top": [
+      "integrations/email-delivery",
+      "security/artifact-supply-chain"
+    ],
+    "pass_": true
+  },
+  {
+    "case": "negative-6",
+    "matched": false,
+    "top": [
+      "aoa/ready-pin",
+      "platform/android-lifecycle",
+      "aoa/checkpoint-provenance"
+    ],
+    "pass_": true
+  }
+]

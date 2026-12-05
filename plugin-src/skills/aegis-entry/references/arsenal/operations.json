@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "family": "operations",
+  "title": "Economics, team decisions and governance",
+  "existing_owners": [
+    "ara-protocol/ara",
+    "avengers-asamble/task-contract-planner"
+  ],
+  "cards": [
+    {
+      "id": "operations/cost-model",
+      "title": "Cost envelope",
+      "trigger": "A feature or provider incurs recurring cost.",
+      "method": "List fixed, variable and peak usage costs with units and uncertainty; compare included/free alternatives, caps and unknown billing. Never authorize spending by calculation alone.",
+      "output": "Cost scenario table and owner cap."
+    },
+    {
+      "id": "operations/queue-value",
+      "title": "Queue and work-in-progress economics",
+      "trigger": "Too many parallel tasks delay a useful milestone.",
+      "method": "Compare dependency order, bottleneck resource, work-in-progress and unfinished effort. Prioritize unblocking concrete value without discarding approved requirements.",
+      "output": "Critical-path and WIP reduction proposal."
+    },
+    {
+      "id": "operations/responsibility-matrix",
+      "title": "Decision responsibility",
+      "trigger": "Several roles claim the same responsibility.",
+      "method": "Assign one accountable owner per obligation, distinguish contributor and reviewer, and identify decisions reserved for user. Do not grant roles authority.",
+      "output": "Responsibility map and conflicts."
+    },
+    {
+      "id": "operations/decision-expiry",
+      "title": "Decision revisit conditions",
+      "trigger": "A previously approved approach may need revision.",
+      "method": "Identify original evidence, expiry trigger and actual counterevidence. Preserve approved scope while proposing a bounded reconsideration only when warranted.",
+      "output": "Revisit trigger and decision delta."
+    },
+    {
+      "id": "operations/tradeoff-negotiation",
+      "title": "Stakeholder tradeoff",
+      "trigger": "Two legitimate requirements conflict.",
+      "method": "Separate nonnegotiable constraints from preferences and compare options by impact and reversibility. Present the smallest owner decision needed; do not silently override.",
+      "output": "Tradeoff matrix and decision required."
+    },
+    {
+      "id": "operations/service-burden",
+      "title": "Maintenance and support burden",
+      "trigger": "A feature adds long-term operational work.",
+      "method": "Estimate update surface, incidents, dependency upkeep and user support relative to current approach. Compare simplification and documentation without assuming staffing.",
+      "output": "Maintenance cost drivers and mitigation."
+    },
+    {
+      "id": "operations/review-separation",
+      "title": "Separation of review responsibilities",
+      "trigger": "A contributor also proposes acceptance.",
+      "method": "Distinguish internal critique, deterministic test execution and independent semantic review. Define actual reviewer identity and evidence scope; preserve required independent gate.",
+      "output": "Review responsibility/evidence matrix."
+    },
+    {
+      "id": "operations/knowledge-handoff",
+      "title": "Tacit knowledge transfer",
+      "trigger": "Work may continue in another chat or model.",
+      "method": "Identify decisions, rationale, prerequisites, known failures and exact artifacts needed to reproduce work; exclude irrelevant private context and distinguish observations from assumptions.",
+      "output": "Compact owner-controlled handoff delta."
+    },
+    {
+      "id": "operations/change-impact",
+      "title": "Change impact and communication",
+      "trigger": "A proposed change affects several users or systems.",
+      "method": "Map affected requirements, dependencies, compatibility and necessary notifications. Seek explicit approval for external or irreversible effects; continue isolated work. Freeze exact base/head and complete changed-path inventory, including old and new names for renames/copies, deletions and configuration. Map paths to affected obligations as an advisory shortlist; inspect dependencies and unknown paths rather than treating an unmapped change as harmless. No automatic test waiver; use the existing acceptance contract.",
+      "output": "Impact map and required approvals."
+    },
+    {
+      "id": "operations/benefit-realization",
+      "title": "Benefit realization review",
+      "trigger": "A new workflow was deployed but value is unknown.",
+      "method": "Compare intended outcome with measured baseline over a declared window; record failures, maintenance overhead and unobserved metrics. Retain or revise based on evidence, not number of features.",
+      "output": "Post-change outcome report and decision criterion."
+    }
+  ]
+}

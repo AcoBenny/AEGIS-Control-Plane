@@ -1,0 +1,14 @@
+[
+  {"case":"outbound-1","query":"Vreau să aflu dacă mailul de confirmare include automat și alte adrese în BCC la trimiterea către grup.","expects_intent":true},
+  {"case":"outbound-2","query":"Pe cine moștenește în copie răspunsul la notificare? Dă-mi ramura din cod și nu expedia.","expects_intent":true},
+  {"case":"outbound-3","query":"Cine ajunge destinatar secundar după ce bifez escaladarea pentru mesajul de alertă?","expects_intent":true},
+  {"case":"outbound-4","query":"Which email recipients are removed when the group disables reminders? Check the recipient rule only.","expects_intent":true},
+  {"case":"outbound-5","query":"Trace the hidden CC on the outbound notification; list the final audience and pinned source without sending anything.","expects_intent":true},
+  {"case":"outbound-6","query":"Cine primește e-mailul implicit și ce adrese apar doar pentru administrator?","expects_intent":true},
+  {"case":"negative-1","query":"Am primit un mesaj cu atașamente. Extrage doar SHA-256 pentru document, fără trimitere.","expects_intent":false},
+  {"case":"negative-2","query":"Audit a timeout after a committed write and reconcile the effect before a retry.","expects_intent":false},
+  {"case":"negative-3","query":"De ce se repetă aceleași fișiere când repornesc indexarea și ce amprentă au?","expects_intent":false},
+  {"case":"negative-4","query":"Caută în cod cine a generat mesajul de eroare la compilare, apoi arată logul.","expects_intent":false},
+  {"case":"negative-5","query":"Nu verifica lista de destinatari sau CC din email; extrage metadatele atasamentului.","expects_intent":false},
+  {"case":"negative-6","query":"Create a candidate branch for the Android packaging changes and list the missing artifact checks.","expects_intent":false}
+]

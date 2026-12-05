@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "family": "data",
+  "title": "Data, knowledge and memory",
+  "existing_owners": [
+    "avengers-asamble/context-budget-optimizer",
+    "avengers-asamble/project-handoff"
+  ],
+  "cards": [
+    {
+      "id": "data/entity-resolution",
+      "title": "Entity resolution",
+      "trigger": "Different names may refer to the same entity.",
+      "method": "Use stable identifiers and contextual attributes; distinguish alias, homonym and uncertain match. Do not merge records solely by lexical similarity.",
+      "output": "Match decisions with evidence and unresolved candidates."
+    },
+    {
+      "id": "data/schema-migration",
+      "title": "Schema migration",
+      "trigger": "Persisted data format evolves.",
+      "method": "Document old/new schema, migration invariants, unknown fields and rollback. Validate representative old snapshots and failure atomicity.",
+      "output": "Migration fixture matrix."
+    },
+    {
+      "id": "data/import-provenance",
+      "title": "Import provenance",
+      "trigger": "Data is imported from multiple files or sources.",
+      "method": "Record source identities, version, extraction transformation and stable IDs. Reconcile counts and duplicates; flag missing source rather than fabricate it.",
+      "output": "Import ledger and count reconciliation."
+    },
+    {
+      "id": "data/semantic-conflict",
+      "title": "Semantic knowledge conflict",
+      "trigger": "New notes contradict accepted project decisions.",
+      "method": "Compare scope, date, authority and proposition. Distinguish superseded evidence from contradictory approved rules; propose update rather than overwrite.",
+      "output": "Conflict record with resolution owner."
+    },
+    {
+      "id": "data/memory-freshness",
+      "title": "Memory freshness",
+      "trigger": "Stored facts may be outdated.",
+      "method": "Classify stable decisions, observations with expiry, assumptions and pending work. Revalidate only stale or changed dependencies; preserve historical provenance.",
+      "output": "Freshness matrix and precise invalidations."
+    },
+    {
+      "id": "data/knowledge-retrieval",
+      "title": "Knowledge coverage",
+      "trigger": "A library has many records but poor discoverability.",
+      "method": "Test queries by exact term, synonym, relationship and date; identify missing indexing or evidence gaps. Separate search success from claim validity.",
+      "output": "Coverage queries and miss classification."
+    },
+    {
+      "id": "data/graph-identity",
+      "title": "Graph relation integrity",
+      "trigger": "Knowledge graph edges may imply false relationships.",
+      "method": "Define edge semantics, direction, confidence and source scope. Detect dangling IDs, duplicates and inferred edges; never promote inference to verified fact.",
+      "output": "Graph integrity findings and traceable edges."
+    },
+    {
+      "id": "data/offline-sync",
+      "title": "Offline synchronization",
+      "trigger": "Local changes must reconcile after reconnect.",
+      "method": "Specify source of truth, operation IDs, ordering, conflict policy and partial transfer recovery. Test duplicate, out-of-order and concurrent updates.",
+      "output": "Sync scenario matrix with no data loss claim without tests."
+    },
+    {
+      "id": "data/data-minimization",
+      "title": "Data minimization",
+      "trigger": "A workflow collects more fields than necessary.",
+      "method": "Map each field to purpose, retention and access. Remove unnecessary collection in a proposal, preserve legal or required records, and avoid reusing sensitive fields for unrelated purposes.",
+      "output": "Field-purpose-retention table."
+    },
+    {
+      "id": "data/provenance-bundle",
+      "title": "Reproducible evidence bundle",
+      "trigger": "A result needs to survive context loss.",
+      "method": "Bind input identities, version, command, environment, outputs and scope; label missing observations and distinguish hash integrity from origin.",
+      "output": "Portable evidence manifest."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+--- a/skills/aegis-entry/scripts/ace.py
++++ b/skills/aegis-entry/scripts/ace.py
+@@ -10,1 +10,2 @@
+ from apm import Memory
++from discovery import PROOF_KINDS
+@@ -41,1 +42,5 @@
+-        require(r == {'id':'R-'+owner['id'],'trigger':owner['trigger'],'instruction':owner['instruction'],'evidence':owner['evidence'],'resource':owner['resource'],'mandatory':True}, 'mandatory rule drift')
++        expected_rule = {'id':'R-'+owner['id'],'trigger':owner['trigger'],'instruction':owner['instruction'],'evidence':owner['evidence'],'resource':owner['resource'],'mandatory':True}
++        if 'proof_kind' in owner:
++            require(isinstance(owner['proof_kind'],str) and owner['proof_kind'] in PROOF_KINDS, 'invalid frozen proof kind')
++            expected_rule['proof_kind'] = owner['proof_kind']
++        require(r == expected_rule, 'mandatory rule drift')

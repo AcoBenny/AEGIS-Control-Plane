@@ -1,0 +1,13 @@
+{
+  "clis": 10,
+  "files": 76,
+  "model_comparison": "NOT_RUN",
+  "native_chatgpt": "NOT_RUN",
+  "package_routes": [
+    "focused",
+    "broad",
+    "exact",
+    "abstain"
+  ],
+  "sha256": "6e5fa2dfd68e27ae7cc02c1608babdea39e395b93111e66efbc199a546f05240"
+}

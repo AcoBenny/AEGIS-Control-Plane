@@ -1,0 +1,17 @@
+{
+  "clis": 10,
+  "feedback_smoke": {
+    "byte_alias": "NO_NEW_EVIDENCE",
+    "dependency_wait": "WAIT_DEPENDENCY",
+    "initial": "PROPOSAL_ONLY",
+    "input_replaced": "RECHECK_SNAPSHOT",
+    "legacy": "REVIEW_REQUIRED",
+    "permission_revoked": "HOLD_AFFECTED",
+    "same_packet": "PROPOSAL_ONLY"
+  },
+  "files": 76,
+  "model_comparison": "NOT_RUN",
+  "native_chatgpt": "NOT_RUN",
+  "sha256": "03a8ef4dff6b59dd82f4a38a8bcb1a7fc231f9b11167eec1ea14ad981e290428",
+  "workers_dispatched": 0
+}

@@ -1,0 +1,41 @@
+test_absolute (test_model.TestGovernance.test_absolute) ... ok
+test_accept (test_model.TestGovernance.test_accept) ... ok
+test_allowed_patch (test_model.TestGovernance.test_allowed_patch) ... ok
+test_budget_breach_freezes_mutation (test_model.TestGovernance.test_budget_breach_freezes_mutation) ... ok
+test_completed_intent_not_reused_after_revision_change (test_model.TestGovernance.test_completed_intent_not_reused_after_revision_change) ... ok
+test_cost_overrun_observed (test_model.TestGovernance.test_cost_overrun_observed) ... ok
+test_failed_receipt (test_model.TestGovernance.test_failed_receipt) ... ok
+test_late_receipt_bound_to_original_revision (test_model.TestGovernance.test_late_receipt_bound_to_original_revision) ... ok
+test_main (test_model.TestGovernance.test_main) ... ok
+test_missing_identity (test_model.TestGovernance.test_missing_identity) ... ok
+test_missing_receipt (test_model.TestGovernance.test_missing_receipt) ... ok
+test_monitor (test_model.TestGovernance.test_monitor) ... ok
+test_negative_cost (test_model.TestGovernance.test_negative_cost) ... ok
+test_over_budget (test_model.TestGovernance.test_over_budget) ... ok
+test_pending_accept (test_model.TestGovernance.test_pending_accept) ... ok
+test_pending_budget (test_model.TestGovernance.test_pending_budget) ... ok
+test_protected (test_model.TestGovernance.test_protected) ... ok
+test_retry_changed_limit (test_model.TestGovernance.test_retry_changed_limit) ... ok
+test_retry_unchanged (test_model.TestGovernance.test_retry_unchanged) ... ok
+test_revision_change_with_unknown_operation (test_model.TestGovernance.test_revision_change_with_unknown_operation) ... ok
+test_scope (test_model.TestGovernance.test_scope) ... ok
+test_self_review (test_model.TestGovernance.test_self_review) ... ok
+test_stale (test_model.TestGovernance.test_stale) ... ok
+test_stale_proof_contract (test_model.TestGovernance.test_stale_proof_contract) ... ok
+test_stale_proof_head (test_model.TestGovernance.test_stale_proof_head) ... ok
+test_stale_proof_policy (test_model.TestGovernance.test_stale_proof_policy) ... ok
+test_success_reuse (test_model.TestGovernance.test_success_reuse) ... ok
+test_traversal (test_model.TestGovernance.test_traversal) ... ok
+test_unknown_op (test_model.TestGovernance.test_unknown_op) ... ok
+test_unknown_outcome (test_model.TestGovernance.test_unknown_outcome) ... ok
+test_unknown_then_reconciled (test_model.TestGovernance.test_unknown_then_reconciled) ... ok
+test_unobserved_receipt (test_model.TestGovernance.test_unobserved_receipt) ... ok
+test_windows_case_alias_protected (test_model.TestGovernance.test_windows_case_alias_protected) ... ok
+test_windows_path (test_model.TestGovernance.test_windows_path) ... ok
+test_windows_reserved_device (test_model.TestGovernance.test_windows_reserved_device) ... ok
+test_windows_trailing_dot_alias (test_model.TestGovernance.test_windows_trailing_dot_alias) ... ok
+
+----------------------------------------------------------------------
+Ran 36 tests in 0.002s
+
+OK

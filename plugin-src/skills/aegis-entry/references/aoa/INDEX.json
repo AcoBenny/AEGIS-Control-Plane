@@ -1,0 +1,1970 @@
+{
+  "schema": 2,
+  "cards": [
+    {
+      "id": "aoa/evaluation-contract",
+      "title": "Evidence-gated comparison contract",
+      "trigger": "Compare ACP, model prompts or skill stacks under controlled equal conditions",
+      "owners": [
+        "reasoning/precommit-evaluation",
+        "operations/review-separation"
+      ],
+      "phases": [
+        "pre",
+        "accept"
+      ],
+      "aliases": [
+        "A/B benchmark",
+        "baseline no ACP",
+        "scorer decoys",
+        "compara prompturi",
+        "evaluare comparativa",
+        "test independent"
+      ],
+      "source": "OFFLINE_METHODS.md"
+    },
+    {
+      "id": "aoa/test-value",
+      "title": "Test value and regression audit",
+      "trigger": "Assess redundant tests, credible regressions or test retirement",
+      "owners": [
+        "superpowers/test-driven-development",
+        "superpowers/verification-before-completion"
+      ],
+      "phases": [
+        "pre",
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "redundant test",
+        "duplicate regression",
+        "test audit",
+        "teste redundante",
+        "eliminare teste",
+        "regresii"
+      ],
+      "source": "OFFLINE_METHODS.md"
+    },
+    {
+      "id": "aoa/developer-journey",
+      "title": "Developer journey and first success",
+      "trigger": "Improve setup, installation, CLI, SDK and upgrade experience",
+      "owners": [
+        "platform/setup-ux",
+        "product/journey-friction",
+        "ux/onboarding-discovery"
+      ],
+      "phases": [
+        "pre",
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "one click installer",
+        "first success",
+        "time to hello world",
+        "setup automat",
+        "instalare dependente",
+        "lansator executabil"
+      ],
+      "source": "OFFLINE_METHODS.md"
+    },
+    {
+      "id": "aoa/shared-code-proof",
+      "title": "Shared code and abstraction evidence",
+      "trigger": "Suspected code duplication, unnecessary abstraction or proposed shared helper",
+      "owners": [
+        "architecture/cohesion-boundary",
+        "architecture/complexity-budget"
+      ],
+      "phases": [
+        "pre",
+        "execute"
+      ],
+      "aliases": [
+        "duplicate code",
+        "shared helper",
+        "verified callers",
+        "cod duplicat",
+        "simplificare cod",
+        "abstractii inutile"
+      ],
+      "source": "OFFLINE_METHODS.md"
+    },
+    {
+      "id": "aoa/runaway-prevention",
+      "title": "Runaway work and context recovery",
+      "trigger": "Repeated unchanged work, stalled execution or uncertain outstanding effects",
+      "owners": [
+        "ai-psychiatry/all-the-medicine",
+        "operations/knowledge-handoff"
+      ],
+      "phases": [
+        "correct"
+      ],
+      "aliases": [
+        "anti loop",
+        "runaway agent",
+        "repeated unchanged",
+        "stale handoff",
+        "bucla repetitiva",
+        "fara progres",
+        "blocaj repetat"
+      ],
+      "source": "OFFLINE_METHODS.md"
+    },
+    {
+      "id": "aoa/question-economy",
+      "title": "Question economy and owner decisions",
+      "trigger": "Repeated clarification questions, recoverable facts or inferred preferences",
+      "owners": [
+        "avengers-precision-lab/prompt-architect",
+        "operations/tradeoff-negotiation"
+      ],
+      "phases": [
+        "pre",
+        "correct"
+      ],
+      "aliases": [
+        "repeated questions",
+        "owner decision",
+        "clarification",
+        "intrebari repetitive",
+        "decizie utilizator",
+        "preferinte deduse"
+      ],
+      "source": "OFFLINE_METHODS.md"
+    },
+    {
+      "id": "aoa/checkpoint-provenance",
+      "title": "Checkpoint provenance and safe resume",
+      "trigger": "Resume a handoff, especially changed branch or uncertain unfinished write",
+      "owners": [
+        "operations/knowledge-handoff",
+        "data/memory-freshness",
+        "reliability/timeout-reconcile"
+      ],
+      "phases": [
+        "pre",
+        "correct"
+      ],
+      "aliases": [
+        "resume checkpoint provenance",
+        "dirty working tree",
+        "verify first",
+        "reluare checkpoint",
+        "stare tinta neverificata"
+      ],
+      "source": "CONTINUITY_METHODS.md"
+    },
+    {
+      "id": "aoa/shared-premise",
+      "title": "Common failed premise and caller guards",
+      "trigger": "Several failed fixes share a premise, or apparently duplicate helpers have different callers",
+      "owners": [
+        "reasoning/competing-explanation",
+        "aoa/shared-code-proof",
+        "ai-psychiatry/all-the-medicine"
+      ],
+      "phases": [
+        "correct"
+      ],
+      "aliases": [
+        "common failed premise",
+        "caller guards",
+        "shared hypothesis failed",
+        "premisa comuna",
+        "apelanti diferiti"
+      ],
+      "source": "CONTINUITY_METHODS.md"
+    },
+    {
+      "id": "aoa/check-coverage",
+      "title": "Check provenance and coverage",
+      "trigger": "Checks return green with unclear selected tests, environment or changed-file coverage",
+      "owners": [
+        "aoa/test-value",
+        "reliability/repro-environment",
+        "superpowers/verification-before-completion"
+      ],
+      "phases": [
+        "pre",
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "zero tests selected",
+        "unmapped files",
+        "environment failure",
+        "test provenance",
+        "zero teste rulate",
+        "acoperire fisiere",
+        "deterministic diff inventory",
+        "changed path coverage",
+        "inventar modificari git"
+      ],
+      "source": "CONTINUITY_METHODS.md"
+    },
+    {
+      "id": "aoa/lesson-conflict",
+      "title": "Learning conflict and retirement review",
+      "trigger": "Stored methodological lessons disagree or refer to missing dependencies",
+      "owners": [
+        "data/semantic-conflict",
+        "data/memory-freshness",
+        "operations/decision-expiry"
+      ],
+      "phases": [
+        "pre",
+        "correct"
+      ],
+      "aliases": [
+        "stale lesson",
+        "conflicting lesson",
+        "retire memory",
+        "lectii contradictorii",
+        "memorie expirata"
+      ],
+      "source": "CONTINUITY_METHODS.md"
+    },
+    {
+      "id": "aoa/debt-followthrough",
+      "title": "Accepted shortcut debt and recommendation follow-through",
+      "trigger": "Review an earlier deliberate trade-off or recommendation across milestones",
+      "owners": [
+        "operations/benefit-realization",
+        "operations/decision-expiry"
+      ],
+      "phases": [
+        "accept"
+      ],
+      "aliases": [
+        "shortcut debt",
+        "upgrade trigger",
+        "recommendation follow through",
+        "datorie tehnica asumata",
+        "urmarire recomandari"
+      ],
+      "source": "CONTINUITY_METHODS.md"
+    },
+    {
+      "id": "aoa/phase-deliverables",
+      "title": "Phase deliverable closure",
+      "trigger": "A plan has multiple review disciplines and a final amended version",
+      "owners": [
+        "operations/responsibility-matrix",
+        "architecture/architecture-drift"
+      ],
+      "phases": [
+        "pre",
+        "accept"
+      ],
+      "aliases": [
+        "phase review checklist",
+        "conditional review",
+        "plan amended",
+        "revizuire plan pe etape"
+      ],
+      "source": "ENGINEERING_METHODS.md"
+    },
+    {
+      "id": "aoa/performance-variance",
+      "title": "Performance variation and comparison",
+      "trigger": "A speed or resource improvement is claimed from measurements",
+      "owners": [
+        "experiment/comparison-fairness",
+        "reasoning/measurement-repeatability"
+      ],
+      "phases": [
+        "pre",
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "median range performance",
+        "regression variance",
+        "benchmark viteza",
+        "dispersie masuratori"
+      ],
+      "source": "ENGINEERING_METHODS.md"
+    },
+    {
+      "id": "aoa/bounded-health-check",
+      "title": "Bounded deployment health evidence",
+      "trigger": "A deployment or candidate needs bounded post-change verification",
+      "owners": [
+        "cloud/canary-strategy",
+        "reliability/observability-signal"
+      ],
+      "phases": [
+        "pre",
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "canary health check",
+        "deployment status",
+        "baseline console errors",
+        "verificare dupa instalare"
+      ],
+      "source": "ENGINEERING_METHODS.md"
+    },
+    {
+      "id": "aoa/ready-pin",
+      "title": "Frozen candidate readiness",
+      "trigger": "Several work lanes or final artifact preparation precede acceptance",
+      "owners": [
+        "operations/review-separation",
+        "reliability/rollback-readiness"
+      ],
+      "phases": [
+        "pre",
+        "accept"
+      ],
+      "aliases": [
+        "ready receipt",
+        "frozen tree",
+        "head sha",
+        "versiune candidat",
+        "artifact gate"
+      ],
+      "source": "ENGINEERING_METHODS.md"
+    },
+    {
+      "id": "aoa/security-assurance",
+      "title": "Security finding assurance ladder",
+      "trigger": "A suspected security issue or repair needs evidence of the original boundary",
+      "owners": [
+        "security/trust-boundary",
+        "security/abuse-case",
+        "operations/review-separation"
+      ],
+      "phases": [
+        "pre",
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "security finding closure",
+        "static vs reproduction",
+        "legitimate control",
+        "dovada securitate"
+      ],
+      "source": "ENGINEERING_METHODS.md"
+    },
+    {
+      "id": "aoa/design-intent",
+      "title": "Design intent and preference provenance",
+      "trigger": "A design direction needs a stable first impression and scoped preferences",
+      "owners": [
+        "product/job-context",
+        "ux/information-hierarchy"
+      ],
+      "phases": [
+        "pre",
+        "execute"
+      ],
+      "aliases": [
+        "design direction",
+        "first impression",
+        "explicit taste",
+        "preferinte design"
+      ],
+      "source": "DESIGN_DELIVERY_METHODS.md"
+    },
+    {
+      "id": "aoa/viewport-proof",
+      "title": "Rendered layout and behavioral verification",
+      "trigger": "UI fixes or HTML need evidence across screen widths and states",
+      "owners": [
+        "ux/responsive-density",
+        "integrations/design-handoff"
+      ],
+      "phases": [
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "viewport screenshots",
+        "layout overflow",
+        "CSS behavior",
+        "responsive verificare",
+        "runtime browser compatibility",
+        "webview native geometry",
+        "browser runtime actual"
+      ],
+      "source": "DESIGN_DELIVERY_METHODS.md"
+    },
+    {
+      "id": "aoa/motion-replay",
+      "title": "Deterministic animation replay",
+      "trigger": "An approved design is animated or an animation must loop cleanly",
+      "owners": [
+        "ux/motion-control",
+        "integrations/design-handoff"
+      ],
+      "phases": [
+        "pre",
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "animation loop seam",
+        "motion deterministic",
+        "still fidelity",
+        "animatie bucla"
+      ],
+      "source": "DESIGN_DELIVERY_METHODS.md"
+    },
+    {
+      "id": "aoa/variant-contrast",
+      "title": "Genuinely distinct design alternatives",
+      "trigger": "Multiple visual alternatives are requested under fixed product requirements",
+      "owners": [
+        "creative/morphological-map",
+        "ux/information-hierarchy"
+      ],
+      "phases": [
+        "pre",
+        "execute"
+      ],
+      "aliases": [
+        "design variants archetype",
+        "distinct layout",
+        "alternative vizuale",
+        "compozitie"
+      ],
+      "source": "DESIGN_DELIVERY_METHODS.md"
+    },
+    {
+      "id": "aoa/documentation-surface",
+      "title": "Documentation coverage and drift map",
+      "trigger": "A changed public interface needs aligned documentation",
+      "owners": [
+        "operations/knowledge-handoff",
+        "architecture/interface-contract"
+      ],
+      "phases": [
+        "pre",
+        "accept"
+      ],
+      "aliases": [
+        "documentation coverage",
+        "public surface change",
+        "broken links",
+        "documentatie API"
+      ],
+      "source": "DESIGN_DELIVERY_METHODS.md"
+    },
+    {
+      "id": "aoa/checker-receipt",
+      "title": "Checker result and capture integrity",
+      "trigger": "A dashboard or QA report aggregates several tool results",
+      "owners": [
+        "reliability/observability-signal",
+        "aoa/check-coverage"
+      ],
+      "phases": [
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "checker exit code",
+        "parser false green",
+        "capture failure",
+        "cod iesire test"
+      ],
+      "source": "ENGINEERING_METHODS.md"
+    },
+    {
+      "id": "aoa/branch-intent",
+      "title": "Branch intent against changed baseline",
+      "trigger": "An older patch or pull request may no longer fit the current base",
+      "owners": [
+        "operations/decision-expiry",
+        "architecture/architecture-drift"
+      ],
+      "phases": [
+        "pre",
+        "correct"
+      ],
+      "aliases": [
+        "old pull request",
+        "base moved",
+        "intent survived",
+        "branch depasit"
+      ],
+      "source": "ENGINEERING_METHODS.md"
+    },
+    {
+      "id": "aoa/temporal-preflight",
+      "title": "Implementation sequence ambiguity review",
+      "trigger": "A plan needs a usable execution sequence before work starts",
+      "owners": [
+        "product/minimum-slice",
+        "architecture/interface-contract"
+      ],
+      "phases": [
+        "pre"
+      ],
+      "aliases": [
+        "temporal interrogation",
+        "implementation sequence",
+        "ambiguity forecast",
+        "plan implementare"
+      ],
+      "source": "ENGINEERING_METHODS.md"
+    },
+    {
+      "id": "aoa/qa-surface-budget",
+      "title": "QA surface isolation and shared deadline",
+      "trigger": "Multiple browser, API, CLI or device test surfaces are requested",
+      "owners": [
+        "platform/fixture-isolation",
+        "operations/queue-value"
+      ],
+      "phases": [
+        "pre",
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "mixed QA surfaces",
+        "shared deadline",
+        "regression baseline",
+        "testare multi suprafata"
+      ],
+      "source": "ENGINEERING_METHODS.md"
+    },
+    {
+      "id": "aoa/finding-reuse",
+      "title": "Review finding identity and safe suppression",
+      "trigger": "Prior review skips or advisory findings may hide a current defect",
+      "owners": [
+        "data/entity-resolution",
+        "operations/review-separation"
+      ],
+      "phases": [
+        "pre",
+        "accept"
+      ],
+      "aliases": [
+        "finding fingerprint",
+        "prior skip",
+        "critical advisory",
+        "review dedup"
+      ],
+      "source": "ENGINEERING_METHODS.md"
+    },
+    {
+      "id": "aoa/parser-fixture",
+      "title": "Extraction fixture with meaningful assertions",
+      "trigger": "A parser or extraction skill needs more than a no-crash test",
+      "owners": [
+        "aoa/test-value",
+        "data/import-provenance"
+      ],
+      "phases": [
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "parser fixture",
+        "nonempty typed fields",
+        "extraction regression",
+        "parsare date"
+      ],
+      "source": "ENGINEERING_METHODS.md"
+    },
+    {
+      "id": "aoa/skill-edit-ladder",
+      "title": "Evidence-bound skill improvement",
+      "trigger": "PPE or a skill author considers adding another permanent instruction",
+      "owners": [
+        "reasoning/precommit-evaluation",
+        "aoa/evaluation-contract"
+      ],
+      "phases": [
+        "pre",
+        "correct",
+        "accept"
+      ],
+      "aliases": [
+        "prompt rule evidence",
+        "skill edit ladder",
+        "context budget",
+        "optimizare skill"
+      ],
+      "source": "ENGINEERING_METHODS.md"
+    },
+    {
+      "id": "aoa/debug-boundary",
+      "title": "Debug instrumentation and release isolation",
+      "trigger": "Generated debug instrumentation must be changed or excluded from release",
+      "owners": [
+        "platform/toolchain-pin",
+        "security/artifact-supply-chain"
+      ],
+      "phases": [
+        "pre",
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "debug bridge",
+        "release symbols",
+        "generated accessor schema",
+        "instrumentare debug"
+      ],
+      "source": "ENGINEERING_METHODS.md"
+    },
+    {
+      "id": "aoa/device-state-replay",
+      "title": "Device bug state reproduction",
+      "trigger": "A mobile UI or application-state defect must survive rebuild verification",
+      "owners": [
+        "platform/android-lifecycle",
+        "reliability/crash-boundaries"
+      ],
+      "phases": [
+        "pre",
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "device snapshot",
+        "replay mobile state",
+        "real device regression",
+        "stare aplicatie"
+      ],
+      "source": "DESIGN_DELIVERY_METHODS.md"
+    },
+    {
+      "id": "aoa/index-health",
+      "title": "Scoped index health before rebuilding",
+      "trigger": "Memory or code retrieval unexpectedly returns no results",
+      "owners": [
+        "data/knowledge-retrieval",
+        "data/graph-identity"
+      ],
+      "phases": [
+        "pre",
+        "correct"
+      ],
+      "aliases": [
+        "index zero vs unknown",
+        "source registration",
+        "reindex",
+        "indexare memorie"
+      ],
+      "source": "ENGINEERING_METHODS.md"
+    },
+    {
+      "id": "aoa/staged-update",
+      "title": "Staged replacement and stale recovery guard",
+      "trigger": "An installer or local package update may interrupt existing work",
+      "owners": [
+        "security/update-integrity",
+        "reliability/rollback-readiness"
+      ],
+      "phases": [
+        "pre",
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "stale backup",
+        "atomic replacement",
+        "failed upgrade",
+        "actualizare rollback"
+      ],
+      "source": "ENGINEERING_METHODS.md"
+    },
+    {
+      "id": "aoa/interface-alternatives",
+      "title": "Two structurally distinct interface shapes",
+      "trigger": "A new module or public boundary may duplicate knowledge or state",
+      "owners": [
+        "architecture/cohesion-boundary",
+        "architecture/state-ownership"
+      ],
+      "phases": [
+        "pre"
+      ],
+      "aliases": [
+        "deep module",
+        "two shapes",
+        "interface depth",
+        "design twice",
+        "arhitectura alternativa"
+      ],
+      "source": "ENGINEERING_METHODS.md"
+    },
+    {
+      "id": "aoa/race-interleaving",
+      "title": "Deterministic interleaving and atomicity proof",
+      "trigger": "A concurrency or check-then-write defect is suspected",
+      "owners": [
+        "reliability/concurrent-writers",
+        "reliability/idempotent-effects"
+      ],
+      "phases": [
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "forced interleaving",
+        "check then act",
+        "atomic primitive",
+        "race condition",
+        "concurenta"
+      ],
+      "source": "ENGINEERING_METHODS.md"
+    },
+    {
+      "id": "aoa/delivery-path",
+      "title": "Usable artifact distribution path",
+      "trigger": "A proposed product produces a binary, app or standalone artifact",
+      "owners": [
+        "product/minimum-slice",
+        "platform/setup-ux"
+      ],
+      "phases": [
+        "pre",
+        "accept"
+      ],
+      "aliases": [
+        "artifact distribution",
+        "downloadable build",
+        "delivery path",
+        "livrare executabil"
+      ],
+      "source": "DESIGN_DELIVERY_METHODS.md"
+    },
+    {
+      "id": "aoa/seeded-variation",
+      "title": "Reproducible generative variation",
+      "trigger": "Generative art or procedural simulation must support repeatable variations",
+      "owners": [
+        "creative/morphological-map",
+        "experiment/sensitivity-design"
+      ],
+      "phases": [
+        "pre",
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "seeded randomness",
+        "generative parameters",
+        "repeatable art",
+        "variatie parametrica"
+      ],
+      "source": "AUTHORING_METHODS.md"
+    },
+    {
+      "id": "aoa/theme-fidelity",
+      "title": "Theme token fidelity and fallback",
+      "trigger": "A document, dashboard or slide set needs a consistent theme across renderers",
+      "owners": [
+        "integrations/design-handoff",
+        "ux/contrast-state"
+      ],
+      "phases": [
+        "pre",
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "brand theme font fallback",
+        "semantic color tokens",
+        "tema fonturi",
+        "contrast branding"
+      ],
+      "source": "AUTHORING_METHODS.md"
+    },
+    {
+      "id": "aoa/subject-led-design",
+      "title": "Subject-specific visual direction",
+      "trigger": "New visual or UI concepts risk looking interchangeable despite different briefs",
+      "owners": [
+        "aoa/design-intent",
+        "creative/counterfactual-design"
+      ],
+      "phases": [
+        "pre",
+        "execute"
+      ],
+      "aliases": [
+        "generic visual default",
+        "subject grounded design",
+        "distinctive typography",
+        "design specific subiect"
+      ],
+      "source": "AUTHORING_METHODS.md"
+    },
+    {
+      "id": "aoa/tracked-edit-integrity",
+      "title": "Tracked document edit integrity",
+      "trigger": "A word-processing document must be changed while preserving tracked edits and original structure",
+      "owners": [
+        "data/import-provenance",
+        "security/artifact-supply-chain"
+      ],
+      "phases": [
+        "pre",
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "docx tracked changes redline",
+        "word revision integrity",
+        "modificari urmarite"
+      ],
+      "source": "AUTHORING_METHODS.md"
+    },
+    {
+      "id": "aoa/audience-report",
+      "title": "Audience-shaped progress communication",
+      "trigger": "An internal status, decision update or incident briefing must be actionable",
+      "owners": [
+        "operations/knowledge-handoff",
+        "operations/responsibility-matrix"
+      ],
+      "phases": [
+        "pre",
+        "accept"
+      ],
+      "aliases": [
+        "progress plans problems",
+        "leadership update",
+        "status report",
+        "raport progres probleme"
+      ],
+      "source": "AUTHORING_METHODS.md"
+    },
+    {
+      "id": "aoa/tool-contract",
+      "title": "Composable tool contract and behavioral coverage",
+      "trigger": "A new agent-facing tool surface must be discoverable and safe",
+      "owners": [
+        "ai/tool-call-reliability",
+        "architecture/interface-contract"
+      ],
+      "phases": [
+        "pre",
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "tool schema structured result",
+        "MCP annotations",
+        "one job per tool",
+        "contract instrument"
+      ],
+      "source": "AUTHORING_METHODS.md"
+    },
+    {
+      "id": "aoa/document-evidence",
+      "title": "Document extraction and render concordance",
+      "trigger": "A PDF or paginated artifact supplies evidence or needs visual validation",
+      "owners": [
+        "data/import-provenance",
+        "aoa/documentation-surface"
+      ],
+      "phases": [
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "PDF page extraction render",
+        "table layout provenance",
+        "document page concordance",
+        "verificare PDF"
+      ],
+      "source": "AUTHORING_METHODS.md"
+    },
+    {
+      "id": "aoa/presentation-file-qa",
+      "title": "Presentation structure and editability QA",
+      "trigger": "A presentation must remain editable and open correctly after creation or template changes",
+      "owners": [
+        "aoa/documentation-surface",
+        "architecture/interface-contract"
+      ],
+      "phases": [
+        "pre",
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "pptx chart schema",
+        "slide relationships",
+        "native editable chart",
+        "verificare prezentare"
+      ],
+      "source": "AUTHORING_METHODS.md"
+    },
+    {
+      "id": "aoa/trigger-contrast",
+      "title": "Skill trigger discrimination",
+      "trigger": "A skill description or selector is being optimized for correct activation",
+      "owners": [
+        "aoa/evaluation-contract",
+        "ai/retrieval-ranking"
+      ],
+      "phases": [
+        "pre",
+        "correct",
+        "accept"
+      ],
+      "aliases": [
+        "should trigger should not",
+        "near miss query",
+        "skill trigger evaluation",
+        "selectie agenti"
+      ],
+      "source": "AUTHORING_METHODS.md"
+    },
+    {
+      "id": "aoa/animation-delivery",
+      "title": "Animated asset delivery envelope",
+      "trigger": "An animated GIF or similar asset has display and file-size constraints",
+      "owners": [
+        "aoa/motion-replay",
+        "aoa/delivery-path"
+      ],
+      "phases": [
+        "pre",
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "GIF duration frame count palette",
+        "animation size budget",
+        "animatie dimensiuni"
+      ],
+      "source": "AUTHORING_METHODS.md"
+    },
+    {
+      "id": "aoa/rendered-state-locator",
+      "title": "Rendered state locator discipline",
+      "trigger": "A dynamic UI test or browser flow relies on element identity across changing states",
+      "owners": [
+        "ux/keyboard-focus",
+        "aoa/viewport-proof"
+      ],
+      "phases": [
+        "execute",
+        "correct",
+        "accept"
+      ],
+      "aliases": [
+        "stale element locator",
+        "DOM snapshot",
+        "dynamic UI readiness",
+        "selector dinamic"
+      ],
+      "source": "AUTHORING_METHODS.md"
+    },
+    {
+      "id": "aoa/spreadsheet-formula-qa",
+      "title": "Spreadsheet formula and value fidelity",
+      "trigger": "A calculated workbook must remain correct and usable after edits",
+      "owners": [
+        "data/import-provenance",
+        "reasoning/construct-validity"
+      ],
+      "phases": [
+        "pre",
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "xlsx formula cache",
+        "recalculation",
+        "formula semantic correctness",
+        "verificare formule"
+      ],
+      "source": "AUTHORING_METHODS.md"
+    },
+    {
+      "id": "aoa/framework-pipeline",
+      "title": "Framework and request-pipeline fit",
+      "trigger": "A versioned web framework app needs a new feature or migration",
+      "owners": [
+        "platform/toolchain-pin",
+        "architecture/interface-contract"
+      ],
+      "phases": [
+        "pre",
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "ASP.NET app model middleware DI",
+        "request pipeline order",
+        "framework version migration"
+      ],
+      "source": "PORTABLE_ENGINEERING_METHODS.md"
+    },
+    {
+      "id": "aoa/app-surface-boundary",
+      "title": "Agent app data and rendering boundary",
+      "trigger": "An agent-facing application needs a tool-only or interactive UI architecture",
+      "owners": [
+        "architecture/data-control-plane",
+        "aoa/tool-contract"
+      ],
+      "phases": [
+        "pre",
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "tool only app widget decoupled",
+        "data render separation",
+        "MCP app architecture",
+        "interfata agent"
+      ],
+      "source": "PORTABLE_ENGINEERING_METHODS.md"
+    },
+    {
+      "id": "aoa/cli-contract",
+      "title": "Durable CLI command contract",
+      "trigger": "A repeated workflow is becoming a portable command-line tool",
+      "owners": [
+        "architecture/interface-contract",
+        "aoa/developer-journey"
+      ],
+      "phases": [
+        "pre",
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "CLI doctor stable JSON discovery resolve",
+        "dry run command",
+        "contract CLI"
+      ],
+      "source": "PORTABLE_ENGINEERING_METHODS.md"
+    },
+    {
+      "id": "aoa/review-thread-scope",
+      "title": "Review thread and change-scope reconciliation",
+      "trigger": "A pull request has multiple review comments that may overlap or be outdated",
+      "owners": [
+        "aoa/finding-reuse",
+        "operations/review-separation"
+      ],
+      "phases": [
+        "pre",
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "PR review thread resolved outdated",
+        "review comment mapping",
+        "comentarii PR"
+      ],
+      "source": "PORTABLE_ENGINEERING_METHODS.md"
+    },
+    {
+      "id": "aoa/ci-receipt",
+      "title": "CI failure receipt and revision matching",
+      "trigger": "A CI failure needs root-cause diagnosis without a redundant build",
+      "owners": [
+        "aoa/checker-receipt",
+        "reliability/repro-environment"
+      ],
+      "phases": [
+        "pre",
+        "correct",
+        "accept"
+      ],
+      "aliases": [
+        "CI check job head SHA",
+        "first actionable log",
+        "eroare pipeline"
+      ],
+      "source": "PORTABLE_ENGINEERING_METHODS.md"
+    },
+    {
+      "id": "aoa/sprite-atlas-integrity",
+      "title": "State-specific sprite atlas integrity",
+      "trigger": "A mascot or agent animation needs a consistent multistate spritesheet",
+      "owners": [
+        "aoa/motion-replay",
+        "aoa/animation-delivery"
+      ],
+      "phases": [
+        "pre",
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "sprite atlas transparent unused cells",
+        "mascot state frame",
+        "pet spritesheet",
+        "animatie mascota"
+      ],
+      "source": "PORTABLE_ENGINEERING_METHODS.md"
+    },
+    {
+      "id": "aoa/notebook-replay",
+      "title": "Notebook top-to-bottom reproducibility",
+      "trigger": "A notebook is used as an experiment or teaching artifact",
+      "owners": [
+        "experiment/model-verification",
+        "data/provenance-bundle"
+      ],
+      "phases": [
+        "pre",
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "notebook clean kernel",
+        "top to bottom execution",
+        "experiment tutorial",
+        "reproducere notebook"
+      ],
+      "source": "PORTABLE_ENGINEERING_METHODS.md"
+    },
+    {
+      "id": "aoa/migration-surface",
+      "title": "Instruction and capability migration inventory",
+      "trigger": "An agent configuration or workflow moves between hosts",
+      "owners": [
+        "security/update-integrity",
+        "architecture/version-negotiation"
+      ],
+      "phases": [
+        "pre",
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "agent skill migration dry run",
+        "hooks mapping",
+        "config compatibility",
+        "migrare instructiuni"
+      ],
+      "source": "PORTABLE_ENGINEERING_METHODS.md"
+    },
+    {
+      "id": "aoa/decision-pre-read",
+      "title": "Decision-oriented meeting preparation",
+      "trigger": "A planning or decision meeting requires useful preparation instead of a generic agenda",
+      "owners": [
+        "operations/responsibility-matrix",
+        "product/value-metric"
+      ],
+      "phases": [
+        "pre",
+        "accept"
+      ],
+      "aliases": [
+        "decision meeting pre-read",
+        "agenda decision owner timebox",
+        "sedinta decizie",
+        "decision inbox",
+        "group owner decisions",
+        "decizii grupate utilizator"
+      ],
+      "source": "PORTABLE_ENGINEERING_METHODS.md"
+    },
+    {
+      "id": "aoa/qa-claim-matrix",
+      "title": "User-facing claim and state coverage",
+      "trigger": "A UI or application change is ready for functional and visual QA",
+      "owners": [
+        "aoa/check-coverage",
+        "aoa/viewport-proof"
+      ],
+      "phases": [
+        "pre",
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "QA user claims control state matrix",
+        "off happy path",
+        "functional visual QA",
+        "testare controale"
+      ],
+      "source": "PORTABLE_ENGINEERING_METHODS.md"
+    },
+    {
+      "id": "aoa/ownership-topology",
+      "title": "Evidence-scoped sensitive-code ownership topology",
+      "trigger": "A repository needs a security ownership or bus-factor analysis",
+      "owners": [
+        "operations/responsibility-matrix",
+        "data/graph-identity"
+      ],
+      "phases": [
+        "pre",
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "bus factor cochange sensitive ownership",
+        "Jaccard graph",
+        "cod sensibil mentenanta"
+      ],
+      "source": "PORTABLE_ENGINEERING_METHODS.md"
+    },
+    {
+      "id": "aoa/threat-coverage",
+      "title": "Runtime threat coverage and assumption sensitivity",
+      "trigger": "A repository-grounded threat model needs explicit coverage of entry points",
+      "owners": [
+        "security/trust-boundary",
+        "aoa/security-assurance"
+      ],
+      "phases": [
+        "pre",
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "threat model entrypoint runtime CI",
+        "asset boundary coverage",
+        "model amenintari"
+      ],
+      "source": "PORTABLE_ENGINEERING_METHODS.md"
+    },
+    {
+      "id": "aoa/audio-output-manifest",
+      "title": "Audio batch and transcript evidence manifest",
+      "trigger": "A TTS or STT workflow must preserve input, output and segment identity",
+      "owners": [
+        "voice/pronunciation-corpus",
+        "voice/stt-locale"
+      ],
+      "phases": [
+        "pre",
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "TTS batch verbatim text",
+        "STT diarization segment validation",
+        "manifest audio",
+        "transcriere voce"
+      ],
+      "source": "PORTABLE_ENGINEERING_METHODS.md"
+    },
+    {
+      "id": "aoa/desktop-launch-proof",
+      "title": "Desktop packaging and real-window launch proof",
+      "trigger": "A Windows desktop build or startup failure needs executable user-visible evidence",
+      "owners": [
+        "platform/windows-process-life",
+        "aoa/delivery-path"
+      ],
+      "phases": [
+        "pre",
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "WinUI packaged unpackaged",
+        "top level window",
+        "desktop launch proof",
+        "lansare Windows"
+      ],
+      "source": "PORTABLE_ENGINEERING_METHODS.md"
+    },
+    {
+      "id": "aoa/native-host-handoff",
+      "title": "Native host handoff",
+      "trigger": "native host embedded feature reopen release",
+      "owners": [
+        "platform/native-abi",
+        "platform/android-lifecycle"
+      ],
+      "phases": [
+        "pre",
+        "accept"
+      ],
+      "aliases": [
+        "native host embedded feature reopen release",
+        "AAR XCFramework existing host",
+        "integrare modul nativ"
+      ],
+      "source": "PORTABLE_SYSTEMS_METHODS.md"
+    },
+    {
+      "id": "aoa/update-eligibility-matrix",
+      "title": "Installed-runtime update eligibility",
+      "trigger": "OTA runtime compatibility channel branch",
+      "owners": [
+        "platform/app-update",
+        "architecture/version-negotiation"
+      ],
+      "phases": [
+        "pre",
+        "accept"
+      ],
+      "aliases": [
+        "OTA runtime compatibility channel branch",
+        "installed native runtime eligibility",
+        "actualizare pachet instalat"
+      ],
+      "source": "PORTABLE_SYSTEMS_METHODS.md"
+    },
+    {
+      "id": "aoa/stale-content-recovery",
+      "title": "Stale content and draft recovery",
+      "trigger": "stale content refresh error retained draft",
+      "owners": [
+        "ux/error-prevention",
+        "data/offline-sync"
+      ],
+      "phases": [
+        "pre",
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "stale content refresh error retained draft",
+        "hydration empty loading",
+        "continut vechi eroare"
+      ],
+      "source": "PORTABLE_SYSTEMS_METHODS.md"
+    },
+    {
+      "id": "aoa/embedded-bridge-contract",
+      "title": "Embedded web/native bridge lifecycle",
+      "trigger": "embedded webview bridge serializable payload",
+      "owners": [
+        "architecture/interface-contract",
+        "security/trust-boundary"
+      ],
+      "phases": [
+        "pre",
+        "accept"
+      ],
+      "aliases": [
+        "embedded webview bridge serializable payload",
+        "native async callback teardown",
+        "contract pod web nativ",
+        "agent UI event replay",
+        "snapshot delta reconnect",
+        "evenimente agent stare"
+      ],
+      "source": "PORTABLE_SYSTEMS_METHODS.md"
+    },
+    {
+      "id": "aoa/shard-atomicity",
+      "title": "Partition-aware atomicity audit",
+      "trigger": "cross shard invariant hot partition",
+      "owners": [
+        "architecture/state-ownership",
+        "reliability/concurrent-writers"
+      ],
+      "phases": [
+        "pre",
+        "accept"
+      ],
+      "aliases": [
+        "cross shard invariant hot partition",
+        "multi key slot colocation",
+        "atomicitate intre partitii"
+      ],
+      "source": "PORTABLE_SYSTEMS_METHODS.md"
+    },
+    {
+      "id": "aoa/connection-load-envelope",
+      "title": "Client connection-load envelope",
+      "trigger": "connection pooling pipeline socket budget",
+      "owners": [
+        "cloud/capacity-planning",
+        "reliability/backpressure"
+      ],
+      "phases": [
+        "pre",
+        "accept"
+      ],
+      "aliases": [
+        "connection pooling pipeline socket budget",
+        "connection fanout bounded roundtrip",
+        "buget conexiuni backend"
+      ],
+      "source": "PORTABLE_SYSTEMS_METHODS.md"
+    },
+    {
+      "id": "aoa/turn-trace-receipt",
+      "title": "Turn-level retrieval evidence",
+      "trigger": "turn trace retrieved used context",
+      "owners": [
+        "reliability/observability-signal",
+        "ai/retrieval-ranking"
+      ],
+      "phases": [
+        "pre",
+        "accept"
+      ],
+      "aliases": [
+        "turn trace retrieved used context",
+        "trace continuity worker hop",
+        "dovada context recuperat folosit"
+      ],
+      "source": "PORTABLE_SYSTEMS_METHODS.md"
+    },
+    {
+      "id": "aoa/migration-environment-proof",
+      "title": "Migration environment fidelity",
+      "trigger": "schema migration isolated rehearsal environment",
+      "owners": [
+        "data/schema-migration",
+        "platform/fixture-isolation"
+      ],
+      "phases": [
+        "pre",
+        "accept"
+      ],
+      "aliases": [
+        "schema migration isolated rehearsal environment",
+        "schema only masked representative dataset",
+        "repetitie migrare date mascate"
+      ],
+      "source": "PORTABLE_SYSTEMS_METHODS.md"
+    },
+    {
+      "id": "aoa/artifact-record-pairing",
+      "title": "Object and record lifecycle pairing",
+      "trigger": "object storage database pairing orphan reference",
+      "owners": [
+        "data/provenance-bundle",
+        "reliability/crash-boundaries"
+      ],
+      "phases": [
+        "pre",
+        "accept"
+      ],
+      "aliases": [
+        "object storage database pairing orphan reference",
+        "artifact key metadata scoped restore",
+        "obiect stocare rand recuperare"
+      ],
+      "source": "PORTABLE_SYSTEMS_METHODS.md"
+    },
+    {
+      "id": "aoa/subscription-session-fence",
+      "title": "Subscription session fence",
+      "trigger": "subscription renewal session fence",
+      "owners": [
+        "security/authorization-consistency",
+        "architecture/state-ownership"
+      ],
+      "phases": [
+        "pre",
+        "accept"
+      ],
+      "aliases": [
+        "subscription renewal session fence",
+        "live query logout stale rows",
+        "abonare sesiune revocare"
+      ],
+      "source": "PORTABLE_SYSTEMS_METHODS.md"
+    },
+    {
+      "id": "aoa/federation-composition-gate",
+      "title": "Composed schema ownership gate",
+      "trigger": "federation composed schema entity ownership",
+      "owners": [
+        "integrations/graphql-evolution",
+        "architecture/state-ownership"
+      ],
+      "phases": [
+        "pre",
+        "accept"
+      ],
+      "aliases": [
+        "federation composed schema entity ownership",
+        "graph subgraph dependency composition",
+        "schema federata contract"
+      ],
+      "source": "PORTABLE_SYSTEMS_METHODS.md"
+    },
+    {
+      "id": "aoa/operation-field-budget",
+      "title": "Operation field and data budget",
+      "trigger": "graphql named operation field budget",
+      "owners": [
+        "integrations/graphql-evolution",
+        "data/data-minimization"
+      ],
+      "phases": [
+        "pre",
+        "accept"
+      ],
+      "aliases": [
+        "graphql named operation field budget",
+        "payload selection query variables",
+        "date minime operatie"
+      ],
+      "source": "PORTABLE_SYSTEMS_METHODS.md"
+    },
+    {
+      "id": "aoa/evaluator-evidence-boundary",
+      "title": "Evaluator evidence boundary",
+      "trigger": "judge missed evidence",
+      "owners": [
+        "reasoning/construct-validity"
+      ],
+      "phases": [
+        "pre",
+        "correct"
+      ],
+      "aliases": [
+        "judge missed evidence",
+        "annotation coverage",
+        "missing scoring field"
+      ],
+      "source": "DATADOG_METHODS.md"
+    },
+    {
+      "id": "aoa/isolated-replay-slice",
+      "title": "Isolated replay slice",
+      "trigger": "isolated branch replay",
+      "owners": [
+        "reliability/repro-environment"
+      ],
+      "phases": [
+        "pre",
+        "execute"
+      ],
+      "aliases": [
+        "isolated branch replay",
+        "replay with mocked writes",
+        "local trace replay"
+      ],
+      "source": "DATADOG_METHODS.md"
+    },
+    {
+      "id": "aoa/flaky-test-lineage",
+      "title": "Flaky test lineage",
+      "trigger": "inherited flaky test",
+      "owners": [
+        "reliability/repro-environment"
+      ],
+      "phases": [
+        "correct",
+        "accept"
+      ],
+      "aliases": [
+        "inherited flaky test",
+        "baseline signature comparison",
+        "CI retry attribution"
+      ],
+      "source": "DATADOG_METHODS.md"
+    },
+    {
+      "id": "aoa/identity-remap-impact",
+      "title": "Identifier remap impact",
+      "trigger": "identifier remap",
+      "owners": [
+        "operations/change-impact"
+      ],
+      "phases": [
+        "pre",
+        "accept"
+      ],
+      "aliases": [
+        "identifier remap",
+        "stale metric references",
+        "rename consumer impact"
+      ],
+      "source": "DATADOG_METHODS.md"
+    },
+    {
+      "id": "aoa/evidence-window-coverage",
+      "title": "Evidence window coverage",
+      "trigger": "audit retention gaps",
+      "owners": [
+        "reasoning/negative-evidence"
+      ],
+      "phases": [
+        "pre",
+        "accept"
+      ],
+      "aliases": [
+        "audit retention gaps",
+        "observation window coverage",
+        "missing event archive"
+      ],
+      "source": "DATADOG_METHODS.md"
+    },
+    {
+      "id": "aoa/signal-stage-receipt",
+      "title": "Signal-stage receipt",
+      "trigger": "producer collector receiver signal verification",
+      "owners": [
+        "reliability/observability-signal"
+      ],
+      "phases": [
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "producer collector receiver signal verification",
+        "telemetry handoff gap",
+        "producer emits collector unverified"
+      ],
+      "source": "DATADOG_CLOSURE_METHODS.md"
+    },
+    {
+      "id": "aoa/effective-default-parity",
+      "title": "Effective defaults across versions",
+      "trigger": "version changes default privacy sampling",
+      "owners": [
+        "integrations/api-contract-version"
+      ],
+      "phases": [
+        "pre",
+        "accept"
+      ],
+      "aliases": [
+        "version changes default privacy sampling",
+        "implicit defaults migration",
+        "silent behavior drift"
+      ],
+      "source": "DATADOG_CLOSURE_METHODS.md"
+    },
+    {
+      "id": "aoa/served-diagnostic-asset",
+      "title": "Served asset to diagnostic identity",
+      "trigger": "deployed build sourcemaps asset path",
+      "owners": [
+        "reliability/repro-environment"
+      ],
+      "phases": [
+        "pre",
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "deployed build sourcemaps asset path",
+        "debug bundle served build id",
+        "diagnostic asset identity mismatch"
+      ],
+      "source": "DATADOG_CLOSURE_METHODS.md"
+    },
+    {
+      "id": "aoa/capacity-quota-fit",
+      "title": "Offer, capacity and quota intersection",
+      "trigger": "regional capacity quota fit",
+      "owners": [
+        "cloud/capacity-planning"
+      ],
+      "phases": [
+        "pre",
+        "accept"
+      ],
+      "aliases": [
+        "regional capacity quota fit",
+        "stock availability versus allocated headroom",
+        "offer SKU version feasibility"
+      ],
+      "source": "AZURE_METHODS.md"
+    },
+    {
+      "id": "aoa/component-readiness-matrix",
+      "title": "Build, completeness and target readiness",
+      "trigger": "component deployability completeness compile",
+      "owners": [
+        "architecture/interface-contract"
+      ],
+      "phases": [
+        "pre",
+        "accept"
+      ],
+      "aliases": [
+        "component deployability completeness compile",
+        "multi-component readiness blocker",
+        "component dependency readiness"
+      ],
+      "source": "AZURE_METHODS.md"
+    },
+    {
+      "id": "aoa/typed-inventory-edges",
+      "title": "Grounded typed inventory edges",
+      "trigger": "scoped typed inventory edges",
+      "owners": [
+        "architecture/architecture-drift"
+      ],
+      "phases": [
+        "pre",
+        "execute"
+      ],
+      "aliases": [
+        "scoped typed inventory edges",
+        "resource inventory scope identity data flow",
+        "stale inventory relationship graph"
+      ],
+      "source": "AZURE_METHODS.md"
+    },
+    {
+      "id": "aoa/remediation-authority-split",
+      "title": "Constraint remediation classification",
+      "trigger": "deterministic proposed remediation versus context",
+      "owners": [
+        "operations/review-separation"
+      ],
+      "phases": [
+        "correct",
+        "accept"
+      ],
+      "aliases": [
+        "deterministic proposed remediation versus context",
+        "constraint based manifest correction",
+        "requires redesign versus local diff"
+      ],
+      "source": "AZURE_METHODS.md"
+    },
+    {
+      "id": "aoa/outbound-audience-delta",
+      "title": "Freeze the actual outbound audience",
+      "trigger": "reply all recipient diff",
+      "owners": [
+        "integrations/email-delivery"
+      ],
+      "phases": [
+        "pre",
+        "accept"
+      ],
+      "aliases": [
+        "reply all recipient diff",
+        "actual outbound recipients",
+        "audience additions exclusions"
+      ],
+      "source": "WORKSPACE_METHODS.md"
+    },
+    {
+      "id": "aoa/access-notice-separation",
+      "title": "Access grant and notification are separate effects",
+      "trigger": "share grant then notify",
+      "owners": [
+        "integrations/workspace-access"
+      ],
+      "phases": [
+        "pre",
+        "accept"
+      ],
+      "aliases": [
+        "share grant then notify",
+        "permissions versus communication",
+        "artifact audience access"
+      ],
+      "source": "WORKSPACE_METHODS.md"
+    },
+    {
+      "id": "aoa/derived-context-transfer",
+      "title": "Bounded transfer of derived context",
+      "trigger": "message to task context transfer",
+      "owners": [
+        "data/data-minimization"
+      ],
+      "phases": [
+        "pre",
+        "execute"
+      ],
+      "aliases": [
+        "message to task context transfer",
+        "attachment to destination plan",
+        "minimize derived notes"
+      ],
+      "source": "WORKSPACE_METHODS.md"
+    },
+    {
+      "id": "aoa/row-to-effect-reconciliation",
+      "title": "One intended effect per reviewed input row",
+      "trigger": "sheet rows to multiple events",
+      "owners": [
+        "reliability/idempotent-effects"
+      ],
+      "phases": [
+        "pre",
+        "correct"
+      ],
+      "aliases": [
+        "sheet rows to multiple events",
+        "row-wise effect reconciliation",
+        "bulk action uncertain rows"
+      ],
+      "source": "WORKSPACE_METHODS.md"
+    },
+    {
+      "id": "aoa/binding-mode-proof",
+      "title": "Explicit binding mode and first application evidence",
+      "trigger": "local resource binding mode proof",
+      "owners": [
+        "reliability/repro-environment"
+      ],
+      "phases": [
+        "pre",
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "local resource binding mode proof",
+        "local versus remote resource binding",
+        "first application request"
+      ],
+      "source": "EDGE_METHODS.md"
+    },
+    {
+      "id": "aoa/route-precedence-receipt",
+      "title": "Route precedence and normalization receipt",
+      "trigger": "overlapping route normalization precedence",
+      "owners": [
+        "architecture/interface-contract"
+      ],
+      "phases": [
+        "pre",
+        "execute"
+      ],
+      "aliases": [
+        "overlapping route normalization precedence",
+        "route dispatch order",
+        "static fallback rewrite"
+      ],
+      "source": "EDGE_METHODS.md"
+    },
+    {
+      "id": "aoa/shared-cache-eligibility",
+      "title": "Shared cache eligibility and negative control",
+      "trigger": "shared cache eligibility personalization negative",
+      "owners": [
+        "cloud/cache-semantics"
+      ],
+      "phases": [
+        "pre",
+        "correct",
+        "accept"
+      ],
+      "aliases": [
+        "shared cache eligibility personalization negative",
+        "cache scope negative control",
+        "local emulator cache"
+      ],
+      "source": "EDGE_METHODS.md"
+    },
+    {
+      "id": "aoa/async-process-contract",
+      "title": "Separate start, wait and process completion",
+      "trigger": "wait timeout process lifecycle started",
+      "owners": [
+        "reliability/timeout-reconcile"
+      ],
+      "phases": [
+        "pre",
+        "correct",
+        "accept"
+      ],
+      "aliases": [
+        "wait timeout process lifecycle started",
+        "process handle accepted vs completion",
+        "cancel observation not process"
+      ],
+      "source": "EDGE_METHODS.md"
+    },
+    {
+      "id": "aoa/executable-example-provenance",
+      "title": "Documentation examples backed by one runnable source",
+      "trigger": "documentation snippet test region provenance",
+      "owners": [
+        "data/provenance-bundle"
+      ],
+      "phases": [
+        "pre",
+        "accept"
+      ],
+      "aliases": [
+        "documentation snippet test region provenance",
+        "code sample region marker verification",
+        "example source drift"
+      ],
+      "source": "CATALOG_CLOSURE_METHODS.md"
+    },
+    {
+      "id": "aoa/native-binding-regeneration",
+      "title": "Regenerate native bindings against the ABI contract",
+      "trigger": "generated native ffi bindings header",
+      "owners": [
+        "platform/native-abi"
+      ],
+      "phases": [
+        "pre",
+        "execute",
+        "accept"
+      ],
+      "aliases": [
+        "generated native ffi bindings header",
+        "ABI regenerated generator diff",
+        "native asset package headers"
+      ],
+      "source": "CATALOG_CLOSURE_METHODS.md"
+    },
+    {
+      "id": "aoa/constraint-headroom-diff",
+      "title": "Dependency version headroom across constraints",
+      "trigger": "dependency currently locked resolvable latest",
+      "owners": [
+        "platform/toolchain-pin"
+      ],
+      "phases": [
+        "pre",
+        "correct"
+      ],
+      "aliases": [
+        "dependency currently locked resolvable latest",
+        "declared bounds versus lockfile",
+        "dependency conflict headroom"
+      ],
+      "source": "CATALOG_CLOSURE_METHODS.md"
+    },
+    {
+      "id": "aoa/retrieval-budget-receipt",
+      "title": "Evidence retrieval budget and cutoff receipt",
+      "trigger": "retrieval budget per source chunk cutoff",
+      "owners": [
+        "ai/retrieval-ranking"
+      ],
+      "phases": [
+        "execute",
+        "correct",
+        "accept"
+      ],
+      "aliases": [
+        "retrieval budget per source chunk cutoff",
+        "token truncation evidence boundary",
+        "source threshold missing evidence"
+      ],
+      "source": "CATALOG_CLOSURE_METHODS.md"
+    },
+    {
+      "id": "aoa/benchmark-cohort-gate",
+      "title": "Verify the benchmark comparison cohort",
+      "trigger": "benchmark cohort dataset split benchmark exact",
+      "owners": [
+        "reasoning/precommit-evaluation"
+      ],
+      "phases": [
+        "pre",
+        "accept"
+      ],
+      "aliases": [
+        "benchmark cohort dataset split benchmark exact",
+        "evaluation harness backend task set",
+        "leaderboard comparability"
+      ],
+      "source": "CATALOG_CLOSURE_METHODS.md"
+    }
+  ]
+}

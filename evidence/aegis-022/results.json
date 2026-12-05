@@ -1,0 +1,19 @@
+{
+  "parent": "cf3b0ba8fb9daeca6c73606f2024f119db8aec74",
+  "stable_governor": "67dff27a3091185fa09bacb2d2e971f82ecc2472",
+  "reviewed": 51,
+  "methods": 253,
+  "pending": 124,
+  "local_tests_passed": 318,
+  "offline_methods_added": 4,
+  "authority": "GUIDED_ONLY",
+  "research": {
+    "decision": "CONVERGE_RESEARCH_REVIEW",
+    "units_used": 2,
+    "units_total": 4
+  },
+  "prior_candidate_scoped_independent_review": "PASS",
+  "prior_candidate_promotion": "HOLD",
+  "candidate_package": "LOCAL_STANDALONE_PASS",
+  "native_private_runtime": "NOT_RUN"
+}

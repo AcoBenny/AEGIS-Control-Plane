@@ -1,0 +1,529 @@
+{
+  "schema": 1,
+  "scope": "discovered skill identifiers; not connection status or full text",
+  "date": "2026-12-02",
+  "count": 130,
+  "qualified_routing_profiles": 28,
+  "entries": [
+    {
+      "id": "ai-psychiatry/all-the-medicine",
+      "status": "CURATED_ROUTE_METADATA"
+    },
+    {
+      "id": "parallel/parallel-deep-research",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "parallel/parallel-search-setup",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "parallel/parallel-web-extract",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "parallel/parallel-web-search",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "firecrawl/brand-identity",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "firecrawl/business-contact-research",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "firecrawl/design",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "firecrawl/enrich-lead",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "firecrawl/fantasy-sports",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "firecrawl/find-leads",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "firecrawl/firecrawl",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "firecrawl/firecrawl-deep-research",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "firecrawl/flights-and-hotels",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "firecrawl/get-started",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "firecrawl/job-postings",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "firecrawl/local-businesses",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "firecrawl/markets-and-filings",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "firecrawl/news-coverage",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "firecrawl/prices-and-plans",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "firecrawl/property-listings",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "firecrawl/read-docs",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "firecrawl/seo-audit",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "firecrawl/video-transcripts",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "ara-protocol/ara",
+      "status": "CURATED_ROUTE_METADATA"
+    },
+    {
+      "id": "avengers-asamble/agent-benchmark",
+      "status": "CURATED_ROUTE_METADATA"
+    },
+    {
+      "id": "avengers-asamble/agent-discovery-evaluator",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "avengers-asamble/agent-router",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "avengers-asamble/android-offline-app-qa",
+      "status": "CURATED_ROUTE_METADATA"
+    },
+    {
+      "id": "avengers-asamble/anre-question-bank-qa",
+      "status": "CURATED_ROUTE_METADATA"
+    },
+    {
+      "id": "avengers-asamble/anre-source-audit",
+      "status": "CURATED_ROUTE_METADATA"
+    },
+    {
+      "id": "avengers-asamble/bidirectional-answer-inference",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "avengers-asamble/context-budget-optimizer",
+      "status": "CURATED_ROUTE_METADATA"
+    },
+    {
+      "id": "avengers-asamble/context-expansion-reasoning",
+      "status": "CURATED_ROUTE_METADATA"
+    },
+    {
+      "id": "avengers-asamble/external-skill-auditor",
+      "status": "CURATED_ROUTE_METADATA"
+    },
+    {
+      "id": "avengers-asamble/implementation-tdd",
+      "status": "CURATED_ROUTE_METADATA"
+    },
+    {
+      "id": "avengers-asamble/os-architecture-decisions",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "avengers-asamble/os-drivers-hardware-qa",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "avengers-asamble/os-security-update-model",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "avengers-asamble/project-handoff",
+      "status": "CURATED_ROUTE_METADATA"
+    },
+    {
+      "id": "avengers-asamble/qa-evidence-gate",
+      "status": "CURATED_ROUTE_METADATA"
+    },
+    {
+      "id": "avengers-asamble/release-ci-integrity",
+      "status": "CURATED_ROUTE_METADATA"
+    },
+    {
+      "id": "avengers-asamble/repository-cartographer",
+      "status": "CURATED_ROUTE_METADATA"
+    },
+    {
+      "id": "avengers-asamble/research-evidence-triangulation",
+      "status": "CURATED_ROUTE_METADATA"
+    },
+    {
+      "id": "avengers-asamble/security-threat-model",
+      "status": "CURATED_ROUTE_METADATA"
+    },
+    {
+      "id": "avengers-asamble/task-contract-planner",
+      "status": "CURATED_ROUTE_METADATA"
+    },
+    {
+      "id": "avengers-asamble/test-strategy-automation",
+      "status": "CURATED_ROUTE_METADATA"
+    },
+    {
+      "id": "avengers-asamble/ux-accessibility-review",
+      "status": "CURATED_ROUTE_METADATA"
+    },
+    {
+      "id": "avengers-asamble/windows-dotnet-engineering",
+      "status": "CURATED_ROUTE_METADATA"
+    },
+    {
+      "id": "avengers-asamble/windows-performance-lab",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "avengers-asamble/windows-privacy-research",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "avengers-asamble/windows-safe-change",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "avengers-precision-lab/architecture-visualizer",
+      "status": "CURATED_ROUTE_METADATA"
+    },
+    {
+      "id": "avengers-precision-lab/docs-intelligence",
+      "status": "CURATED_ROUTE_METADATA"
+    },
+    {
+      "id": "avengers-precision-lab/prompt-architect",
+      "status": "CURATED_ROUTE_METADATA"
+    },
+    {
+      "id": "azure-cosmosdb/cosmosdb-best-practices",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "browser/control-browser",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "documents-router/document",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "drp-super-research/drp",
+      "status": "CURATED_ROUTE_METADATA"
+    },
+    {
+      "id": "google-drive/google-docs",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "google-drive/google-drive",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "google-drive/google-drive-comments",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "google-drive/google-sheets",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "google-drive/google-slides",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "openai-templates/artifact-template-analytics-dashboard",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "openai-templates/artifact-template-business-review",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "openai-templates/artifact-template-design-report",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "openai-templates/artifact-template-experiment-analysis",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "openai-templates/artifact-template-financial-budget",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "openai-templates/artifact-template-investment-committee-memo",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "openai-templates/artifact-template-legal-memorandum",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "openai-templates/artifact-template-market-trends-report",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "openai-templates/artifact-template-minimal-letterhead",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "openai-templates/artifact-template-operating-calendar",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "openai-templates/artifact-template-operating-review",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "openai-templates/artifact-template-project-kickoff",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "openai-templates/artifact-template-project-tracker",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "openai-templates/artifact-template-sales-pipeline",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "openai-templates/artifact-template-simple-dark-mode",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "openai-templates/artifact-template-simple-light-mode",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "openai-templates/artifact-template-strategy-memorandum",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "openai-templates/artifact-template-system-design",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "openai-templates/artifact-template-team-alignment",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "openai-templates/artifact-template-three-statement-forecast",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "pages/maintain-space",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "pages/manage-schedules",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "pages/organize-space",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "pages/write-page",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "pdf-router/pdf",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "plugin-creator/create-plugin",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "plugin-creator/prepare-plugin-submission",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "plugin-creator/update-plugin",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "plugin-management/plugin-management",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "presentations-router/presentation",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "product-design/audit",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "product-design/design-qa",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "product-design/get-context",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "product-design/ideate",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "product-design/image-to-code",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "product-design/index",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "product-design/research",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "product-design/share",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "product-design/url-to-code",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "product-design/user-context",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "redis-development/iris-development",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "redis-development/redis-clustering",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "redis-development/redis-connections",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "redis-development/redis-core",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "redis-development/redis-observability",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "redis-development/redis-search",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "redis-development/redis-security",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "redis-development/redis-semantic-cache",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "spreadsheets-router/spreadsheet",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "superpowers/brainstorming",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "superpowers/diagnosing-superpowers",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "superpowers/dispatching-parallel-agents",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "superpowers/executing-plans",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "superpowers/finishing-a-development-branch",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "superpowers/receiving-code-review",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "superpowers/requesting-code-review",
+      "status": "CURATED_ROUTE_METADATA"
+    },
+    {
+      "id": "superpowers/subagent-driven-development",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "superpowers/systematic-debugging",
+      "status": "CURATED_ROUTE_METADATA"
+    },
+    {
+      "id": "superpowers/test-driven-development",
+      "status": "CURATED_ROUTE_METADATA"
+    },
+    {
+      "id": "superpowers/using-git-worktrees",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "superpowers/using-superpowers",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "superpowers/verification-before-completion",
+      "status": "CURATED_ROUTE_METADATA"
+    },
+    {
+      "id": "superpowers/writing-plans",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "superpowers/writing-skills",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "template-creator/template-creator",
+      "status": "DISCOVERED_ONLY"
+    },
+    {
+      "id": "villagesql/vsql-extension-builder",
+      "status": "DISCOVERED_ONLY"
+    }
+  ]
+}

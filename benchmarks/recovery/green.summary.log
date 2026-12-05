@@ -1,0 +1,12 @@
+test_added (test_reuse.Tests.test_added) ... ok
+test_changed_evidence (test_reuse.Tests.test_changed_evidence) ... ok
+test_core_change (test_reuse.Tests.test_core_change) ... ok
+test_deleted (test_reuse.Tests.test_deleted) ... ok
+test_docs_only (test_reuse.Tests.test_docs_only) ... ok
+test_q60_change (test_reuse.Tests.test_q60_change) ... ok
+test_runbook (test_reuse.Tests.test_runbook) ... ok
+test_unknown_dependency (test_reuse.Tests.test_unknown_dependency) ... ok
+test_unknown_document (test_reuse.Tests.test_unknown_document) ... ok
+test_workflow (test_reuse.Tests.test_workflow) ... ok
+Ran 10 tests in 0.000s
+OK

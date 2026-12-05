@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "source": "GitHub Actions connector observations",
+  "repository": "AcoBenny/AEGIS-Control-Plane",
+  "tested_revision": "efa81dabdb7fb4fe1c55b20fce72b02814c9a11c",
+  "run_id": 46982084541,
+  "job_id": 143825668152,
+  "run_url": "https://github.com/AcoBenny/AEGIS-Control-Plane/actions/runs/46982084541",
+  "job_url": "https://github.com/AcoBenny/AEGIS-Control-Plane/actions/runs/46982084541/job/143825668152",
+  "workflow_blob": "c4ad423be5f7b6d1d9067071c847de6bc94a404f",
+  "event": "push",
+  "status": "completed",
+  "conclusion": "success",
+  "runner": {
+    "os": "Windows Server 2022",
+    "image": "windows-2022",
+    "python": "3.12.10",
+    "sqlite": "3.49.1"
+  },
+  "results": {
+    "core": {
+      "passed": 73,
+      "total": 73,
+      "seconds": 11.366
+    },
+    "q60": {
+      "passed": 11,
+      "total": 11,
+      "seconds": 0.004
+    },
+    "frozen_hashes_verified": 4,
+    "protected_dataset_unchanged": true,
+    "tracked_git_diff_clean": true
+  },
+  "scope": "External execution of existing self-authored deterministic test suites. Not independent semantic review, model benchmark, Windows 11 physical device certification, hosted mediation or cryptographically signed attestation.",
+  "new_jobs_in_this_followup": 0,
+  "log_excerpt": "windows-qualification.log",
+  "cost": {
+    "standard_public_runner_expected_usd": 0,
+    "actual_billing_observed": null
+  }
+}

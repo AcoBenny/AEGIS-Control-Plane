@@ -1,0 +1,4 @@
+{"assurance":"LOCAL_GATED_FIXTURE","status":"INITIALIZED"}
+{"acceptance":"BLOCKED","assurance":"LOCAL_GATED_FIXTURE","authenticated":true,"decision":"DENY_CONTRACT"}
+{"acceptance":"ACCEPTED_FIXTURE","assurance":"LOCAL_GATED_FIXTURE","authenticated":true,"decision":"ALLOW"}
+{"accepted":true,"attempts":2,"authenticated":true,"receipts":3,"value":"demo"}

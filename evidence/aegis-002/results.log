@@ -1,0 +1,33 @@
+test_alias_binding (test_core.Tests.test_alias_binding) ... ok
+test_alias_collision (test_core.Tests.test_alias_collision) ... ok
+test_budget (test_core.Tests.test_budget) ... ok
+test_budget_boolean (test_core.Tests.test_budget_boolean) ... ok
+test_contract_lock (test_core.Tests.test_contract_lock) ... ok
+test_cross_process (test_core.Tests.test_cross_process) ... ok
+test_cross_task (test_core.Tests.test_cross_task) ... ok
+test_denial (test_core.Tests.test_denial) ... ok
+test_denial_persistent (test_core.Tests.test_denial_persistent) ... ok
+test_denied_action (test_core.Tests.test_denied_action) ... ok
+test_duplicate (test_core.Tests.test_duplicate) ... ok
+test_duplicate_registry (test_core.Tests.test_duplicate_registry) ... ok
+test_fingerprint (test_core.Tests.test_fingerprint) ... ok
+test_id_collision (test_core.Tests.test_id_collision) ... ok
+test_immutable_effect (test_core.Tests.test_immutable_effect) ... ok
+test_invalid_budget (test_core.Tests.test_invalid_budget) ... ok
+test_invalid_key (test_core.Tests.test_invalid_key) ... ok
+test_missing (test_core.Tests.test_missing) ... ok
+test_no_fake_qa (test_core.Tests.test_no_fake_qa) ... ok
+test_no_optional_when_blocked (test_core.Tests.test_no_optional_when_blocked) ... ok
+test_put (test_core.Tests.test_put) ... ok
+test_restart (test_core.Tests.test_restart) ... ok
+test_rollback (test_core.Tests.test_rollback) ... ok
+test_route (test_core.Tests.test_route) ... ok
+test_scope (test_core.Tests.test_scope) ... ok
+test_semantic_duplicate (test_core.Tests.test_semantic_duplicate) ... ok
+test_two_connections (test_core.Tests.test_two_connections) ... ok
+test_unknown_task_class (test_core.Tests.test_unknown_task_class) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 1.105s
+
+OK

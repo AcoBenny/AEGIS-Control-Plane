@@ -1,0 +1,158 @@
+[
+  {
+    "query": "A write returned a timeout after the server might have committed; reconcile the durable outcome before retrying.",
+    "ranked_ids": [
+      "reliability/timeout-reconcile",
+      "reasoning/precommit-evaluation",
+      "reliability/rollback-readiness",
+      "data/offline-sync",
+      "aoa/checkpoint-provenance",
+      "aoa/cli-contract",
+      "aoa/shared-premise",
+      "reasoning/causal-confounding"
+    ]
+  },
+  {
+    "query": "Plan a schema migration with backfill, backward compatibility, previous readers, dual write and rollback.",
+    "ranked_ids": [
+      "data/schema-migration",
+      "aoa/migration-environment-proof",
+      "aoa/migration-surface",
+      "platform/app-update",
+      "aoa/effective-default-parity",
+      "integrations/graphql-evolution",
+      "product/switching-cost",
+      "reliability/rollback-readiness"
+    ]
+  },
+  {
+    "query": "Android app offline voice TTS speech recognition RAM Romanian English",
+    "ranked_ids": [
+      "voice/voice-prosody",
+      "voice/latency-budget-voice",
+      "voice/pronunciation-corpus",
+      "voice/barge-in",
+      "platform/android-lifecycle",
+      "voice/stt-locale",
+      "voice/offline-audio",
+      "platform/web-offline-cache"
+    ]
+  },
+  {
+    "query": "Measure Windows boot ETW CPU memory scheduler and compare native tool overhead.",
+    "ranked_ids": [
+      "aoa/desktop-launch-proof",
+      "ai/model-resource-routing",
+      "ai/context-growth",
+      "platform/windows-process-life",
+      "aoa/native-binding-regeneration",
+      "aoa/native-host-handoff",
+      "aoa/presentation-file-qa",
+      "integrations/mobile-framework-choice"
+    ]
+  },
+  {
+    "query": "GitHub Actions reproduce artifact hash, signature, release CI packaging",
+    "ranked_ids": [
+      "aoa/native-host-handoff",
+      "aoa/desktop-launch-proof",
+      "aoa/flaky-test-lineage",
+      "aoa/debug-boundary",
+      "ai/tool-call-reliability",
+      "integrations/webhook-delivery",
+      "ux/error-prevention",
+      "voice/voice-endpoint"
+    ]
+  },
+  {
+    "query": "UI accessibility keyboard navigation color contrast and layout density",
+    "ranked_ids": [
+      "ux/keyboard-focus",
+      "aoa/theme-fidelity",
+      "ux/responsive-density",
+      "ux/contrast-state",
+      "aoa/document-evidence",
+      "aoa/variant-contrast",
+      "aoa/viewport-proof",
+      "ux/localization-layout"
+    ]
+  },
+  {
+    "query": "Investigate Redis cluster hash slots cross slot and pipeline retries",
+    "ranked_ids": [
+      "aoa/shard-atomicity",
+      "cloud/managed-database",
+      "reliability/idempotent-effects",
+      "aoa/ci-receipt",
+      "aoa/connection-load-envelope",
+      "aoa/framework-pipeline",
+      "creative/analogy-transfer",
+      "platform/portability-scope"
+    ]
+  },
+  {
+    "query": "Azure Cosmos partition key cross partition query RU indexing cost",
+    "ranked_ids": [
+      "aoa/shard-atomicity",
+      "creative/analogy-transfer",
+      "platform/portability-scope",
+      "aoa/artifact-record-pairing",
+      "aoa/operation-field-budget",
+      "aoa/subscription-session-fence",
+      "aoa/trigger-contrast",
+      "integrations/pagination-consistency"
+    ]
+  },
+  {
+    "query": "The requested recipe is absent at its pinned revision; determine whether the redistribution license applies.",
+    "ranked_ids": [
+      "security/artifact-supply-chain",
+      "aoa/qa-surface-budget",
+      "aoa/variant-contrast",
+      "aoa/ci-receipt",
+      "aoa/tracked-edit-integrity",
+      "operations/decision-expiry",
+      "aoa/typed-inventory-edges",
+      "aoa/benchmark-cohort-gate"
+    ]
+  },
+  {
+    "query": "Benchmarks compare same cohort commit version and scoring rubric on CPU",
+    "ranked_ids": [
+      "aoa/benchmark-cohort-gate",
+      "aoa/evaluator-evidence-boundary",
+      "ai/model-resource-routing",
+      "aoa/evaluation-contract",
+      "aoa/capacity-quota-fit",
+      "aoa/effective-default-parity",
+      "reliability/repro-environment",
+      "aoa/constraint-headroom-diff"
+    ]
+  },
+  {
+    "query": "Caută modelul de voce offline potrivit pentru un mesaj în română: sub 5 GB RAM, rulează pe Android.",
+    "ranked_ids": [
+      "aoa/audio-output-manifest",
+      "integrations/mobile-framework-choice",
+      "ai/memory-envelope",
+      "platform/android-lifecycle",
+      "data/offline-sync",
+      "platform/web-offline-cache",
+      "voice/offline-audio",
+      "ai/model-resource-routing"
+    ]
+  },
+  {
+    "query": "Autocalibrare pentru profiluri CPU și GPU, latență și cache local.",
+    "ranked_ids": [
+      "ai/model-resource-routing",
+      "aoa/shared-cache-eligibility",
+      "platform/gpu-driver",
+      "aoa/spreadsheet-formula-qa",
+      "cloud/cache-semantics",
+      "platform/web-offline-cache",
+      "ai/retrieval-ranking",
+      "aoa/binding-mode-proof"
+    ]
+  }
+]

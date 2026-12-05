@@ -1,0 +1,22 @@
+test_candidate_cost_not_allowed (test_discovery.Tests.test_candidate_cost_not_allowed) ... ok
+test_candidate_disconnected (test_discovery.Tests.test_candidate_disconnected) ... ok
+test_candidate_duplicate (test_discovery.Tests.test_candidate_duplicate) ... ok
+test_candidate_eligible (test_discovery.Tests.test_candidate_eligible) ... ok
+test_candidate_not_available (test_discovery.Tests.test_candidate_not_available) ... ok
+test_candidate_uncertain (test_discovery.Tests.test_candidate_uncertain) ... ok
+test_completion_receipt (test_discovery.Tests.test_completion_receipt) ... ok
+test_empty_contract (test_discovery.Tests.test_empty_contract) ... ok
+test_existing (test_discovery.Tests.test_existing) ... ok
+test_hints_not_observations (test_discovery.Tests.test_hints_not_observations) ... ok
+test_independent_gate (test_discovery.Tests.test_independent_gate) ... ok
+test_missing_runtime_not_missing_skill (test_discovery.Tests.test_missing_runtime_not_missing_skill) ... ok
+test_no_catalog_needed (test_discovery.Tests.test_no_catalog_needed) ... ok
+test_no_overlap (test_discovery.Tests.test_no_overlap) ... ok
+test_required_review_cannot_disappear (test_discovery.Tests.test_required_review_cannot_disappear) ... ok
+test_unknown_inventory (test_discovery.Tests.test_unknown_inventory) ... ok
+test_unverified_completion (test_discovery.Tests.test_unverified_completion) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.001s
+
+OK

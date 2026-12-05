@@ -1,0 +1,21 @@
+{
+  "archive_sha256": "ecae1e366468c90cd94c49d8833e6f13d95b51d906e620891cc7537e405ababc",
+  "archive_files": 76,
+  "exact_contents": true,
+  "cli_help_pass": [
+    "arsenal",
+    "strategy",
+    "discovery",
+    "pilot",
+    "ppe",
+    "apm",
+    "akg",
+    "ace",
+    "control",
+    "continuity"
+  ],
+  "compact_phase": "PASS",
+  "local_packet": "PROPOSAL_ONLY",
+  "dispatched": false,
+  "scope": "standalone extracted ZIP, not native private plugin"
+}

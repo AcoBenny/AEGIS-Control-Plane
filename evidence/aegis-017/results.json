@@ -1,0 +1,15 @@
+{
+  "version": "0.2.3",
+  "visibility": "private",
+  "files": 64,
+  "exact_files": 9,
+  "legacy_manifest": "semantically equal",
+  "overlays": 73,
+  "base_cards": 160,
+  "total_methods": 233,
+  "test_count": 304,
+  "catalog_total": 598,
+  "resolved": 225,
+  "pending": 373,
+  "archive_sha256": "37ce5cfa2b510da100d9e2e54a24e5a4c576ffe177aebceb401e9f9a65cbb0d2"
+}

@@ -1,0 +1,15 @@
+{
+  "clis": 10,
+  "feedback_smoke": {
+    "dependent": "WAIT_DEPENDENCY",
+    "noise": "DISMISS_OPTIONAL",
+    "none": "NO_FOLLOWUP",
+    "replay": "NO_NEW_EVIDENCE",
+    "useful": "CHECK_DIRECT"
+  },
+  "files": 76,
+  "model_comparison": "NOT_RUN",
+  "native_chatgpt": "NOT_RUN",
+  "sha256": "6b58d3de7fa6efd66271f2d0dc9c3651775403cdd4c2ec437e732d17f771d088",
+  "workers_dispatched": 0
+}

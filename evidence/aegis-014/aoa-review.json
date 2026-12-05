@@ -1,0 +1,110 @@
+{
+  "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
+  "license_blob": "35029511144443297cad2d26e4bac17d0e352f93",
+  "records": [
+    {
+      "id": "skill:github-skills/garrytan/gstack/context-save",
+      "source": "garrytan/gstack/context-save/SKILL.md",
+      "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
+      "blob": "05c13659a0de6e8086cb11d7a5975522d8eb40d0",
+      "reviewed_lines": "128-197,389-400",
+      "license": "MIT",
+      "license_blob": "35029511144443297cad2d26e4bac17d0e352f93",
+      "mapping": "aoa/checkpoint-provenance",
+      "decision": "MERGE",
+      "reason": "Per-item evidence provenance and target state before pending writes; merge with context-restore, operations/knowledge-handoff and data/memory-freshness.",
+      "scope": "selected workflow sections inspected; not a full upstream skill/dependency audit; no raw execution"
+    },
+    {
+      "id": "skill:github-skills/garrytan/gstack/context-restore",
+      "source": "garrytan/gstack/context-restore/SKILL.md",
+      "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
+      "blob": "ee68c875206a00f2799aa61ee3f424d9a3eae47b",
+      "reviewed_lines": "254-355,384-431",
+      "license": "MIT",
+      "license_blob": "35029511144443297cad2d26e4bac17d0e352f93",
+      "mapping": "aoa/checkpoint-provenance",
+      "decision": "MERGE",
+      "reason": "Project/revision mismatch, verify-first ordering and moved HEAD; merge with context-save; no transcript scavenging or shell helper.",
+      "scope": "selected workflow sections inspected; not a full upstream skill/dependency audit; no raw execution"
+    },
+    {
+      "id": "skill:github-skills/garrytan/gstack/investigate",
+      "source": "garrytan/gstack/investigate/SKILL.md",
+      "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
+      "blob": "81e8e62cc8fd14943a291e63236769b8a31a1b70",
+      "reviewed_lines": "243-258,294-345",
+      "license": "MIT",
+      "license_blob": "35029511144443297cad2d26e4bac17d0e352f93",
+      "mapping": "aoa/shared-premise",
+      "decision": "ADOPT_DISTINCT_STEP",
+      "reason": "Test the shared premise after failed fixes and actual caller guards before deduplication; preserve stricter ACE retry limit, no scope-lock hooks or external recipes.",
+      "scope": "selected workflow sections inspected; not a full upstream skill/dependency audit; no raw execution"
+    },
+    {
+      "id": "skill:github-skills/garrytan/gstack/verify",
+      "source": "garrytan/gstack/verify/SKILL.md",
+      "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
+      "blob": "b321341dcc61e72e74efbd7176168fddfc82d9e4",
+      "reviewed_lines": "152-214",
+      "license": "MIT",
+      "license_blob": "35029511144443297cad2d26e4bac17d0e352f93",
+      "mapping": "aoa/check-coverage",
+      "decision": "ADOPT_DISTINCT_STEP",
+      "reason": "Separate zero-run, unmapped, environment and actual code failure; exact tree and baseline evidence; no upstream checker or 5-retry default.",
+      "scope": "selected workflow sections inspected; not a full upstream skill/dependency audit; no raw execution"
+    },
+    {
+      "id": "skill:github-skills/garrytan/gstack/learn",
+      "source": "garrytan/gstack/learn/SKILL.md",
+      "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
+      "blob": "0d9f456c09ec9e7764a4eefc72e4d95afe3064f7",
+      "reviewed_lines": "100-131",
+      "license": "MIT",
+      "license_blob": "35029511144443297cad2d26e4bac17d0e352f93",
+      "mapping": "aoa/lesson-conflict",
+      "decision": "ADOPT_DISTINCT_STEP",
+      "reason": "Flag stale dependency references and conflicting propositions; exact record review; preserve existing APM retirement/history and no invented confidence.",
+      "scope": "selected workflow sections inspected; not a full upstream skill/dependency audit; no raw execution"
+    },
+    {
+      "id": "skill:github-skills/garrytan/gstack/retro",
+      "source": "garrytan/gstack/retro/SKILL.md",
+      "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
+      "blob": "336dee5137f4ed6ea67e013d987f922f5eb8b1e7",
+      "reviewed_lines": "478-532,605-640",
+      "license": "MIT",
+      "license_blob": "35029511144443297cad2d26e4bac17d0e352f93",
+      "mapping": "aoa/debt-followthrough",
+      "decision": "ADOPT_DISTINCT_STEP",
+      "reason": "Accepted shortcut debt with upgrade triggers, recommendation follow-through on comparable observed scope; no global repo scans or metric claims from commit counts.",
+      "scope": "selected workflow sections inspected; not a full upstream skill/dependency audit; no raw execution"
+    },
+    {
+      "id": "skill:github-skills/garrytan/gstack/freeze",
+      "source": "garrytan/gstack/freeze/SKILL.md",
+      "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
+      "blob": "39230fbb5777e444efcea8c95bd4d6392aa160b6",
+      "reviewed_lines": "34-95",
+      "license": "MIT",
+      "license_blob": "35029511144443297cad2d26e4bac17d0e352f93",
+      "mapping": null,
+      "decision": "HOLD_HOST_HOOK_RUNTIME",
+      "reason": "Requires Claude Code tool hooks and state helper; shell bypass acknowledged upstream. ACP already owns advisory scope lock; no unverified interception.",
+      "scope": "selected workflow sections inspected; not a full upstream skill/dependency audit; no raw execution"
+    },
+    {
+      "id": "skill:github-skills/garrytan/gstack/unfreeze",
+      "source": "garrytan/gstack/unfreeze/SKILL.md",
+      "revision": "dd97420b5355ede9e149d023e5f4cf40ad6f0f27",
+      "blob": "ca32654bd899e4f8d97a05934d0111e14b316386",
+      "reviewed_lines": "16-37",
+      "license": "MIT",
+      "license_blob": "35029511144443297cad2d26e4bac17d0e352f93",
+      "mapping": null,
+      "decision": "HOLD_HOST_HOOK_RUNTIME",
+      "reason": "Depends on freeze hook state writer and explicit removal; no ACP authorization bypass or direct state deletion.",
+      "scope": "selected workflow sections inspected; not a full upstream skill/dependency audit; no raw execution"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "scope": {
+    "project": "acp-demo",
+    "task_class": "bugfix",
+    "version": "fixture-v1",
+    "phase": "execute"
+  },
+  "records": [
+    {
+      "dependencies": [],
+      "evidence": [
+        "synthetic/demo/observation"
+      ],
+      "id": "1858d40a6514e969ed57bf7df8ca45a48a3200a5b7dde62189c8b11466aa003a",
+      "kind": "evolution",
+      "lesson": "{\"candidate_id\": \"2a4af3b32aff8781ecb7d95b113bf0f656164fad576c0bb64be6152b9d85e1d5\", \"guidance\": \"Reuse verified test receipts when their dependencies have not changed.\", \"evaluation\": {\"status\": \"HOLD\", \"reason\": \"incomplete matched trial\", \"pairs\": 0, \"plan_id\": \"76e29ff803c83e6ab9e74f1787bab8d2b986373d58cecf18382b942c0a4e65be\", \"assurance\": \"METADATA_ONLY_NO_AUTHENTICATION\"}}",
+      "privacy": "redacted",
+      "schema": 1,
+      "scope": {
+        "phase": "execute",
+        "project": "acp-demo",
+        "task_class": "bugfix",
+        "version": "fixture-v1"
+      }
+    }
+  ],
+  "note": "Imported as drafts; no approval or authority transferred.",
+  "bundle_id": "5531655c903f8fce4870f2582605ef5a8d3475003ae2c6b2a45b8ad3249b4450"
+}

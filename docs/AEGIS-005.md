@@ -1,0 +1,23 @@
+# AEGIS-005 — Real task pilot (Q60)
+Baseline: 22e339ea6acbbda70fb16831dbcf9a4893794b36. Status: FUNCTIONAL_PILOT_PASS / GUIDED / INDEPENDENT_ACCEPTANCE_NOT_RUN / PAIRED_AGENT_BENCHMARK_NOT_RUN.
+
+## Scope and actual observations
+- Explicitly loaded installed AEGIS Web Entry v0.1.2 in current Chat, plus AI-Psychiatry, ARA/GFR, DRP and relevant benchmark/TDD instructions. AEGIS guided this single execution; no automatic mediation of the terminal or GitHub connector. Native host has no separate model/agent execution or fresh-chat creation control exposed to this session. Browser tools are read-only. Cannot establish an independent A or B arm by changing a prompt in this same context. No paid inference or use of external research agents as substitute. No independent reviewer.
+- Frozen synthetic software task, not real project data: 60 IDs with artificial answer keys, seeded full-cycle queue, exact JSON snapshot resume, validation of input and snapshot identity. Contract, starter, data and acceptance test file hashed before solution. See [fixture](../benchmarks/q60/TASK.md) and [frozen manifest](../benchmarks/q60/frozen.sha256). Python 3.13.5, standard library only. Tests and candidate authored in same session, tests fixed before implementation, not independently held out. No unapproved downstream edits.
+- RED: starter 4/11 PASS, 7 FAIL, exit 1. Failures: incomplete pool, repeated incomplete cycles, midcycle and boundary resume, invalid inputs, malformed state, mismatched pool/seed. [Raw output](../evidence/aegis-005/red.log).
+- GREEN: candidate 11/11 PASS, exit 0. [Raw output](../evidence/aegis-005/green.log). Exactly one candidate source file changed, dataset byte-identical to frozen starter (SHA-256 1b0015564737efa3e822f86fc50f7f0d5f2aad82e0edfc6a4cdefae2313611c9); all four frozen file hashes verified after implementation. This is post-effect verification, not hostile process write confinement.
+- Additional actual process restart check: three Python processes using seed 19, first 77 items, resume for 103, compare against 180-item uninterrupted sequence. All three 60-item cycles contained 60 distinct IDs, exact final snapshot and sequence matched. [Observed result](../evidence/aegis-005/restart.json). No hardware-target test or authenticity claim for snapshot identity hash; not an authenticated security token.
+- Metrics for this limited pilot: one candidate implementation pass; two acceptance suite invocations (different versions; no unnecessary identical rerun); one additional process restart experiment; 0 failed candidate acceptance tests; 0 modified protected fixture files detected; 0 Actions jobs; no paid API dispatch. Unittest-reported execution time 0.004s RED and 0.002s GREEN (test time only; not AI latency or meaningful performance comparison). End-to-end model time, tokens, quota cost, all semantic omissions and false activation rates not measured; no matched control. Do not equate 7 failed assertions with seven independent root causes, or infer improvement attributable to AEGIS from RED/GREEN.
+- Existing kernel, plugin v0.1.2, 28 route profiles, historic tests and 14-case routing benchmark unchanged. No AEGIS mechanism failure established by this one task, so no speculative controller edits. No merge or release.
+
+## Reproduce
+From benchmarks/q60:
+```sh
+sha256sum -c frozen.sha256
+python -B acceptance.py starter 1b0015564737efa3e822f86fc50f7f0d5f2aad82e0edfc6a4cdefae2313611c9
+python -B acceptance.py candidate 1b0015564737efa3e822f86fc50f7f0d5f2aad82e0edfc6a4cdefae2313611c9
+```
+First suite is expected to exit 1; second expected 0. Only execute reviewed fixture code in isolated sandbox, not arbitrary future agent submissions in a privileged host. To reproduce the separate restart experiment, initialize Queue with the ordered JSON keys and seed 19 in a fresh process, consume 77 items and serialize snapshot; start a new process with that snapshot and consume 103 items; compare concatenated sequence and snapshot against a third fresh process started at position zero consuming 180. SHA-256 of compact JSON sequence is in restart.json.
+
+## Comparative pilot
+The first functional artifact is delivered. B/C protocol and frozen Q60 trial kit are ready; actual matched agent execution is not run because no independent session launch/control, no reliable disabling of installed skill in this session, no independent evaluator. See [runbook](../benchmarks/q60/RUNBOOK.md) and [original protocol](BENCHMARK.md). This run is an exploratory C-like observation only, excluded from randomized comparison. No hosted Sites probe; no new material research gap requires another broad search. Stop architecture expansion and move to controlled real-session trials.

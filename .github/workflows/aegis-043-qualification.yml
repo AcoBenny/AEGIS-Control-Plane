@@ -1,0 +1,54 @@
+name: ACP AEGIS-043 integrated regression
+on:
+  push:
+    branches:
+      - candidate/aegis-043-adaptive-context
+    paths:
+      - .github/workflows/aegis-043-qualification.yml
+permissions: {}
+jobs:
+  qualify:
+    runs-on: windows-2022
+    timeout-minutes: 8
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: Fetch exact public candidate
+        run: |
+          git init
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git config core.autocrlf false
+          git fetch --depth=1 https://github.com/AcoBenny/AEGIS-Control-Plane.git $env:GITHUB_SHA
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git checkout --detach FETCH_HEAD
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ((git rev-parse HEAD) -ne $env:GITHUB_SHA) { throw 'Revision mismatch' }
+          python -B -c "import platform, sqlite3; print(platform.platform(), platform.python_version(), sqlite3.sqlite_version)"
+      - name: Verify candidate and protected ACE source
+        run: |
+          @'
+          import hashlib
+          from pathlib import Path
+          expected = {'core/context_guardian.py':'fdb3c03344c5be4504c16bba1642f4cbeb78fab6','core/test_context_guardian.py':'4c3b2cdbff8d6e8e803c9c56001f5dfa713ff1b6','core/control.py':'15118121da1985eddb2954d1ded9e458300cd15e','core/test_context_control_boundary.py':'3899fee3d201da33d6ff37c7af288f60d6589fab'}
+          for name, want in expected.items():
+              raw=Path(name).read_bytes()
+              actual=hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()
+              assert actual==want, (name,actual,want)
+              print(name,hashlib.sha256(raw).hexdigest())
+          assert hashlib.sha256(Path('core/ace.py').read_bytes()).hexdigest()=='e5a72efb34c016a50c19d5f823d63e8b7ce7aa261adaca4a2d3605f648028a39'
+          for name in ('context_guardian.py','control.py'):
+              assert Path('core',name).read_bytes()==Path('plugin-src/skills/aegis-entry/scripts',name).read_bytes()
+          '@ | python -B -
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Full core regression including real Guardian ACE integration
+        working-directory: core
+        run: |
+          python -B -m unittest discover -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Verify unchanged tracked files
+        run: |
+          git diff --exit-code
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git diff --cached --exit-code
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

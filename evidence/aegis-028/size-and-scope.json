@@ -1,0 +1,34 @@
+{
+  "scope": "Deterministic code/docs and one frozen strategy fixture; payload bytes and words, not model tokens or quality.",
+  "entry": {
+    "before_words": 3313,
+    "after_words": 2910,
+    "before_chars": 25334,
+    "after_chars": 21534
+  },
+  "phase_bytes": {
+    "pre": {
+      "full": 4703,
+      "compact": 1370
+    },
+    "execute": {
+      "full": 2244,
+      "compact": 1164
+    },
+    "correct": {
+      "full": 1236,
+      "compact": 1236
+    },
+    "accept": {
+      "full": 4057,
+      "compact": 4057
+    }
+  },
+  "packet_status": "PROPOSAL_ONLY",
+  "packet_bytes": 756,
+  "dispatched": false,
+  "invariants": [
+    "same owner lock, rules, allowed scope, protections, budget and acceptance checklist"
+  ],
+  "independent_native_comparison": "NOT_RUN"
+}

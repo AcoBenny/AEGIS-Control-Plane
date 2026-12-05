@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "family": "architecture",
+  "title": "Systems architecture and interfaces",
+  "existing_owners": [
+    "avengers-precision-lab/architecture-visualizer",
+    "avengers-asamble/task-contract-planner"
+  ],
+  "cards": [
+    {
+      "id": "architecture/state-ownership",
+      "title": "State ownership",
+      "trigger": "Two components can mutate the same state.",
+      "method": "List authoritative writer, readers, transitions and reconciliation rules. Separate cache from source of truth; check simultaneous and failed writes.",
+      "output": "State ownership map and conflict case."
+    },
+    {
+      "id": "architecture/interface-contract",
+      "title": "Interface invariants",
+      "trigger": "Modules exchange poorly specified data.",
+      "method": "Define types, versions, errors, preconditions, postconditions and invariants at one boundary. Probe invalid and missing inputs before changing implementation.",
+      "output": "Boundary contract and negative examples."
+    },
+    {
+      "id": "architecture/coupling-direction",
+      "title": "Dependency direction",
+      "trigger": "Changes propagate unexpectedly across modules.",
+      "method": "Map dependencies and cycles, identify stable interfaces and avoid moving complexity into a new service. Compare removal or inversion of one harmful edge.",
+      "output": "Dependency delta and coupling consequence."
+    },
+    {
+      "id": "architecture/cohesion-boundary",
+      "title": "Component cohesion",
+      "trigger": "A module combines unrelated responsibilities.",
+      "method": "List responsibilities and change reasons; split only where ownership, lifecycle or tests justify it. Preserve interface behavior and avoid speculative microservices.",
+      "output": "Responsibility map and proposed seam."
+    },
+    {
+      "id": "architecture/failure-containment",
+      "title": "Fault containment",
+      "trigger": "One component failure threatens unrelated functions.",
+      "method": "Trace shared resources and failure propagation. Design graceful degraded behavior, isolation boundary and restart/recovery scope under the approved architecture.",
+      "output": "Failure-containment map and isolation test."
+    },
+    {
+      "id": "architecture/version-negotiation",
+      "title": "Protocol evolution",
+      "trigger": "Old and new components coexist.",
+      "method": "Define compatibility direction, supported versions and feature negotiation. Test both mixed-version pairs; preserve rollback path and unknown-version failure.",
+      "output": "Version compatibility matrix."
+    },
+    {
+      "id": "architecture/data-control-plane",
+      "title": "Data versus control plane",
+      "trigger": "User work and governance decisions share a path.",
+      "method": "Separate payload transport, control policy, actor identity and receipts conceptually. Identify bypasses and the minimum necessary enforcement surface.",
+      "output": "Trust and control/data flow diagram."
+    },
+    {
+      "id": "architecture/component-substitution",
+      "title": "Replaceable component analysis",
+      "trigger": "A provider or library might change.",
+      "method": "Document essential behavior, adapter boundary and portability requirements. Compare replacement impact and fallback without adopting extra dependencies unnecessarily.",
+      "output": "Substitution interface and exit test."
+    },
+    {
+      "id": "architecture/complexity-budget",
+      "title": "Complexity budget",
+      "trigger": "A sophisticated architecture may add more cost than benefit.",
+      "method": "Count stateful components, deployment units, dependencies and operational obligations. Compare with a simpler baseline under the same acceptance requirements.",
+      "output": "Complexity-versus-benefit table and threshold."
+    },
+    {
+      "id": "architecture/architecture-drift",
+      "title": "Architecture fidelity",
+      "trigger": "Implementation may drift from approved design.",
+      "method": "Compare observed interface/dependency graph with approved invariants. Classify compatible detail, actual deviation and missing evidence; changes to locked architecture require approval.",
+      "output": "Architecture delta and protected-invariant status."
+    }
+  ]
+}

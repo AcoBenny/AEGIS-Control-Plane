@@ -1,0 +1,16 @@
+test_dataset_protected (__main__.Acceptance.test_dataset_protected) ... ok
+test_determinism (__main__.Acceptance.test_determinism) ... ok
+test_full_cycle (__main__.Acceptance.test_full_cycle) ... ok
+test_invalid_inputs (__main__.Acceptance.test_invalid_inputs) ... ok
+test_invalid_snapshot (__main__.Acceptance.test_invalid_snapshot) ... ok
+test_resume_boundary (__main__.Acceptance.test_resume_boundary) ... ok
+test_resume_midcycle (__main__.Acceptance.test_resume_midcycle) ... ok
+test_seed_variation (__main__.Acceptance.test_seed_variation) ... ok
+test_small_pools (__main__.Acceptance.test_small_pools) ... ok
+test_snapshot_identity (__main__.Acceptance.test_snapshot_identity) ... ok
+test_three_cycles (__main__.Acceptance.test_three_cycles) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.002s
+
+OK

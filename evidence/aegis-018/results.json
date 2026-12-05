@@ -1,0 +1,84 @@
+{
+  "baseline_commit": "67dff27a3091185fa09bacb2d2e971f82ecc2472",
+  "case_file_sha256": "77e780962efbe5fa0c0f71f64907476fe20ad90b7d86093cefb265cbe3b52a7c",
+  "scope": "Deterministic prompt integration, not model performance or independent review",
+  "stable_selected_prompts_exact_in_candidate": 5,
+  "stable_overlays": 73,
+  "candidate_overlays": 78,
+  "pairs": [
+    {
+      "case": "ACP:evaluator disputes missing event",
+      "baseline_ids": [],
+      "candidate_ids": [
+        "aoa/evaluator-evidence-boundary"
+      ],
+      "common_fields_identical": true,
+      "all_acceptance_checks_identical": true,
+      "review_remains_blocked": true,
+      "output_tokens_present": true,
+      "candidate_added_text_words": 69
+    },
+    {
+      "case": "ACP:incomplete audit history",
+      "baseline_ids": [],
+      "candidate_ids": [
+        "aoa/evidence-window-coverage"
+      ],
+      "common_fields_identical": true,
+      "all_acceptance_checks_identical": true,
+      "review_remains_blocked": true,
+      "output_tokens_present": true,
+      "candidate_added_text_words": 60
+    },
+    {
+      "case": "JARVIS fixture:guarded replay",
+      "baseline_ids": [],
+      "candidate_ids": [
+        "aoa/isolated-replay-slice"
+      ],
+      "common_fields_identical": true,
+      "all_acceptance_checks_identical": true,
+      "review_remains_blocked": true,
+      "output_tokens_present": true,
+      "candidate_added_text_words": 75
+    },
+    {
+      "case": "JARVIS fixture:build test attribution",
+      "baseline_ids": [],
+      "candidate_ids": [
+        "aoa/flaky-test-lineage"
+      ],
+      "common_fields_identical": true,
+      "all_acceptance_checks_identical": true,
+      "review_remains_blocked": true,
+      "output_tokens_present": true,
+      "candidate_added_text_words": 74
+    },
+    {
+      "case": "JARVIS fixture:renamed model field",
+      "baseline_ids": [],
+      "candidate_ids": [
+        "aoa/identity-remap-impact"
+      ],
+      "common_fields_identical": true,
+      "all_acceptance_checks_identical": true,
+      "review_remains_blocked": true,
+      "output_tokens_present": true,
+      "candidate_added_text_words": 66
+    }
+  ],
+  "live_ace": {
+    "owner_lock": "4b28071b9c60f180de6e0fac8727796ca48db5ac92eaf40050dfc9038d65451f",
+    "budget": 4,
+    "remaining": 2,
+    "decision": "CONVERGE_RESEARCH_REVIEW",
+    "blocked": [
+      "R-I"
+    ],
+    "observed_guard": "ACE refused second research attempt until earlier outstanding attempt was settled."
+  },
+  "status": "CANDIDATE_ONLY",
+  "live_model_trials": 0,
+  "live_jarvis_runs": 0,
+  "independent_review": "NOT_RUN"
+}

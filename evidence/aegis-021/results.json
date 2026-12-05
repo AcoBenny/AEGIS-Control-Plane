@@ -1,0 +1,17 @@
+{
+  "parent": "476008dc32b374e3718ec1e2f9ee629c6856ad02",
+  "stable_governor": "67dff27a3091185fa09bacb2d2e971f82ecc2472",
+  "reviewed": 95,
+  "methods": 249,
+  "pending": 175,
+  "local_tests_passed": 316,
+  "offline_methods_added": 4,
+  "authority": "GUIDED_ONLY",
+  "research": {
+    "decision": "CONVERGE_RESEARCH_REVIEW",
+    "units_used": 2,
+    "units_total": 4
+  },
+  "independent_review": "NOT_RUN",
+  "status": "CANDIDATE_ONLY"
+}

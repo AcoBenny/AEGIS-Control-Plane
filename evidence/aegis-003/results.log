@@ -1,0 +1,34 @@
+test_after_accept (test_governed.Tests.test_after_accept) ... ok
+test_anre_gate (test_governed.Tests.test_anre_gate) ... ok
+test_anre_without_reviewer (test_governed.Tests.test_anre_without_reviewer) ... ok
+test_bad_input (test_governed.Tests.test_bad_input) ... ok
+test_before_effect (test_governed.Tests.test_before_effect) ... ok
+test_budget (test_governed.Tests.test_budget) ... ok
+test_contract (test_governed.Tests.test_contract) ... ok
+test_dedup (test_governed.Tests.test_dedup) ... ok
+test_end_to_end (test_governed.Tests.test_end_to_end) ... ok
+test_export (test_governed.Tests.test_export) ... ok
+test_family_limit (test_governed.Tests.test_family_limit) ... ok
+test_modified_state (test_governed.Tests.test_modified_state) ... ok
+test_no_overwrite_restore (test_governed.Tests.test_no_overwrite_restore) ... ok
+test_persistent_hold (test_governed.Tests.test_persistent_hold) ... ok
+test_race (test_governed.Tests.test_race) ... ok
+test_receipt_auth (test_governed.Tests.test_receipt_auth) ... ok
+test_restart (test_governed.Tests.test_restart) ... ok
+test_review (test_governed.Tests.test_review) ... ok
+test_rollback (test_governed.Tests.test_rollback) ... ok
+test_scope (test_governed.Tests.test_scope) ... ok
+test_unknown_domain (test_governed.Tests.test_unknown_domain) ... ok
+test_windows_gate (test_governed.Tests.test_windows_gate) ... ok
+test_windows_research_no_native_gate (test_governed.Tests.test_windows_research_no_native_gate) ... ok
+test_wrong_key (test_governed.Tests.test_wrong_key) ... ok
+test_route (test_core.Tests.test_route) ... ok
+test_missing (test_core.Tests.test_missing) ... ok
+test_unknown_task_class (test_core.Tests.test_unknown_task_class) ... ok
+test_duplicate_registry (test_core.Tests.test_duplicate_registry) ... ok
+test_no_optional_when_blocked (test_core.Tests.test_no_optional_when_blocked) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 1.235s
+
+OK

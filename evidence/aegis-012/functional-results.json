@@ -1,0 +1,39 @@
+{
+  "baseline": "5abaa826b07220c6de2de7c0904f2e1a081f09a7",
+  "version": "0.1.8",
+  "python": "3.13.5",
+  "sqlite": "3.46.1",
+  "local_tests": {
+    "suite": "python -B -m unittest -v test_ppe_apm",
+    "passed": 46,
+    "failed": 0,
+    "seconds": 0.087,
+    "scope": "synthetic prompt and trial metadata; actual file-backed SQLite"
+  },
+  "separate_process_demo": {
+    "seed": "PASS",
+    "recover": "PASS",
+    "transfer": "PASS",
+    "record_id": "1858d40a6514e969ed57bf7df8ca45a48a3200a5b7dde62189c8b11466aa003a",
+    "bundle_id": "5531655c903f8fce4870f2582605ef5a8d3475003ae2c6b2a45b8ad3249b4450",
+    "model_evaluation": "HOLD",
+    "paired_runs": 0,
+    "imported_review": false
+  },
+  "package": {
+    "sha256": "b9809fd31fa62e9330fc7344f21078a30df0d7633edc41a558f5785eac775374",
+    "private_release": "pluginrel_6b11601235008191b2bacf558dde846c",
+    "primary_blob_matches": 7,
+    "total_files": 42,
+    "compatibility_manifest": "reserialized by host"
+  },
+  "not_run": [
+    "full historical suite",
+    "actual strategy-output integration fixture",
+    "Windows launcher",
+    "private GitHub memory target",
+    "actual paired LLM trials",
+    "independent review"
+  ],
+  "aoa_pending": 558
+}
