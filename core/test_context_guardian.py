@@ -7,7 +7,7 @@ class ContextGuardianTests(unittest.TestCase):
         self.assertEqual(assess('local', workload_bytes=100, workload_limit=10)['mode'], 'PASSIVE')
 
     def test_warning_overrides_local(self):
-        self.assertEqual(assess('local', warning=True)['action'], 'CHECKPOINT_AND_HANDOFF')
+        self.assertEqual(assess('local', warning=True)['action'], 'CHECKPOINT_AND_RECOVER_LOCAL')
 
     def test_unknown_no_fake_counter(self):
         self.assertEqual(assess('unknown')['risk'], 'UNKNOWN')
@@ -27,6 +27,14 @@ class ContextGuardianTests(unittest.TestCase):
         self.assertEqual(assess('api', compaction=True)['mode'], 'PASSIVE')
         self.assertEqual(assess('web', compaction=True)['mode'], 'ESTIMATE')
         self.assertEqual(assess('api', compaction=True, used=90, capacity=100, reserve=10)['risk'], 'HIGH')
+
+    def test_next_workload_batch(self):
+        self.assertEqual(assess('web', workload_bytes=10, workload_limit=100, upcoming_bytes=90)['risk'], 'HIGH')
+        self.assertEqual(assess('web', workload_bytes=10, workload_limit=100, upcoming_bytes=40)['risk'], 'ELEVATED')
+        self.assertEqual(assess('local', workload_bytes=10, workload_limit=100, upcoming_bytes=90)['mode'], 'PASSIVE')
+        self.assertEqual(assess('local', used=90, capacity=100, reserve=10)['action'], 'CHECKPOINT_AND_RECOVER_LOCAL')
+        with self.assertRaises(ValueError):
+            assess('web', upcoming_bytes=-1)
 
     def test_bad_inputs(self):
         for host, kw in [('web', {'used':1}), ('web', {'used':True,'capacity':100}), ('api', {'used':0,'capacity':0}), ('unknown', {'workload_bytes':1}), ('web', {'warning':'yes'}), ('web', {'used':5,'capacity':10,'reserve':10}), ('other', {})]:

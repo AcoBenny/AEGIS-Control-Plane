@@ -10,11 +10,18 @@ from ace import Convergence
 from akg import build
 
 
-def prepare(convergence,contract,phase,scope,*,current_dependencies=(),method_ids=(),query=None,recall_options=None):
+def prepare(convergence,contract,phase,scope,*,current_dependencies=(),method_ids=(),query=None,recall_options=None,context_observations=None):
     require(isinstance(convergence,Convergence),'explicit journal required')
     require(isinstance(scope,dict) and scope.get('phase')==phase,'recall scope must match prompt phase')
     base=prompt(contract,phase)
     status=convergence.status(contract)
+    context=None
+    if context_observations is not None:
+        from context_guardian import assess
+        require(isinstance(context_observations,dict),'explicit context observations required')
+        context=assess(**context_observations)
+        if context['action'] != 'CONTINUE':
+            return {'compiled_prompt':base,'research_control':status,'graph_index':None,'recall':None,'context_control':context,'recall_status':'DEFERRED','guidance':'Optional graph recall deferred. Checkpoint and review the reported action. Mandatory requirements remain unchanged; no checkpoint or acceptance verified.','assurance':'GUIDED_ONLY'}
     if not method_ids and query is None:method_ids=[c['id'] for c in contract.get('arsenal',[])]
     graph,meta=build(convergence.memory,scope,current_dependencies=current_dependencies,method_ids=method_ids,query=query,contract=contract,convergence=convergence)
     options=dict(recall_options or {})
@@ -22,7 +29,9 @@ def prepare(convergence,contract,phase,scope,*,current_dependencies=(),method_id
     if not options.get('query') and not options.get('seeds'):
         options['seeds']=['objective:'+contract['owner_lock']]
     result=graph.recall(**options)
-    return {'compiled_prompt':base,'research_control':status,'graph_index':meta,'recall':result,'guidance':'Apply ACE decision to research only. Review graph hints and actual prerequisites; never expand authority or bypass ACCEPT. No automatic candidate activation.','assurance':'GUIDED_ONLY'}
+    out={'compiled_prompt':base,'research_control':status,'graph_index':meta,'recall':result,'guidance':'Apply ACE decision to research only. Review graph hints and actual prerequisites; never expand authority or bypass ACCEPT. No automatic candidate activation.','assurance':'GUIDED_ONLY'}
+    if context is not None:out.update(context_control=context,recall_status='AVAILABLE')
+    return out
 
 
 def main():

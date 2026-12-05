@@ -10,14 +10,15 @@ def count(value):
 
 
 def assess(host, *, used=None, capacity=None, reserve=0, upcoming=0,
-           workload_bytes=None, workload_limit=None, warning=False,
+           workload_bytes=None, workload_limit=None, upcoming_bytes=0, warning=False,
            compaction=False):
     """Host observations are caller-supplied; never infer platform telemetry."""
     if host not in ('web', 'local', 'api', 'hybrid', 'unknown'):
         raise ValueError('unknown host classification')
     if type(warning) is not bool or type(compaction) is not bool:
         raise ValueError('boolean observations required')
-    reserve, upcoming = count(reserve), count(upcoming)
+    reserve, upcoming, upcoming_bytes = count(reserve), count(upcoming), count(upcoming_bytes)
+    recovery = 'CHECKPOINT_AND_RECOVER_LOCAL' if host == 'local' else 'CHECKPOINT_AND_HANDOFF'
     if (used is None) != (capacity is None):
         raise ValueError('token observations must be paired')
     if (workload_bytes is None) != (workload_limit is None):
@@ -31,11 +32,11 @@ def assess(host, *, used=None, capacity=None, reserve=0, upcoming=0,
         if workload_limit == 0:
             raise ValueError('invalid workload budget')
     if warning:
-        return {'mode':'ACTIVE','risk':'HIGH','basis':'HOST_WARNING','action':'CHECKPOINT_AND_HANDOFF'}
+        return {'mode':'ACTIVE','risk':'HIGH','basis':'HOST_WARNING','action':recovery}
     if used is not None:
         projected = used + upcoming + reserve
         risk = 'HIGH' if projected >= capacity else 'ELEVATED' if projected*5 >= capacity*4 else 'LOW'
-        action = 'CHECKPOINT_AND_HANDOFF' if risk == 'HIGH' else 'CHECKPOINT_BEFORE_NEXT_BATCH' if risk == 'ELEVATED' else 'CONTINUE'
+        action = recovery if risk == 'HIGH' else 'CHECKPOINT_BEFORE_NEXT_BATCH' if risk == 'ELEVATED' else 'CONTINUE'
         return {'mode':'MEASURED','risk':risk,'basis':'REPORTED_TOKEN_BUDGET','action':action}
     if host == 'local':
         return {'mode':'PASSIVE','risk':'UNKNOWN','basis':'LOCAL_NO_TELEMETRY','action':'CONTINUE'}
@@ -43,8 +44,9 @@ def assess(host, *, used=None, capacity=None, reserve=0, upcoming=0,
         return {'mode':'PASSIVE','risk':'UNKNOWN','basis':'HOST_COMPACTION','action':'CONTINUE'}
     if workload_bytes is None:
         return {'mode':'ESTIMATE','risk':'UNKNOWN','basis':'NO_COUNTER','action':'CHECKPOINT_BEFORE_LARGE_BATCH'}
-    risk = 'HIGH' if workload_bytes >= workload_limit else 'ELEVATED' if workload_bytes*2 >= workload_limit else 'LOW'
-    action = 'CHECKPOINT_AND_HANDOFF' if risk == 'HIGH' else 'CHECKPOINT_BEFORE_NEXT_BATCH' if risk == 'ELEVATED' else 'CONTINUE'
+    projected_bytes = workload_bytes + upcoming_bytes
+    risk = 'HIGH' if projected_bytes >= workload_limit else 'ELEVATED' if projected_bytes*2 >= workload_limit else 'LOW'
+    action = recovery if risk == 'HIGH' else 'CHECKPOINT_BEFORE_NEXT_BATCH' if risk == 'ELEVATED' else 'CONTINUE'
     return {'mode':'ESTIMATE','risk':risk,'basis':'WORKLOAD_POLICY_NOT_CONTEXT','action':action}
 
 
