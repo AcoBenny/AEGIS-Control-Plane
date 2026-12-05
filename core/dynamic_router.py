@@ -58,13 +58,15 @@ def extend_assessment(base, dynamic, visible, observed, proof_kinds):
     if any(r['proof_kind'] not in proof_kinds for r in prepared['requirements'].values()): raise ValueError('unknown proof kind')
     out=copy.deepcopy(base); route=out['route']; plan={}
     if set(prepared['gates']) & (set(route['assignments']) | set(route['blocked'])): raise ValueError('duplicate routed obligation')
+    pending=set(prepared['gates'])
     for gate in prepared['gates']:
         eligible=[p for p in prepared['profiles'] if gate in p['gates']]
         if not eligible:
             route['blocked'].append(gate)
             out['gaps'].append({'obligation':gate,'alternatives':[], 'action':'REVIEW_EXISTING_FIRST'})
             continue
-        p=min(eligible,key=lambda p:(p['id'] not in route['selected'],p['id']))
+        p=min(eligible,key=lambda p:(p['id'] not in route['selected'],-len(set(p['gates'])&pending),p['id']))
+        pending.discard(gate)
         route['assignments'][gate]=p['id']
         if p['id'] not in route['selected']: route['selected'].append(p['id'])
         plan[gate]={'id':p['id'],'revision':p['revision'],'description_sha256':hashlib.sha256(p['description'].encode()).hexdigest(),'review_ref':p['review_ref'],'status':'SELECTED'}
@@ -75,16 +77,17 @@ def extend_assessment(base, dynamic, visible, observed, proof_kinds):
 def activation_status(plan, events, task_revision):
     """Validate transition metadata only; existing evidence gate verifies outputs separately."""
     if not valid_text(task_revision): raise ValueError('task revision required')
-    status={g:'SELECTED' for g in plan}; refs=set()
+    status={g:'SELECTED' for g in plan}; refs={}
     for e in events:
         if not isinstance(e,dict) or set(e)!={'gate','id','revision','description','task_revision','stage','ref'} or not all(valid_text(v) for v in e.values()): raise ValueError('invalid activation receipt')
         g=e['gate']; p=plan.get(g)
         digest=hashlib.sha256(e['description'].encode()).hexdigest()
-        if not p or e['task_revision']!=task_revision or any(e[k]!=p[k] for k in ('id','revision')) or digest!=p.get('description_sha256',hashlib.sha256(p.get('description','').encode()).hexdigest()) or e['ref'] in refs:
+        identity=(e['stage'],e['id'],e['revision'],digest,e['task_revision'])
+        if not p or e['task_revision']!=task_revision or any(e[k]!=p[k] for k in ('id','revision')) or digest!=p.get('description_sha256',hashlib.sha256(p.get('description','').encode()).hexdigest()) or (e['ref'] in refs and refs[e['ref']]!=identity):
             raise ValueError('stale or duplicate receipt')
         transition={'SELECTED':('LOADED','LOADED'),'LOADED':('APPLIED','APPLIED_UNVERIFIED')}.get(status[g])
         if not transition or e['stage']!=transition[0]: raise ValueError('invalid activation transition')
-        status[g]=transition[1]; refs.add(e['ref'])
+        status[g]=transition[1]; refs[e['ref']]=identity
     return status
 
 
