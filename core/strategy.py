@@ -49,12 +49,13 @@ def _route_ids(snapshot):
     return set(route.get('assignments',{})) | set(route.get('blocked',[]))
 
 
-def _route_recheck(previous, missing):
+def _route_recheck(previous, missing, changed=()):
     # Retain the prior gate floor without exposing an executable phase prompt.
     # A caller that checkpoints this hold can still recover on a later refresh.
     held={'status':'ROUTING_RECHECK_REQUIRED','assurance':'GUIDED_ONLY',
           'owner_lock':previous['owner_lock'],'locked':copy.deepcopy(previous['locked']),
           'routing':copy.deepcopy(previous['routing']),'dropped_obligations':sorted(missing)}
+    if changed: held['changed_obligations']=sorted(changed)
     held['contract_id']=digest(held)
     return held
 
@@ -123,8 +124,11 @@ def compile_strategy(owner, report, observed, routing, caps, previous=None, *, n
     result['routing']=route
     if previous is not None and 'routing' in previous:
         missing=_route_ids(previous)-_route_ids(result)
-        if missing:
-            return _route_recheck(previous,missing)
+        old=previous['routing'].get('dynamic',{}).get('requirements',{})
+        new=route.get('dynamic',{}).get('requirements',{})
+        changed={g for g in old.keys() & new.keys() if old[g]!=new[g]}
+        if missing or changed:
+            return _route_recheck(previous,missing,changed)
     if route['route']['blocked'] and result['status']=='READY_GUIDED': result['status']='PARTIAL_HOLD'
     result.pop('contract_id')
     result['contract_id']=digest(result)
@@ -140,7 +144,8 @@ def prompt(contract,phase, *, compact=False):
             raise ValueError('invalid routed hold snapshot')
         return {'status':contract['status'],'assurance':'GUIDED_ONLY',
                 'owner_lock':contract['owner_lock'],'dropped_obligations':copy.deepcopy(contract['dropped_obligations']),
-                'directive':'STOP affected acceptance and actions; restore the prior routed checks or reconcile with the owner.'}
+                'directive':'STOP affected acceptance and actions; restore the prior routed checks or reconcile with the owner.',
+                **({'changed_obligations':copy.deepcopy(contract['changed_obligations'])} if 'changed_obligations' in contract else {})}
     if 'rules' not in contract: return {'status':contract['status'],'directive':'STOP affected action: reconcile owner revision before proceeding.','assurance':'GUIDED_ONLY'}
     if contract.get('contract_id') != digest({k:v for k,v in contract.items() if k!='contract_id'}):
         raise ValueError('invalid contract snapshot metadata')
@@ -174,6 +179,10 @@ def prompt(contract,phase, *, compact=False):
                  'availability':'BLOCKED' if gate in route['blocked'] else 'ASSIGNED',
                  'verification':'NOT_VERIFIED'} for gate in sorted(_route_ids(contract))]
             output['directive']+=' Resolve each routed check with applicable evidence; an assignment is not evidence or approval.'
+    if 'dynamic' in contract.get('routing',{}):
+        output['dynamic_routing']=copy.deepcopy(contract['routing']['dynamic'])
+        if phase=='accept': output['directive']+=' Pass this frozen dynamic route and inspected activation receipts to discovery.completion; require its typed evidence and preserve all other checks.'
+        elif phase in ('pre','execute'): output['directive']+=' Load only the exact reviewed skill revision; record distinct read and application evidence, never count selection as execution.'
     if contract.get('arsenal'):
         cards=contract['arsenal']
         overlays=[c for c in cards if c.get('offline_arsenal')]
