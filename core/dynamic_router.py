@@ -2,6 +2,7 @@
 import re
 import unicodedata
 import hashlib
+from hierarchical_router import FamilyIndex, check_families
 
 GATE = re.compile(r'cap:[a-z][a-z0-9_]{0,63}\Z')
 ID = re.compile(r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+\Z')
@@ -19,13 +20,15 @@ def prepare(catalog, intents, mappings, visible, observed):
         raise ValueError('invalid or unbounded registry')
     by_id = {}
     for c in catalog:
-        if not isinstance(c, dict) or set(c)!={'id','revision','description'} or not all(valid_text(c[k]) for k in c) or not ID.fullmatch(c['id']) or c['id'] in by_id:
+        if not isinstance(c, dict) or not {'id','revision','description'}<=set(c)<={'id','revision','description','families'} or not all(valid_text(c[k]) for k in ('id','revision','description')) or not ID.fullmatch(c['id']) or c['id'] in by_id:
             raise ValueError('invalid or duplicate catalog identity')
+        if 'families' in c: check_families(c['families'])
         by_id[c['id']] = c
     requested = {}
     for i in intents:
-        if not isinstance(i,dict) or not {'gate','reason','evidence','proof_kind'}<=set(i)<= {'gate','reason','evidence','proof_kind','required_skill'} or not all(valid_text(v) for v in i.values()) or not GATE.fullmatch(i['gate']) or i['gate'] in requested or ('required_skill' in i and not ID.fullmatch(i['required_skill'])):
+        if not isinstance(i,dict) or not {'gate','reason','evidence','proof_kind'}<=set(i)<= {'gate','reason','evidence','proof_kind','required_skill','families'} or not all(valid_text(v) for k,v in i.items() if k!='families') or not GATE.fullmatch(i['gate']) or i['gate'] in requested or ('required_skill' in i and not ID.fullmatch(i['required_skill'])):
             raise ValueError('invalid semantic obligation')
+        if 'families' in i: check_families(i['families'])
         requested[i['gate']] = i
     profiles = []
     seen = set()
@@ -42,12 +45,11 @@ def prepare(catalog, intents, mappings, visible, observed):
         gates=[g for g in m['gates'] if g in requested and requested[g].get('required_skill',m['id'])==m['id']]
         if gates:
             profiles.append(dict(m,gates=gates))
-    suggestions={}
+    index=FamilyIndex(by_id,visible)
+    suggestions={}; family_trace={}
     for g,i in requested.items():
-        query=terms(g+' '+i['reason'])
-        candidates=[(len(query & terms(c['id']+' '+c['description'])),cid) for cid,c in by_id.items() if cid in visible and i.get('required_skill',cid)==cid]
-        suggestions[g]=[cid for score,cid in sorted(candidates,key=lambda x:(-x[0],x[1])) if score][:5]
-    return {'gates':list(requested),'requirements':{g:{'evidence':i['evidence'],'proof_kind':i['proof_kind']} for g,i in requested.items()},'profiles':profiles,'suggestions':suggestions,'assurance':'CALLER_REVIEWED_METADATA_ONLY'}
+        suggestions[g],family_trace[g]=index.shortlist(i)
+    return {'gates':list(requested),'requirements':{g:{k:i[k] for k in ('evidence','proof_kind','required_skill') if k in i} for g,i in requested.items()},'profiles':profiles,'suggestions':suggestions,'family_trace':family_trace,'inventory_digest':index.digest,'assurance':'CALLER_REVIEWED_METADATA_ONLY'}
 
 def extend_assessment(base, dynamic, visible, observed, proof_kinds):
     """Append obligations to the existing route without replacing any baseline check."""
@@ -71,7 +73,7 @@ def extend_assessment(base, dynamic, visible, observed, proof_kinds):
         if p['id'] not in route['selected']: route['selected'].append(p['id'])
         plan[gate]={'id':p['id'],'revision':p['revision'],'description_sha256':hashlib.sha256(p['description'].encode()).hexdigest(),'review_ref':p['review_ref'],'status':'SELECTED'}
     if route['blocked']: route['status']='BLOCKED'
-    out['dynamic']={'requirements':prepared['requirements'],'activation_plan':plan,'suggestions':{g:prepared['suggestions'][g] for g in prepared['gates'] if g not in plan},'assurance':prepared['assurance']}
+    out['dynamic']={'requirements':prepared['requirements'],'activation_plan':plan,'suggestions':{g:prepared['suggestions'][g] for g in prepared['gates'] if g not in plan},'family_trace':prepared['family_trace'],'inventory_digest':prepared['inventory_digest'],'assurance':prepared['assurance']}
     return out
 
 def activation_status(plan, events, task_revision):
@@ -100,6 +102,8 @@ def qualification(dynamic, required, events, revision, proof_kinds):
     if not isinstance(dynamic,dict) or not isinstance(dynamic.get('requirements'),dict) or not isinstance(dynamic.get('activation_plan'),dict): raise ValueError('invalid frozen dynamic route')
     requirements=dynamic['requirements']; plan=dynamic['activation_plan']
     if set(requirements)!=required or not set(plan)<=required: raise ValueError('dynamic obligation mismatch')
+    if any('required_skill' in requirements[g] and p.get('id')!=requirements[g]['required_skill'] for g,p in plan.items()):
+        raise ValueError('frozen required skill mismatch')
     kinds={g:r['proof_kind'] for g,r in requirements.items()}
     if any(k not in proof_kinds for k in kinds.values()): raise ValueError('unknown proof kind')
     statuses=activation_status(plan,events,revision)
