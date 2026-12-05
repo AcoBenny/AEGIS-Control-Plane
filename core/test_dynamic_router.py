@@ -91,4 +91,30 @@ class IntegrationTests(unittest.TestCase):
         from dynamic_router import extend_assessment
         with self.assertRaises(ValueError): extend_assessment(self.baseline(),self.dynamic(),['p/design'],['skill_reader','visual_runtime'],set())
 
+class GeneralRoutingTests(unittest.TestCase):
+    def baseline(self):
+        return {'route':{'status':'ROUTED','selected':[],'blocked':[],'assignments':{},'evidence':'METADATA_SELECTION_ONLY'},'gaps':[]}
+    def test_multi_output_owner_preferred(self):
+        from dynamic_router import extend_assessment
+        catalog=[dict(C[0],id='p/a'),dict(C[0],id='p/z')]
+        intents=[dict(I[0],gate='cap:design'),dict(I[0],gate='cap:visual_qa')]
+        mappings=[dict(M[0],id='p/a',gates=['cap:design']),dict(M[0],id='p/z',gates=['cap:design','cap:visual_qa'])]
+        r=extend_assessment(self.baseline(),dict(catalog=catalog,intents=intents,mappings=mappings),['p/a','p/z'],['skill_reader','visual_runtime'],{'ui-observation'})
+        self.assertEqual(r['route']['selected'],['p/z'])
+    def test_same_read_can_support_two_gates_without_reloading(self):
+        g1,g2='cap:design','cap:visual_qa'
+        p=prepare(C,I,M,['p/design'],['skill_reader','visual_runtime'])['profiles'][0]
+        plan={g1:p,g2:p}; e=dict(gate=g1,id=p['id'],revision=p['revision'],description=p['description'],task_revision='r1',stage='LOADED',ref='read-once')
+        events=[e,dict(e,gate=g2),dict(e,stage='APPLIED',ref='artifact-1'),dict(e,gate=g2,stage='APPLIED',ref='artifact-2')]
+        self.assertEqual(activation_status(plan,events,'r1'),{g1:'APPLIED_UNVERIFIED',g2:'APPLIED_UNVERIFIED'})
+    def test_unrelated_new_plugin_generalizes_without_static_profile(self):
+        from dynamic_router import extend_assessment
+        g='cap:memory_latency'; c=dict(id='new-plugin/profile-memory',revision='c'*64,description='Măsoară latența și memoria')
+        i=dict(gate=g,reason='măsoară latența',evidence='baseline and candidate runtime measurements',proof_kind='runtime-measurement')
+        m=dict(**c,gates=[g],requires=['skill_reader','native_runtime'],review_ref='observed-body')
+        a=extend_assessment(self.baseline(),dict(catalog=[c],intents=[i],mappings=[]),[c['id']],['skill_reader'],{'runtime-measurement'})
+        self.assertEqual(a['dynamic']['suggestions'][g],[c['id']]); self.assertIn(g,a['route']['blocked'])
+        b=extend_assessment(self.baseline(),dict(catalog=[c],intents=[i],mappings=[m]),[c['id']],['skill_reader','native_runtime'],{'runtime-measurement'})
+        self.assertEqual(b['route']['assignments'][g],c['id'])
+
 if __name__=='__main__': unittest.main()
