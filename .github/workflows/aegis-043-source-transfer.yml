@@ -1,0 +1,36 @@
+name: ACP AEGIS-043 public source transfer
+on:
+  push:
+    branches:
+      - candidate/aegis-043-adaptive-context
+    paths:
+      - .github/workflows/aegis-043-source-transfer.yml
+permissions: {}
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fetch qualified exact public source
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init checkout
+          git -C checkout fetch --depth=1 https://github.com/AcoBenny/AEGIS-Control-Plane.git 9de71bd6c51c3b5d19de07d502fc438b3a7ceb81
+          git -C checkout checkout --detach FETCH_HEAD
+          test "$(git -C checkout rev-parse HEAD)" = 9de71bd6c51c3b5d19de07d502fc438b3a7ceb81
+          mkdir source
+          cp -r checkout/core source/core
+          cp -r checkout/plugin-src source/plugin-src
+          cd source
+          find . -type f -print0 | sort -z | xargs -0 sha256sum > ../SHA256SUMS
+          cp ../SHA256SUMS .
+      - name: Deliver only public reviewed source
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: aegis-043-public-qualified-source
+          path: source/
+          include-hidden-files: true
+          retention-days: 1
+          if-no-files-found: error
+          compression-level: 9
