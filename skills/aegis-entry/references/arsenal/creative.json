@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "family": "creative",
+  "title": "Creative and divergent reasoning",
+  "existing_owners": [
+    "superpowers/brainstorming",
+    "avengers-precision-lab/prompt-architect"
+  ],
+  "cards": [
+    {
+      "id": "creative/inversion",
+      "title": "Problem inversion",
+      "trigger": "A promising solution is stuck in one framing.",
+      "method": "Reverse the desired outcome and identify mechanisms that would guarantee failure. Translate the strongest failure mechanisms into prevention or alternative designs; test only ones compatible with locked requirements.",
+      "output": "Failure-to-opportunity matrix with one falsification test."
+    },
+    {
+      "id": "creative/analogy-transfer",
+      "title": "Cross-domain analogy transfer",
+      "trigger": "A mechanism from another discipline may solve the problem.",
+      "method": "Map source function, mechanism and assumptions to target constraints. Identify where physics, incentives or scale break the analogy. Convert only transferable relationships into testable candidates.",
+      "output": "Mapping table with broken correspondences and test."
+    },
+    {
+      "id": "creative/morphological-map",
+      "title": "Morphological synthesis",
+      "trigger": "Several design dimensions have independent options.",
+      "method": "List orthogonal dimensions, generate candidate combinations, eliminate incompatible pairs using requirements, then retain genuinely different feasible architectures rather than cosmetic permutations.",
+      "output": "Feasible combination matrix and elimination reasons."
+    },
+    {
+      "id": "creative/contradiction-design",
+      "title": "Contradiction resolution",
+      "trigger": "Improving one metric worsens another.",
+      "method": "Express the conflict as two measurable needs. Explore separation by time, space, operating regime or interface; compare against the original tradeoff without claiming a free improvement.",
+      "output": "Conflict, separation candidate and paired metrics."
+    },
+    {
+      "id": "creative/constraint-exchange",
+      "title": "Constraint exchange",
+      "trigger": "A restrictive assumption prevents progress.",
+      "method": "Distinguish owner locks from reversible implementation assumptions. Relax only one unapproved assumption in a thought experiment; compare the changed solution against all protected constraints.",
+      "output": "One proposed assumption change and impact, not permission."
+    },
+    {
+      "id": "creative/edge-imagination",
+      "title": "Boundary-case imagination",
+      "trigger": "Current ideas assume typical use.",
+      "method": "Construct extreme but credible conditions for capacity, accessibility, environment or misuse. Generate options that remain useful at the extremes; label impossible or out-of-scope conditions.",
+      "output": "Boundary scenarios and robust candidate."
+    },
+    {
+      "id": "creative/recombine-mechanisms",
+      "title": "Mechanism recombination",
+      "trigger": "Two useful mechanisms solve different subproblems.",
+      "method": "Extract the interface and invariant of each, combine at one boundary, and identify interference, complexity and new dependencies. Compare to simply using the better existing mechanism.",
+      "output": "Combination sketch and integration discriminator."
+    },
+    {
+      "id": "creative/alternative-metaphors",
+      "title": "Representation switching",
+      "trigger": "The explanation or design seems confusing.",
+      "method": "Represent the same mechanism as a flow, state transition and concrete example. Check that each preserves the same constraints and uncover assumptions obscured by the first representation.",
+      "output": "Three representations and newly exposed ambiguity."
+    },
+    {
+      "id": "creative/counterfactual-design",
+      "title": "Counterfactual alternatives",
+      "trigger": "A preferred architecture is treated as inevitable.",
+      "method": "Specify a credible competing architecture and a world where it would win. Compare both under the same evidence, including the cost of switching; do not manufacture a straw opponent.",
+      "output": "Strongest alternative, switch criterion, decision note."
+    },
+    {
+      "id": "creative/non-consensus",
+      "title": "Dissent preservation",
+      "trigger": "A discussion converges too quickly.",
+      "method": "Identify an overlooked stakeholder or credible contrary hypothesis. Articulate its strongest argument and the evidence that would change the decision; preserve unresolved dissent without inventing independent reviewers.",
+      "output": "Dissent card, uncertainty and adjudication criterion."
+    }
+  ]
+}

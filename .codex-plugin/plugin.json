@@ -1,0 +1,23 @@
+{
+  "interface": {
+    "displayName": "AEGIS Control Plane",
+    "shortDescription": "Governance and evidence",
+    "longDescription": "Coordinates relevant skills, objective lock, bounded retries, evidence reuse and acceptance gates. Does not intercept native ChatGPT tools. Includes a local isolated Python pilot; hosted Web enforcement remains unvalidated.",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive"
+    ],
+    "defaultPrompt": "AEGIS: resume the approved project milestone, route relevant capabilities, execute within authorization, and verify evidence.",
+    "developerName": "Workspace upload"
+  },
+  "name": "aegis-control-plane",
+  "version": "0.2.7",
+  "description": "Web-first governance entrypoint for evidence-driven AI development; guided by default, with a portable isolated execution pilot when a trusted runtime is available.",
+  "author": {
+    "name": "Workspace upload"
+  },
+  "keywords": [],
+  "repository": "https://github.com/AcoBenny/AEGIS-Control-Plane",
+  "license": "MIT",
+  "skills": "./skills"
+}

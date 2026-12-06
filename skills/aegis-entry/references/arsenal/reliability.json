@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "family": "reliability",
+  "title": "Reliability, operational robustness and recovery",
+  "existing_owners": [
+    "superpowers/systematic-debugging",
+    "avengers-asamble/test-strategy-automation"
+  ],
+  "cards": [
+    {
+      "id": "reliability/idempotent-effects",
+      "title": "Idempotent effects",
+      "trigger": "Retries could duplicate a mutation.",
+      "method": "Define operation identity and effect receipt; reconcile uncertain results before retry. Test duplicate request and lost response against one actual effect.",
+      "output": "Idempotency fixture and reconciliation rule."
+    },
+    {
+      "id": "reliability/crash-boundaries",
+      "title": "Crash consistency",
+      "trigger": "A process may stop during a state update.",
+      "method": "Identify durable commit points and intermediate states. Test termination before/after each critical boundary and restoration against expected invariants.",
+      "output": "Crash matrix and observed recovery."
+    },
+    {
+      "id": "reliability/concurrent-writers",
+      "title": "Concurrent writer conflict",
+      "trigger": "Two sessions modify shared state.",
+      "method": "Map writer ownership, compare-and-set or transactional protection and stale reads. Test controlled interleaving; do not rely on timing alone.",
+      "output": "Race fixture and conflict behavior."
+    },
+    {
+      "id": "reliability/backpressure",
+      "title": "Backpressure and overload",
+      "trigger": "Work arrives faster than processing capacity.",
+      "method": "Measure queue growth and service time, bound admission and define observable overload behavior. Compare drop, delay and degrade with protected requirements.",
+      "output": "Load envelope and overload policy."
+    },
+    {
+      "id": "reliability/timeout-reconcile",
+      "title": "Timeout ambiguity",
+      "trigger": "An operation times out after a possible effect.",
+      "method": "Distinguish no effect, completed effect and unknown outcome using provider observations. Never replay a mutation on timeout alone.",
+      "output": "Unknown-effect recovery decision tree."
+    },
+    {
+      "id": "reliability/partial-degradation",
+      "title": "Graceful degradation",
+      "trigger": "A dependency is unavailable.",
+      "method": "List essential and optional functions, safe fallback and restoration checks. Avoid silent substitution of mandatory evidence, security or user choices.",
+      "output": "Degraded-mode contract and recovery test."
+    },
+    {
+      "id": "reliability/quota-lanes",
+      "title": "Resource quota coordination",
+      "trigger": "Several tasks compete for a limited service.",
+      "method": "Separate provider quotas from task priority; reserve known budget before dispatch and defer unavailable lanes. Bound retries on rate limits.",
+      "output": "Queue policy and quota observations."
+    },
+    {
+      "id": "reliability/observability-signal",
+      "title": "Actionable observability",
+      "trigger": "Logs are noisy or missing useful evidence.",
+      "method": "Map failure modes to observable signals, correlation IDs and useful alarms. Record what the signal cannot prove; redact private data.",
+      "output": "Signal-to-failure map and diagnostic sample."
+    },
+    {
+      "id": "reliability/repro-environment",
+      "title": "Reproducible environments",
+      "trigger": "The same code behaves differently across hosts.",
+      "method": "Pin runtime, toolchain, dependencies, locale and relevant hardware. Compare only materially changed variables; capture exact errors.",
+      "output": "Environment matrix and reproduction command."
+    },
+    {
+      "id": "reliability/rollback-readiness",
+      "title": "Rollback readiness",
+      "trigger": "A new candidate might fail after adoption.",
+      "method": "Identify reversible pointer/config/data changes and irreversible migrations. Verify restoration on a fixture with retained known-good artifact and data.",
+      "output": "Rollback plan with validated scope."
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "family": "platform",
+  "title": "Platform, compatibility and developer experience",
+  "existing_owners": [
+    "avengers-asamble/windows-dotnet-engineering",
+    "avengers-asamble/android-offline-app-qa"
+  ],
+  "cards": [
+    {
+      "id": "platform/windows-process-life",
+      "title": "Windows process lifecycle",
+      "trigger": "A desktop app launches or stops subprocesses.",
+      "method": "Map process ownership, child lifetime, exit codes and crash cleanup. Verify on exact Windows runtime; avoid treating Linux process tests as Windows qualification.",
+      "output": "Lifecycle scenario matrix."
+    },
+    {
+      "id": "platform/native-abi",
+      "title": "Native ABI compatibility",
+      "trigger": "Native library fails to load or call correctly.",
+      "method": "Check architecture, calling convention, runtime linkage and exact dependency versions. Compare build/runtime artifacts and isolate mismatched component.",
+      "output": "ABI compatibility evidence."
+    },
+    {
+      "id": "platform/gpu-driver",
+      "title": "GPU and accelerator fit",
+      "trigger": "A model may rely on a hardware-specific feature.",
+      "method": "Check actual device, driver, runtime, precision and supported operator path. Measure fallback behavior and memory; avoid assuming desktop GPU specs equal laptop.",
+      "output": "Hardware capability and observed fallback matrix."
+    },
+    {
+      "id": "platform/android-lifecycle",
+      "title": "Android lifecycle state",
+      "trigger": "App loses work during rotation, backgrounding or permission changes.",
+      "method": "Trace lifecycle and persistence; test process recreation and actual permission denial on target versions. Do not infer physical-device success from compilation.",
+      "output": "Lifecycle scenario results."
+    },
+    {
+      "id": "platform/app-update",
+      "title": "App update compatibility",
+      "trigger": "A new mobile build must preserve local user state.",
+      "method": "Compare application identity, signer, version and data migration, then verify upgrade on authorized device or emulator. Keep previous artifact and reset/export instructions.",
+      "output": "Upgrade compatibility report."
+    },
+    {
+      "id": "platform/web-offline-cache",
+      "title": "Offline web cache",
+      "trigger": "An HTML app must work without connectivity.",
+      "method": "Inventory required assets and network calls, test cold and warm starts offline, and check storage restoration and cache version invalidation.",
+      "output": "Offline resource and cache test matrix."
+    },
+    {
+      "id": "platform/toolchain-pin",
+      "title": "Build toolchain pinning",
+      "trigger": "A build depends on changing tool versions.",
+      "method": "Record exact compiler, SDK, platform and dependency resolutions; compare reproducibility and download integrity. Avoid auto-upgrading during an unrelated fix.",
+      "output": "Pinned toolchain manifest."
+    },
+    {
+      "id": "platform/setup-ux",
+      "title": "One-step setup design",
+      "trigger": "Many manual steps cause user errors.",
+      "method": "Map prerequisites and safe checks, automate reversible setup with clear logs and retry behavior, and provide uninstall/rollback. Never download or execute untrusted packages automatically.",
+      "output": "Setup workflow and failure recovery criteria."
+    },
+    {
+      "id": "platform/fixture-isolation",
+      "title": "Test fixture isolation",
+      "trigger": "Tests interact with shared files or state.",
+      "method": "Give tests explicit temporary locations, controlled inputs and cleanup; isolate network and production credentials. Test concurrent runs where relevant.",
+      "output": "Fixture boundaries and regression plan."
+    },
+    {
+      "id": "platform/portability-scope",
+      "title": "Portability claims",
+      "trigger": "A feature is called cross-platform without equivalent runtime evidence.",
+      "method": "List platform-specific APIs, devices and dependencies; separate source compatibility, compile success and actual runtime interaction.",
+      "output": "Platform support matrix with evidence tiers."
+    }
+  ]
+}

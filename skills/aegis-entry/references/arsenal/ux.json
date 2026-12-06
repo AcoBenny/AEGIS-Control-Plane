@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "family": "ux",
+  "title": "Interface design, accessibility and interaction",
+  "existing_owners": [
+    "product-design/index",
+    "avengers-asamble/ux-accessibility-review"
+  ],
+  "cards": [
+    {
+      "id": "ux/information-hierarchy",
+      "title": "Information hierarchy",
+      "trigger": "Critical information is hard to find.",
+      "method": "Order content by user decision and frequency, compare layout alternatives using the same real data, and verify essential controls stay visible at target sizes.",
+      "output": "Hierarchy proposal and task walkthrough."
+    },
+    {
+      "id": "ux/error-prevention",
+      "title": "Error prevention",
+      "trigger": "Users trigger unintended actions.",
+      "method": "Identify irreversible or confusing controls, add affordances and undo/confirmation proportionate to risk. Test mistaken selections and recovery.",
+      "output": "Error paths and mitigation test."
+    },
+    {
+      "id": "ux/keyboard-focus",
+      "title": "Keyboard and focus flow",
+      "trigger": "An interface must support keyboard navigation.",
+      "method": "Trace tab order, focus after dialogs, escape behavior and visible focus. Use actual interaction tests when runtime available; static markup is not proof.",
+      "output": "Keyboard flow findings and observed tests."
+    },
+    {
+      "id": "ux/contrast-state",
+      "title": "Contrast and state visibility",
+      "trigger": "Dark/light themes or status colors are hard to read.",
+      "method": "Check text and nontext contrast with computed colors; ensure status is not encoded by color alone and evaluate hover/focus/disabled states.",
+      "output": "Contrast measurements and state checklist."
+    },
+    {
+      "id": "ux/touch-target",
+      "title": "Touch ergonomics",
+      "trigger": "Controls on mobile are easy to miss.",
+      "method": "Measure interactive target sizes and spacing at representative screen sizes. Test thumb reach, accidental taps and orientation with real device or labeled simulation.",
+      "output": "Touch layout review and device limitations."
+    },
+    {
+      "id": "ux/responsive-density",
+      "title": "Responsive density",
+      "trigger": "A UI must show more content without overload.",
+      "method": "Compare information priority, wrapping, zoom and scroll behavior across narrow and wide layouts. Preserve accessibility and required labels.",
+      "output": "Breakpoint and density tradeoff matrix."
+    },
+    {
+      "id": "ux/localization-layout",
+      "title": "Localization layout",
+      "trigger": "Translated strings break UI or meaning.",
+      "method": "Test longer labels, diacritics, formatting and bidirectional text where relevant. Keep domain terms sourced and avoid truncating essential actions.",
+      "output": "Locale layout matrix."
+    },
+    {
+      "id": "ux/motion-control",
+      "title": "Motion and interruption",
+      "trigger": "Animations or attention signals distract users.",
+      "method": "Compare motion cues to static alternatives and respect reduced-motion settings. Ensure feedback is understandable without animation and can be dismissed.",
+      "output": "Motion purpose and reduced-motion behavior."
+    },
+    {
+      "id": "ux/onboarding-discovery",
+      "title": "Onboarding discoverability",
+      "trigger": "Users cannot find the first useful action.",
+      "method": "Test first-run path with minimum prompts, setup checks and a clear exit. Separate actual observed usability from hypothetical evaluation.",
+      "output": "First-success path and friction evidence."
+    },
+    {
+      "id": "ux/notification-fatigue",
+      "title": "Notification priority",
+      "trigger": "Too many updates obscure material blockers.",
+      "method": "Classify action-required, informative and redundant events; consolidate noncritical messages while preserving timely required alerts, and test that critical alerts remain distinguishable during high event volume.",
+      "output": "Notification policy and sample events."
+    }
+  ]
+}

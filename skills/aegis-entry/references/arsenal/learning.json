@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "family": "learning",
+  "title": "Learning science and training systems",
+  "existing_owners": [
+    "avengers-asamble/anre-question-bank-qa",
+    "avengers-asamble/anre-source-audit"
+  ],
+  "cards": [
+    {
+      "id": "learning/retrieval-practice",
+      "title": "Retrieval practice",
+      "trigger": "A trainer repeats content without active recall.",
+      "method": "Contrast recognition-only exposure with unaided retrieval; preserve official scoring and answer content. Track recall under matched question difficulty.",
+      "output": "Practice design and recall metric."
+    },
+    {
+      "id": "learning/spaced-repetition",
+      "title": "Spacing and revisit",
+      "trigger": "Incorrect answers are forgotten after a session.",
+      "method": "Define scheduling from observed correctness and time, avoid repeated fixed subsets, and keep transparent reset controls. Compare retention at a delayed interval.",
+      "output": "Revisit policy and delayed-retention test."
+    },
+    {
+      "id": "learning/misconception-map",
+      "title": "Misconception diagnosis",
+      "trigger": "Wrong answers reveal different misunderstandings.",
+      "method": "Group errors by plausible reasoning patterns using actual question context, not learner profiling. Confirm patterns with disambiguating items and source-grounded explanation.",
+      "output": "Misconception-to-remediation map."
+    },
+    {
+      "id": "learning/distractor-quality",
+      "title": "Distractor diagnostic quality",
+      "trigger": "Choice options are ambiguous or misleading.",
+      "method": "Assess each option against the exact stem and source; distinguish plausible misconception, ambiguity and incorrect key. Do not edit protected official answer keys.",
+      "output": "Option-level audit and unresolved ambiguities."
+    },
+    {
+      "id": "learning/mastery-evidence",
+      "title": "Mastery estimation",
+      "trigger": "A streak is presented as mastery.",
+      "method": "Measure coverage, independent recall, recency and uncertainty; separate motivational streak from competence. Avoid overstating a small sample.",
+      "output": "Mastery rubric with coverage and limitations."
+    },
+    {
+      "id": "learning/knowledge-prereq",
+      "title": "Concept prerequisites",
+      "trigger": "A learner struggles with advanced items.",
+      "method": "Map necessary concepts and prerequisite relations from source material. Diagnose missing foundations with a short test, not a presumed diagnosis.",
+      "output": "Concept graph and targeted remediation."
+    },
+    {
+      "id": "learning/cognitive-load",
+      "title": "Learning cognitive load",
+      "trigger": "Dense explanations make learning harder.",
+      "method": "Separate core concept, example and optional depth. Test readability and comprehension while preserving technical nuance and exact source references.",
+      "output": "Layered explanation and comprehension check."
+    },
+    {
+      "id": "learning/transfer-learning",
+      "title": "Concept transfer",
+      "trigger": "Users memorize answers but cannot apply principles.",
+      "method": "Create separate practice scenarios with changed context and same underlying principle; distinguish original exam bank from synthetic exercises.",
+      "output": "Transfer items and rationale, clearly not official."
+    },
+    {
+      "id": "learning/feedback-timing",
+      "title": "Feedback timing",
+      "trigger": "Immediate and delayed feedback compete.",
+      "method": "Compare correcting immediately versus revisiting after intervening items; record frustration, retention and accuracy without modifying scoring.",
+      "output": "Feedback schedule and measurable criterion."
+    },
+    {
+      "id": "learning/learning-progress-privacy",
+      "title": "Learning progress privacy",
+      "trigger": "A trainer stores usage and errors.",
+      "method": "Minimize persisted data to learning needs, separate local progress from analytics, provide reset/export and avoid exposing private results.",
+      "output": "Data map and local persistence test."
+    }
+  ]
+}
