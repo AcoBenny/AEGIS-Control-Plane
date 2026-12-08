@@ -1,0 +1,92 @@
+name: Unified foundation qualification
+on:
+  push:
+    branches:
+      - feat/aegis-unified-foundation
+    paths:
+      - .github/workflows/unified-foundation-qualification.yml
+permissions:
+  contents: read
+concurrency:
+  group: unified-foundation-qualification
+  cancel-in-progress: true
+jobs:
+  qualification:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Checkout exact experimental revision
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify unchanged public ACP baseline
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          git diff --exit-code 8e986aa67cf31b460d774eef364c3aae400fb945 HEAD -- skills/aegis-entry plugin.json .codex-plugin/plugin.json
+          python3 --version
+      - name: Run existing public ACP regression suite
+        working-directory: skills/aegis-entry/scripts
+        run: python3 -m unittest discover -v -p 'test_*.py'
+      - name: Test preflight compatibility with actual ACP discovery
+        shell: bash
+        run: |
+          set -euo pipefail
+          PYTHONPATH=experimental/unified_foundation:skills/aegis-entry/scripts python3 - <<'PY'
+          import copy
+          import unittest
+          from routing_integrity import canonical_catalog, check_contract, check_receipts
+          from discovery import assess, completion
+          from test_dynamic_integration import CAPS, VIS, ALL, G, routing, compile_case
+          from test_dynamic_router import C, I, M
+
+          class MigrationCompatibility(unittest.TestCase):
+              def setUp(self):
+                  self.old = C[0]['id']
+                  self.new = 'unified/design'
+                  self.entry = dict(id=self.old, physical_id=self.new, revision=C[0]['revision'], description=C[0]['description'], review_ref='synthetic-review')
+                  self.catalog = [dict(C[0], id=self.new), copy.deepcopy(C[1]), dict(id='external/visual', revision='UNKNOWN', description='visual specialist')]
+              def route(self, entry=None, observed=ALL):
+                  e = self.entry if entry is None else entry
+                  normalized = canonical_catalog([e], self.catalog, [c['id'] for c in self.catalog])
+                  dynamic = dict(catalog=normalized['catalog'], intents=[dict(I[0], required_skill=self.old)], mappings=copy.deepcopy(M))
+                  vis = sorted(set(VIS)-{self.old} | set(normalized['visible']))
+                  return normalized, assess(**routing(dynamic, visible=vis, observed=observed))
+              def test_reviewed_alias_preserves_pin_and_static_routes(self):
+                  n, result = self.route()
+                  self.assertEqual(len(CAPS), 28)
+                  self.assertEqual(n['physical'][self.old], self.new)
+                  self.assertEqual(result['route']['assignments'][G], self.old)
+                  for gate, skill in assess(**routing())['route']['assignments'].items():
+                      self.assertEqual(result['route']['assignments'][gate], skill)
+              def test_external_skill_remains_discoverable(self):
+                  n, result = self.route()
+                  self.assertIn('external/visual', n['visible'])
+                  self.assertIn('external/visual', result['unprofiled_visible'])
+              def test_unreviewed_alias_holds_pinned_gate(self):
+                  n, result = self.route(dict(self.entry, review_ref=None))
+                  self.assertIn(self.old, n['holds'])
+                  self.assertIn(G, result['route']['blocked'])
+              def test_stale_alias_holds_pinned_gate(self):
+                  n, result = self.route(dict(self.entry, revision='b'*64))
+                  self.assertIn(self.old, n['holds'])
+                  self.assertIn(G, result['route']['blocked'])
+              def test_missing_runtime_holds_pinned_gate(self):
+                  _, result = self.route(observed=[x for x in ALL if x!='visual_runtime'])
+                  self.assertIn(G, result['route']['blocked'])
+              def test_missing_activation_plan_never_qualifies(self):
+                  self.assertIn('PLAN_MISSING:'+G, check_receipts({}, [], [], required={G:dict(required_skill=self.old, proof_kind='ui-observation')}))
+                  proof={G:dict(revision='r1', status='PASS', source='reviewer', ref='fixture-only', proof_kind='ui-observation')}
+                  self.assertEqual(completion('r1',[G],proof,['reviewer'],[])['status'],'BLOCKED')
+              def test_resume_drop_retains_hold(self):
+                  d=dict(catalog=copy.deepcopy(C),intents=[dict(I[0],required_skill=self.old)],mappings=copy.deepcopy(M))
+                  self.assertEqual(compile_case(previous=compile_case(d))['status'],'ROUTING_RECHECK_REQUIRED')
+              def test_conflicting_visible_alias_does_not_replace_pin(self):
+                  self.catalog.append(dict(C[0],revision='b'*64))
+                  n, result = self.route()
+                  self.assertIn(self.old, n['holds'])
+                  self.assertIn(G, result['route']['blocked'])
+          unittest.main(verbosity=2)
+          PY
