@@ -79,4 +79,34 @@ class Cognitive(unittest.TestCase):
         self.assertEqual(r['status'],'BLOCKED')
         self.assertNotEqual(r['cognitive']['control'],'STOP_READY_FOR_REVIEW')
 
+    def test_guarded_complete_real_compiler_binding(self):
+        import json, os
+        from pathlib import Path
+        import cognitive_guardian, unified_runtime
+        from strategy import compile_strategy, prompt
+        from test_dynamic_integration import CAPS, OWNER, routing
+        root=Path(os.environ['UNIFIED_CANDIDATE'])
+        scripts=root/'skills/aegis-entry/scripts'
+        self.assertEqual(Path(cognitive_guardian.__file__).parent,scripts)
+        self.assertEqual(Path(unified_runtime.__file__).parent,scripts)
+        entries=json.loads((root/'skills/aegis-entry/references/UNIFIED_REGISTRY.json').read_text())['entries']
+        skill='avengers-asamble/ux-accessibility-review'
+        entry=next(e for e in entries if e['id']==skill)
+        catalog=[dict(id=x['id'],revision='UNKNOWN',description=x['id']) for x in CAPS if x['id']!=skill]
+        catalog.append(dict(id=entry['physical_id'],revision=entry['revision'],description=entry['description']))
+        r=routing(visible=[x['id'] for x in catalog])
+        r.pop('caps')
+        r['unified']=dict(registry=[entry],catalog=catalog,proof_kinds={'ux_review':'synthetic-fixture'})
+        c=compile_strategy(OWNER,{},[],r,CAPS)
+        required={x['id'] for x in prompt(c,'accept')['acceptance_checklist']}|set(c['routing']['route']['assignments'])
+        observations={g:dict(revision='r1',status='PASS',source='reviewer',ref='output-'+g,proof_kind='synthetic-fixture',independent=True) for g in required}
+        e=dict(gate='ux_review',id=skill,physical_id=entry['physical_id'],revision=entry['revision'],task_revision='r1',attempt='a1',stage='LOADED',ref='load')
+        receipts={'ux_review':dict(attempt='a1',events=[e,dict(e,stage='APPLIED',ref='apply')],output=dict(e,ref='output-ux_review',proof_kind='synthetic-fixture'))}
+        def done(events,**kw):
+            return unified_runtime.guarded_complete(c,observations,['reviewer'],events=events,authorized=True,implementer='author',**kw)
+        self.assertEqual(done([])['status'],'BLOCKED')
+        self.assertEqual(done([],unified_receipts=receipts)['status'],'READY_FOR_REVIEW')
+        u=event(1,'UNCERTAIN',kind='write',effect='unresolved',obligation='ux_review')
+        self.assertEqual(done([u],unified_receipts=receipts)['status'],'BLOCKED')
+
 if __name__=='__main__': unittest.main(verbosity=2)

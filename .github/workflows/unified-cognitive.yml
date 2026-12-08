@@ -27,7 +27,7 @@ jobs:
         run: |
           set -euo pipefail
           set +e
-          PYTHONPATH=/tmp/old-unified/skills/aegis-entry/scripts python3 experimental/unified_foundation/test_cognitive_guardian.py > /tmp/acg-red.log 2>&1
+          PYTHONPATH=/tmp/old-unified/skills/aegis-entry/scripts python3 -P experimental/unified_foundation/test_cognitive_guardian.py > /tmp/acg-red.log 2>&1
           rc=$?
           set -e
           cat /tmp/acg-red.log
@@ -42,8 +42,8 @@ jobs:
       - name: GREEN Cognitive Guardian and retained unified integration
         run: |
           set -euo pipefail
-          PYTHONPATH=/tmp/aegis-unified/skills/aegis-entry/scripts python3 experimental/unified_foundation/test_cognitive_guardian.py
-          UNIFIED_CANDIDATE=/tmp/aegis-unified PYTHONPATH=/tmp/aegis-unified/skills/aegis-entry/scripts python3 experimental/unified_foundation/test_unified_integration.py
+          UNIFIED_CANDIDATE=/tmp/aegis-unified PYTHONPATH=/tmp/aegis-unified/skills/aegis-entry/scripts python3 -P experimental/unified_foundation/test_cognitive_guardian.py
+          UNIFIED_CANDIDATE=/tmp/aegis-unified PYTHONPATH=/tmp/aegis-unified/skills/aegis-entry/scripts python3 -P experimental/unified_foundation/test_unified_integration.py
       - name: All ACP candidate regressions
         working-directory: /tmp/aegis-unified/skills/aegis-entry/scripts
         run: python3 -m unittest discover -v -p 'test_*.py'
