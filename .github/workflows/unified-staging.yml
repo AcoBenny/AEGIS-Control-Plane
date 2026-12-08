@@ -45,14 +45,18 @@ jobs:
           set -euo pipefail
           python3 -m unittest discover -v -s skills/drp/qa
           python3 -m unittest discover -v -s skills/agent-router/tests
+          python3 skills/agent-benchmark/scripts/benchmark.py validate --plugin-root .
           python3 -m unittest discover -v -s skills/agent-benchmark/tests
           python3 -m unittest discover -v -s skills/bidirectional-answer-inference/tests
-          python3 skills/agent-benchmark/scripts/benchmark.py validate --plugin-root .
           python3 skills/agent-benchmark/scripts/benchmark.py selftest --plugin-root .
           python3 skills/context-expansion-reasoning/scripts/context_expansion_gate.py selftest
           python3 skills/context-expansion-reasoning/scripts/semantic_field_alignment.py selftest
           python3 skills/context-expansion-reasoning/scripts/terminology_authority_gate.py selftest
           python3 skills/bidirectional-answer-inference/scripts/bidirectional_gate.py selftest
+          python3 skills/anre-source-audit/scripts/source_scope_gate.py selftest
+      - name: Precision Lab version-aware package preflight
+        working-directory: /tmp/aegis-unified
+        run: /usr/bin/python3 qa/precision_preflight.py
       - name: Record staging identity
         if: always()
         run: |

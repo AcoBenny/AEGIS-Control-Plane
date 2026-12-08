@@ -9,6 +9,18 @@ def normalize(visible, dynamic, unified):
     d=copy.deepcopy(dynamic)
     if d is not None:
         d['catalog']=normalized['catalog']
+        # A physical pin may resolve only to that observed copy. If the host
+        # selected another copy or the alias is unreviewed, keep the exact pin
+        # unresolved; the existing DCR then blocks the obligation.
+        inverse={p:c for c,p in normalized['physical'].items()}
+        for intent in d['intents']:
+            pin=intent.get('required_skill')
+            if pin in inverse and pin!=inverse[pin]:
+                intent['required_skill']=inverse[pin]
+                intent['_physical_pin']=pin
+        # Keep the original requested physical identity in the frozen binding;
+        # DCR accepts only its established schema.
+        normalized['physical_pins']={i['gate']:i.pop('_physical_pin') for i in d['intents'] if '_physical_pin' in i}
     return normalized,d
 
 def bind(result, normalized, registry):
@@ -19,7 +31,7 @@ def bind(result, normalized, registry):
         if skill in entries and physical and physical!=skill:
             bindings[gate]={'id':skill,'physical_id':physical,'revision':entries[skill]['revision']}
     result['unified_routing']={'bindings':bindings,'holds':normalized['holds'],
-        'physical':normalized['physical'],'assurance':'CALLER_REVIEWED_METADATA_ONLY'}
+        'physical':normalized['physical'],'physical_pins':normalized.get('physical_pins',{}),'assurance':'CALLER_REVIEWED_METADATA_ONLY'}
     if 'dynamic' in result:
         result['dynamic']['unified_bindings']=copy.deepcopy(bindings)
     return result
@@ -47,6 +59,8 @@ def receipt_gaps(revision,required,observations,kinds,independent,dynamic,unifie
         out=row.get('output',{})
         if out.get('ref')!=observations.get(gate,{}).get('ref'):
             return ['UNIFIED_OUTPUT_MISMATCH:'+gate]
+        if gate in independent and out.get('reviewer')!=observations.get(gate,{}).get('source'):
+            return ['UNIFIED_REVIEWER_MISMATCH:'+gate]
         outputs.append(out)
     frozen={g:dict(required_skill=p['id'],proof_kind=p['proof_kind'],independent=p['independent']) for g,p in plan.items()}
     return check_receipts(plan,events,outputs,required=frozen)

@@ -54,6 +54,18 @@ class Unified(unittest.TestCase):
         self.assertEqual(run(unified_routing=u,unified_receipts={G:row})['status'],'READY_FOR_REVIEW')
         row['events'][1]['physical_id']='wrong/skill'
         self.assertEqual(run(unified_routing=u,unified_receipts={G:row})['status'],'BLOCKED')
+    def test_physical_pin_resolves_exact_copy(self):
+        r=self.route();r['dynamic']['intents'][0]['required_skill']=self.new
+        a=assess(**r)
+        self.assertEqual(a['route']['assignments'][G],self.old)
+        self.assertEqual(a['unified_routing']['physical_pins'][G],self.new)
+        self.assertEqual(a['unified_routing']['bindings'][G]['physical_id'],self.new)
+    def test_physical_pin_not_silently_substituted(self):
+        r=self.route();r['dynamic']['intents'][0]['required_skill']=self.new
+        self.catalog.append(copy.deepcopy(C[0]))
+        r['visible']=[c['id'] for c in self.catalog]
+        a=assess(**r)
+        self.assertIn(G,a['route']['blocked'])
     def test_registry_preserves_all_bodies(self):
         root=Path(os.environ['UNIFIED_CANDIDATE'])
         r=json.loads((root/'skills/aegis-entry/references/UNIFIED_REGISTRY.json').read_text())
