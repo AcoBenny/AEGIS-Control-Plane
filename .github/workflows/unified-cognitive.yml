@@ -33,3 +33,42 @@ jobs:
           cat /tmp/acg-red.log
           test "$rc" -ne 0
           grep -F "No module named 'cognitive_guardian'" /tmp/acg-red.log
+      - name: Assemble cognitive candidate and ephemeral archive
+        run: |
+          python3 experimental/unified_foundation/build_cognitive_candidate.py --repo . --out /tmp/aegis-unified --archive /tmp/aegis-unified.zip
+          python3 experimental/unified_foundation/build_cognitive_candidate.py --repo . --out /tmp/aegis-unified-repeat --archive /tmp/aegis-unified-repeat.zip
+          cmp /tmp/aegis-unified.zip /tmp/aegis-unified-repeat.zip
+          sha256sum /tmp/aegis-unified.zip
+      - name: GREEN Cognitive Guardian and retained unified integration
+        run: |
+          set -euo pipefail
+          PYTHONPATH=/tmp/aegis-unified/skills/aegis-entry/scripts python3 experimental/unified_foundation/test_cognitive_guardian.py
+          UNIFIED_CANDIDATE=/tmp/aegis-unified PYTHONPATH=/tmp/aegis-unified/skills/aegis-entry/scripts python3 experimental/unified_foundation/test_unified_integration.py
+      - name: All ACP candidate regressions
+        working-directory: /tmp/aegis-unified/skills/aegis-entry/scripts
+        run: python3 -m unittest discover -v -p 'test_*.py'
+      - name: DRP and Avengers candidate regressions
+        working-directory: /tmp/aegis-unified
+        run: |
+          set -euo pipefail
+          python3 -m unittest discover -v -s skills/drp/qa
+          python3 -m unittest discover -v -s skills/agent-router/tests
+          python3 skills/agent-benchmark/scripts/benchmark.py validate --plugin-root .
+          python3 -m unittest discover -v -s skills/agent-benchmark/tests
+          python3 -m unittest discover -v -s skills/bidirectional-answer-inference/tests
+          python3 skills/agent-benchmark/scripts/benchmark.py selftest --plugin-root .
+          python3 skills/context-expansion-reasoning/scripts/context_expansion_gate.py selftest
+          python3 skills/context-expansion-reasoning/scripts/semantic_field_alignment.py selftest
+          python3 skills/context-expansion-reasoning/scripts/terminology_authority_gate.py selftest
+          python3 skills/bidirectional-answer-inference/scripts/bidirectional_gate.py selftest
+          python3 skills/anre-source-audit/scripts/source_scope_gate.py selftest
+      - name: Precision Lab version-aware package preflight
+        working-directory: /tmp/aegis-unified
+        run: /usr/bin/python3 qa/precision_preflight.py
+      - name: Record staging identity
+        if: always()
+        run: |
+          if test -f /tmp/aegis-unified/skills/aegis-entry/references/UNIFIED_REGISTRY.json; then
+            sha256sum /tmp/aegis-unified/skills/aegis-entry/references/UNIFIED_REGISTRY.json
+            find /tmp/aegis-unified/skills -name SKILL.md | wc -l
+          fi
