@@ -1,0 +1,35 @@
+name: Unified B03-B05 cognitive qualification
+on:
+  push:
+    branches: [feat/aegis-unified-foundation]
+    paths: [.github/workflows/unified-cognitive.yml]
+permissions:
+  contents: read
+concurrency:
+  group: unified-b03-b05
+  cancel-in-progress: true
+jobs:
+  qualification:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Check protected baseline and stage existing foundation
+        run: |
+          set -euo pipefail
+          git diff --exit-code 8e986aa67cf31b460d774eef364c3aae400fb945 HEAD -- skills/aegis-entry plugin.json .codex-plugin/plugin.json
+          git diff --exit-code 7f8723045644990c748a7b1ec9af8af159c1d750 HEAD -- experimental/unified_sources
+          python3 experimental/unified_foundation/build_public_candidate.py --repo . --out /tmp/old-unified
+      - name: RED against B00-B02 (missing ACG capability)
+        run: |
+          set -euo pipefail
+          set +e
+          PYTHONPATH=/tmp/old-unified/skills/aegis-entry/scripts python3 experimental/unified_foundation/test_cognitive_guardian.py > /tmp/acg-red.log 2>&1
+          rc=$?
+          set -e
+          cat /tmp/acg-red.log
+          test "$rc" -ne 0
+          grep -F "No module named 'cognitive_guardian'" /tmp/acg-red.log
