@@ -33,7 +33,7 @@ jobs:
           grep -F "unexpected keyword argument 'unified'" /tmp/red.log
       - name: Assemble candidate
         run: python3 experimental/unified_foundation/build_public_candidate.py --repo . --out /tmp/aegis-unified
-      - name: GREEN on actual candidate integration
+      - name: GREEN on actual candidate integration and frozen acceptance
         run: |
           UNIFIED_CANDIDATE=/tmp/aegis-unified PYTHONPATH=/tmp/aegis-unified/skills/aegis-entry/scripts python3 experimental/unified_foundation/test_unified_integration.py
       - name: All ACP candidate regressions

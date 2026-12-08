@@ -66,6 +66,43 @@ class Unified(unittest.TestCase):
         r['visible']=[c['id'] for c in self.catalog]
         a=assess(**r)
         self.assertIn(G,a['route']['blocked'])
+    def test_actual_registry_alias_coverage(self):
+        from routing_integrity import canonical_catalog
+        root=Path(os.environ['UNIFIED_CANDIDATE'])
+        r=json.loads((root/'skills/aegis-entry/references/UNIFIED_REGISTRY.json').read_text())
+        rows=r['entries']; catalog=[dict(id=e['physical_id'],revision=e['revision'],description=e['description']) for e in rows]
+        result=canonical_catalog(rows,catalog,[c['id'] for c in catalog])
+        reviewed={e['id'] for e in rows if e['review_ref']}
+        self.assertEqual(len(reviewed),32)
+        self.assertEqual(set(result['visible']),reviewed)
+        self.assertEqual(set(result['holds']),{'aegis-control-plane/aegis-entry'})
+        internal_profiles=set(r['static_profiles'])&{e['id'] for e in rows}
+        self.assertTrue(internal_profiles<=reviewed)
+        self.assertTrue(internal_profiles<=set(result['physical']))
+    def test_frozen_static_alias_acceptance_requires_receipts(self):
+        from unified_runtime import complete_frozen
+        root=Path(os.environ['UNIFIED_CANDIDATE'])
+        rows=json.loads((root/'skills/aegis-entry/references/UNIFIED_REGISTRY.json').read_text())['entries']
+        skill='avengers-asamble/ux-accessibility-review'; entry=next(e for e in rows if e['id']==skill)
+        catalog=[dict(id=x['id'],revision='UNKNOWN',description=x['id']) for x in CAPS if x['id']!=skill]
+        catalog.append(dict(id=entry['physical_id'],revision=entry['revision'],description=entry['description']))
+        r=routing(visible=[c['id'] for c in catalog]);r['unified']=dict(registry=[entry],catalog=catalog,proof_kinds={'ux_review':'synthetic-fixture'})
+        c=self.compile(r);u=c['routing']['unified_routing']
+        self.assertEqual(c['status'],'READY_GUIDED')
+        self.assertEqual(u['bindings']['ux_review']['physical_id'],entry['physical_id'])
+        required={x['id'] for x in prompt(c,'accept')['acceptance_checklist']}|set(c['routing']['route']['assignments'])
+        observations={g:dict(revision='r1',status='PASS',source='reviewer',ref='output-'+g,proof_kind='synthetic-fixture',independent=True) for g in required}
+        self.assertEqual(complete_frozen(c,observations,['reviewer'],implementer='author')['status'],'BLOCKED')
+        e=dict(gate='ux_review',id=skill,physical_id=entry['physical_id'],revision=entry['revision'],task_revision='r1',attempt='a1',stage='LOADED',ref='load')
+        receipts={'ux_review':dict(attempt='a1',events=[e,dict(e,stage='APPLIED',ref='apply')],output=dict(e,ref='output-ux_review',proof_kind='synthetic-fixture'))}
+        self.assertEqual(complete_frozen(c,observations,['reviewer'],implementer='author',unified_receipts=receipts)['status'],'READY_FOR_REVIEW')
+        del observations['ux_review']
+        self.assertEqual(complete_frozen(c,observations,['reviewer'],implementer='author',unified_receipts=receipts)['status'],'BLOCKED')
+    def test_resume_rejects_physical_pin_downgrade(self):
+        r=self.route();r['dynamic']['intents'][0]['required_skill']=self.new
+        a=self.compile(r)
+        r['dynamic']['intents'][0]['required_skill']=self.old
+        self.assertEqual(self.compile(r,previous=a)['status'],'ROUTING_RECHECK_REQUIRED')
     def test_registry_preserves_all_bodies(self):
         root=Path(os.environ['UNIFIED_CANDIDATE'])
         r=json.loads((root/'skills/aegis-entry/references/UNIFIED_REGISTRY.json').read_text())
