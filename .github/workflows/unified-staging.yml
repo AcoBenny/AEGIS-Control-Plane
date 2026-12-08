@@ -1,0 +1,62 @@
+name: Unified B00-B02 staging
+on:
+  push:
+    branches: [feat/aegis-unified-foundation]
+    paths: [.github/workflows/unified-staging.yml]
+permissions:
+  contents: read
+concurrency:
+  group: unified-b00-b02
+  cancel-in-progress: true
+jobs:
+  staging:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Validate protected baseline
+        run: |
+          git diff --exit-code 8e986aa67cf31b460d774eef364c3aae400fb945 HEAD -- skills/aegis-entry plugin.json .codex-plugin/plugin.json
+          python3 --version
+      - name: RED against existing unmodified discovery
+        run: |
+          set -euo pipefail
+          set +e
+          PYTHONPATH=skills/aegis-entry/scripts python3 experimental/unified_foundation/test_unified_integration.py Unified.test_real_discovery_wires_canonical_alias > /tmp/red.log 2>&1
+          rc=$?
+          set -e
+          cat /tmp/red.log
+          test "$rc" -ne 0
+          grep -F "unexpected keyword argument 'unified'" /tmp/red.log
+      - name: Assemble candidate
+        run: python3 experimental/unified_foundation/build_public_candidate.py --repo . --out /tmp/aegis-unified
+      - name: GREEN on actual candidate integration
+        run: |
+          UNIFIED_CANDIDATE=/tmp/aegis-unified PYTHONPATH=/tmp/aegis-unified/skills/aegis-entry/scripts python3 experimental/unified_foundation/test_unified_integration.py
+      - name: All ACP candidate regressions
+        working-directory: /tmp/aegis-unified/skills/aegis-entry/scripts
+        run: python3 -m unittest discover -v -p 'test_*.py'
+      - name: DRP and Avengers candidate regressions
+        working-directory: /tmp/aegis-unified
+        run: |
+          set -euo pipefail
+          python3 -m unittest discover -v -s skills/drp/qa
+          python3 -m unittest discover -v -s skills/agent-router/tests
+          python3 -m unittest discover -v -s skills/agent-benchmark/tests
+          python3 -m unittest discover -v -s skills/bidirectional-answer-inference/tests
+          python3 skills/agent-benchmark/scripts/benchmark.py validate --plugin-root .
+          python3 skills/agent-benchmark/scripts/benchmark.py selftest --plugin-root .
+          python3 skills/context-expansion-reasoning/scripts/context_expansion_gate.py selftest
+          python3 skills/context-expansion-reasoning/scripts/semantic_field_alignment.py selftest
+          python3 skills/context-expansion-reasoning/scripts/terminology_authority_gate.py selftest
+          python3 skills/bidirectional-answer-inference/scripts/bidirectional_gate.py selftest
+      - name: Record staging identity
+        if: always()
+        run: |
+          if test -f /tmp/aegis-unified/skills/aegis-entry/references/UNIFIED_REGISTRY.json; then
+            sha256sum /tmp/aegis-unified/skills/aegis-entry/references/UNIFIED_REGISTRY.json
+            find /tmp/aegis-unified/skills -name SKILL.md | wc -l
+          fi
