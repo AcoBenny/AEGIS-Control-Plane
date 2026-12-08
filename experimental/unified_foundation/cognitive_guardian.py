@@ -19,11 +19,11 @@ def validate(contract,events):
     gates={x['id'] for x in p.get('acceptance_checklist',[])}|{x['id'] for x in p.get('route_evidence_checklist',[])}
     if not isinstance(events,list) or len(events)>MAX_EVENTS:
         raise ValueError('bounded full trace required')
-    refs=set(); deltas=set(); uncertain=set()
+    refs=set(); deltas=set(); uncertain={}
     for i,e in enumerate(events,1):
         if not isinstance(e,dict) or set(e)!=FIELDS or type(e['seq']) is not int or e['seq']!=i or e['obligation'] not in gates:
             raise ValueError('trace identity or obligation')
-        if not all(token(e[k]) for k in ('strategy','ref')) or e['ref'] in refs or e['kind'] not in KINDS or e['outcome'] not in OUTCOMES or e['cause'] not in CAUSES:
+        if not all(token(e[k]) for k in ('strategy','ref')) or (e['ref'] in refs or e['ref'] in deltas) or e['kind'] not in KINDS or e['outcome'] not in OUTCOMES or e['cause'] not in CAUSES:
             raise ValueError('invalid or duplicate observation')
         refs.add(e['ref'])
         parents=e['parents']
@@ -37,10 +37,10 @@ def validate(contract,events):
         if e['outcome']=='PENDING' and e['kind']!='poll': raise ValueError('pending observation must be polling')
         if e['outcome']=='UNCERTAIN':
             if e['kind']!='write' or not token(e['effect']) or e['effect'] in uncertain: raise ValueError('uncertain write identity')
-            uncertain.add(e['effect'])
+            uncertain[e['effect']]=e['obligation']
         elif e['outcome']=='RECONCILED':
-            if e['kind']!='verify' or e['effect'] not in uncertain: raise ValueError('unmatched reconciliation')
-            uncertain.remove(e['effect'])
+            if e['kind']!='verify' or uncertain.get(e['effect'])!=e['obligation']: raise ValueError('unmatched reconciliation')
+            del uncertain[e['effect']]
         elif e['kind']=='write' and (not token(e['effect']) or e['effect'] in uncertain):
             raise ValueError('write without identity or replay of uncertain effect')
     return p,uncertain
@@ -80,8 +80,9 @@ def assess(contract,events,*,authorized=False,previous=None,completion_requested
         last=max((i for i,e in enumerate(rows) if e['outcome'] in ('PROGRESS','RECONCILED')),default=-1)
         tail=rows[last+1:]
         fails=[e for e in tail if e['outcome'] in ('FAILED','NO_DELTA')]
-        if len(fails)>=2 and fails[-1]['strategy']==fails[-2]['strategy']:
-            return result('PIVOT_OR_HOLD','Two unchanged failed attempts; inspect cause and use existing ARA/ACE/PPE recovery.',obligation=gate,refs=[e['ref'] for e in fails[-2:]])
+        same=[e for e in fails if fails and e['strategy']==fails[-1]['strategy']]
+        if len(same)>=2:
+            return result('PIVOT_OR_HOLD','Two unchanged failed attempts; inspect cause and use existing ARA/ACE/PPE recovery.',obligation=gate,refs=[e['ref'] for e in same[-2:]])
         if len(fails)>=4:
             ids=[e['strategy'] for e in fails[-4:]]
             if ids[0]==ids[2] and ids[1]==ids[3]:
@@ -130,13 +131,20 @@ def draft_evolution(contract,*,scope,problem,metric,slot,change,run,receipt,depe
     from aee_observer import observation_record
     if reviewed is not True or evidence_mode!='REAL' or scope.get('project')!=contract['locked']['project'] or scope.get('version')!=contract['locked']['revision']:
         raise ValueError('real reviewed matching scope required')
-    prompt(contract,'accept')
+    acceptance=prompt(contract,'accept')
+    frozen={x['id'] for x in acceptance.get('acceptance_checklist',[])}|{x['id'] for x in acceptance.get('route_evidence_checklist',[])}
+    if acceptance.get('status')!='READY_GUIDED' or not frozen or set(plan.get('requirements',[]))!=frozen or plan.get('baseline_hash')!=digest(prompt(contract,scope['phase'])):
+        raise ValueError('comparison must preserve exact compiled prompt and all frozen obligations')
     if plan.get('owner_lock')!=contract['owner_lock'] or plan.get('candidate_hash')!=change:
         raise ValueError('paired comparison not bound to candidate and owner')
     comparison=evaluate(plan,runs)
     if comparison['status']!='READY_FOR_OWNER_REVIEW':
         return dict(status='HOLD',comparison=comparison,persisted=False)
-    if not any(r.get('arm')=='candidate' and digest(r)==run and digest(r.get('run_receipt'))==receipt for r in runs):
+    matched=next((r for r in runs if r.get('arm')=='candidate' and digest(r)==run and digest(r.get('run_receipt'))==receipt),None)
+    if matched is None:
         raise ValueError('observation must reference inspected candidate run metadata')
+    baseline=next(r for r in runs if r['case']==matched['case'] and r['arm']=='baseline')
+    if metric not in ('completion','repeats','owner_interventions','actions') or not (matched['metrics'][metric]>baseline['metrics'][metric] if metric=='completion' else matched['metrics'][metric]<baseline['metrics'][metric]):
+        return dict(status='HOLD',comparison=comparison,persisted=False,reason='No gain for selected metric in referenced pair')
     r=observation_record(scope,problem=problem,metric=metric,slot=slot,change=change,run=run,receipt=receipt,dependencies=dependencies)
     return dict(status='DRAFT_UNTRUSTED',record=r,comparison=comparison,persisted=False)

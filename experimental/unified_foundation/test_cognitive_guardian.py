@@ -109,4 +109,48 @@ class Cognitive(unittest.TestCase):
         u=event(1,'UNCERTAIN',kind='write',effect='unresolved',obligation='ux_review')
         self.assertEqual(done([u],unified_receipts=receipts)['status'],'BLOCKED')
 
+    def test_receipt_reuses_prior_delta(self):
+        e=[event(1,'PROGRESS',delta='artifact'),event(2,ref='artifact')]
+        self.assertEqual(self.check(e)['control'],'HOLD_INVALID_TRACE')
+    def test_interleaved_repeat(self):
+        self.assertEqual(self.check([event(1),event(2,strategy='s2'),event(3)])['control'],'PIVOT_OR_HOLD')
+    def test_wrong_gate_reconciliation(self):
+        from strategy import prompt
+        other=next(x['id'] for x in prompt(self.contract,'accept')['acceptance_checklist'])
+        e=[event(1,'UNCERTAIN',kind='write',effect='effect'),event(2,'RECONCILED',kind='verify',effect='effect',obligation=other)]
+        self.assertEqual(self.check(e)['control'],'HOLD_INVALID_TRACE')
+    def evolution_fixture(self):
+        from strategy import prompt
+        from test_ppe_apm import fixture
+        p,r=fixture()
+        ap=prompt(self.contract,'accept')
+        required=sorted({x['id'] for x in ap['acceptance_checklist']}|{x['id'] for x in ap['route_evidence_checklist']})
+        p.update(owner_lock=self.contract['owner_lock'],baseline_hash=digest(prompt(self.contract,'correct')),requirements=required)
+        p['plan_id']=digest({k:v for k,v in p.items() if k!='plan_id'})
+        for row in r:
+            row.update(plan_id=p['plan_id'],owner_lock=p['owner_lock'],prompt_hash=p[row['arm']+'_hash'])
+            row['requirements']={g:dict(status='PASS',ref=row['run_receipt']+'/'+g) for g in required}
+        rr=r[1]
+        return dict(scope=dict(project=self.contract['locked']['project'],version=self.contract['locked']['revision'],task_class='engineering',phase='correct'),problem='repeat',metric='repeats',slot='control',change=p['candidate_hash'],run=digest(rr),receipt=digest(rr['run_receipt']),dependencies=['a'*64],plan=p,runs=r,reviewed=True,evidence_mode='REAL')
+    def test_evolution_draft_metadata_only(self):
+        from cognitive_guardian import draft_evolution
+        # Synthetic rows exercise the declared-REAL metadata path only.
+        a=draft_evolution(self.contract,**self.evolution_fixture())
+        self.assertEqual(a['status'],'DRAFT_UNTRUSTED')
+        self.assertEqual(a['record']['kind'],'evolution')
+        self.assertFalse(a['persisted'])
+    def test_evolution_synthetic_and_missing_gate_blocked(self):
+        from cognitive_guardian import draft_evolution
+        args=self.evolution_fixture()
+        with self.assertRaises(ValueError):draft_evolution(self.contract,**dict(args,evidence_mode='SYNTHETIC'))
+        args['plan']['requirements'].pop()
+        with self.assertRaises(ValueError):draft_evolution(self.contract,**args)
+    def test_evolution_wrong_metric_holds(self):
+        from cognitive_guardian import draft_evolution
+        self.assertEqual(draft_evolution(self.contract,**dict(self.evolution_fixture(),metric='actions'))['status'],'HOLD')
+    def test_evolution_incomplete_comparison_holds(self):
+        from cognitive_guardian import draft_evolution
+        args=self.evolution_fixture();args['runs'].pop()
+        self.assertEqual(draft_evolution(self.contract,**args)['status'],'HOLD')
+
 if __name__=='__main__': unittest.main(verbosity=2)

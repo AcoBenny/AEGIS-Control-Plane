@@ -39,7 +39,7 @@ jobs:
           python3 experimental/unified_foundation/build_cognitive_candidate.py --repo . --out /tmp/aegis-unified-repeat --archive /tmp/aegis-unified-repeat.zip
           cmp /tmp/aegis-unified.zip /tmp/aegis-unified-repeat.zip
           sha256sum /tmp/aegis-unified.zip
-      - name: GREEN Cognitive Guardian and retained unified integration
+      - name: GREEN Cognitive Guardian, learning guards and retained unified integration
         run: |
           set -euo pipefail
           UNIFIED_CANDIDATE=/tmp/aegis-unified PYTHONPATH=/tmp/aegis-unified/skills/aegis-entry/scripts python3 -P experimental/unified_foundation/test_cognitive_guardian.py
