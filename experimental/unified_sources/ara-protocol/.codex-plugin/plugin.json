@@ -1,0 +1,24 @@
+{
+  "interface": {
+    "capabilities": [
+      "Interactive"
+    ],
+    "category": "Productivity",
+    "defaultPrompt": [
+      "ARA: mobilize all relevant available resources for this task.",
+      "GFR + ARA: execute autonomously using the best authorized resources."
+    ],
+    "developerName": "AcoBenny",
+    "displayName": "ARA · All Resources Assembled",
+    "longDescription": "Discover current tools, plugins, skills, agents, repositories, API routers and prior work; use the smallest qualified resource set, verify actual execution, and respect costs and permissions.",
+    "shortDescription": "Mobilize useful resources"
+  },
+  "name": "ara-protocol",
+  "version": "1.0.2",
+  "description": "All Resources Assembled: dynamic, evidence-gated, budget-aware coordination of available resources across tasks and projects.",
+  "author": {
+    "name": "AcoBenny"
+  },
+  "keywords": [],
+  "skills": "./skills"
+}

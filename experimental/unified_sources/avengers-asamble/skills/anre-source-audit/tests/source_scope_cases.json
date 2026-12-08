@@ -1,0 +1,152 @@
+{
+  "cases": [
+    {
+      "case_id": "NOR032_WRONG_GENERIC_I7_FAIL",
+      "question_object": "electric_service_column_horizontal_straight",
+      "source_object": "generic_electrical_conduit_pulling_run",
+      "question_rule": "junction_box_spacing_branch_column",
+      "source_rule": "pulling_box_spacing_conduit",
+      "grade": "I",
+      "source_grades": [
+        "I",
+        "II"
+      ],
+      "question_conditions": [
+        "horizontal",
+        "straight"
+      ],
+      "source_required_conditions": [
+        "straight"
+      ],
+      "source_locator": "I7 5.2.12.3.10",
+      "source_edition": "I7-2011 2023 consolidation",
+      "source_id": "I7",
+      "source_edition_verified": true,
+      "exam_edition_verified": true,
+      "expected_status": "BLOCKED_SOURCE_SCOPE",
+      "expected_reasons": [
+        "DIFFERENT_PHYSICAL_OBJECT",
+        "DIFFERENT_RULE_TYPE"
+      ]
+    },
+    {
+      "case_id": "NOR032_SPECIFIC_PE155_RESEARCH_PASS_NOT_APPROVAL",
+      "question_object": "electric_service_column_horizontal_straight",
+      "source_object": "electric_service_column_horizontal_straight",
+      "question_rule": "junction_box_spacing_branch_column",
+      "source_rule": "junction_box_spacing_branch_column",
+      "grade": "I",
+      "source_grades": [
+        "I",
+        "II"
+      ],
+      "question_conditions": [
+        "horizontal",
+        "straight"
+      ],
+      "source_required_conditions": [
+        "horizontal",
+        "straight"
+      ],
+      "source_locator": "PE155/1992 3.2.10",
+      "source_edition": "PE155/1992",
+      "source_id": "PE155",
+      "source_edition_verified": true,
+      "exam_edition_verified": true,
+      "expected_status": "SCOPE_PREFLIGHT_PASS_NOT_ANSWER_APPROVAL"
+    },
+    {
+      "case_id": "NOR027_WRONG_GRADE_PE102_FAIL",
+      "question_object": "screw_fuse_supply_contact",
+      "source_object": "screw_fuse_supply_contact",
+      "question_rule": "supply_terminal_placement",
+      "source_rule": "supply_terminal_placement",
+      "grade": "I",
+      "source_grades": [
+        "II",
+        "III",
+        "IV"
+      ],
+      "source_locator": "PE102/1986 4.6.3",
+      "source_edition": "PE102 republished 1993",
+      "source_id": "PE102",
+      "source_edition_verified": true,
+      "exam_edition_verified": true,
+      "expected_status": "BLOCKED_SOURCE_SCOPE",
+      "expected_reasons": [
+        "GRADE_NOT_IN_APPLICABLE_BIBLIOGRAPHY"
+      ]
+    },
+    {
+      "case_id": "NOR027_UNPROVEN_CONTACT_TERMINOLOGY_FAIL",
+      "question_object": "screw_fuse_supply_contact",
+      "source_object": "screw_fuse_supply_contact",
+      "question_rule": "supply_terminal_placement",
+      "source_rule": "supply_terminal_placement",
+      "grade": "I",
+      "source_grades": [
+        "I",
+        "II"
+      ],
+      "source_locator": "I7 5.3.4.3.1.2",
+      "source_edition": "I7 2011 consolidated 2023",
+      "source_id": "I7",
+      "source_edition_verified": true,
+      "exam_edition_verified": true,
+      "technical_equivalence_claimed": true,
+      "expected_status": "BLOCKED_SOURCE_SCOPE",
+      "expected_reasons": [
+        "TERMINOLOGY_EQUIVALENCE_UNPROVEN"
+      ]
+    },
+    {
+      "case_id": "NOR029_MISSING_EXCEPTION_CONTEXT_FAIL",
+      "question_object": "dwelling_distribution_panel",
+      "source_object": "dwelling_distribution_panel",
+      "question_rule": "max_panel_top_height",
+      "source_rule": "max_panel_top_height",
+      "grade": "I",
+      "source_grades": [
+        "I",
+        "II"
+      ],
+      "question_conditions": [
+        "dwelling"
+      ],
+      "source_required_conditions": [
+        "dwelling",
+        "unique_maximum_requested"
+      ],
+      "source_locator": "I7 5.3.3.21",
+      "source_edition": "I7 2011 consolidated 2023",
+      "source_id": "I7",
+      "source_edition_verified": true,
+      "exam_edition_verified": true,
+      "expected_status": "BLOCKED_SOURCE_SCOPE",
+      "expected_reasons": [
+        "SOURCE_CONDITIONS_NOT_IN_STEM:unique_maximum_requested"
+      ]
+    },
+    {
+      "case_id": "UNKNOWN_EDITION_FAIL",
+      "question_object": "electric_service_column_horizontal_straight",
+      "source_object": "electric_service_column_horizontal_straight",
+      "question_rule": "junction_box_spacing_branch_column",
+      "source_rule": "junction_box_spacing_branch_column",
+      "grade": "I",
+      "source_grades": [
+        "I"
+      ],
+      "source_locator": "PE155/1992 3.2.10",
+      "source_edition": "PE155/1992",
+      "source_id": "PE155",
+      "source_edition_verified": false,
+      "exam_edition_verified": false,
+      "expected_status": "BLOCKED_SOURCE_SCOPE",
+      "expected_reasons": [
+        "SOURCE_EDITION_UNVERIFIED",
+        "EXAM_EDITION_UNVERIFIED"
+      ]
+    }
+  ]
+}

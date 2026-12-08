@@ -1,0 +1,10 @@
+{
+  "remaining": 2,
+  "allow_explore": true,
+  "attempted": [],
+  "frontier": [
+    {"id":"Q1","concept":"C-cache","scope":"hypothetical-local-runtime-v1","question":"Q-memory-mechanism","need":"primary-explanation","query":"kv cache memory mechanism technical documentation","lane":"GAP","essential":true,"impact":2,"novelty":1,"cost":1,"basis":"HYPOTHESIS","basis_ref":"illustrative user goal (not live evidence)","strategy":"primary-docs"},
+    {"id":"Q2","concept":"C-state","scope":"hypothetical-local-runtime-v1","question":"Q-alternative-state","need":"alternative-architecture","query":"bounded state recurrent language model memory","lane":"EXPLORE","essential":false,"impact":1,"novelty":2,"cost":1,"basis":"HYPOTHESIS","basis_ref":"illustrative alternative (not live evidence)","strategy":"paper-search"}
+  ],
+  "convergence":{"required_open":["Q1"],"rounds":[],"discovery_pending":true,"viable_frontier":true,"retrieval_available":true,"remaining":2}
+}

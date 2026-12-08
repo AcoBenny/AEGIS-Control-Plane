@@ -1,0 +1,8 @@
+{
+  "sources": [
+    {"id":"S1","locator":"supplied:example-document#section-2","origin":"document-A","access":"INSPECTED"}
+  ],
+  "claims": [
+    {"id":"C1","claim":"The example document specifies a bounded retry policy.","scope":"Illustrative supplied document, section 2","status":"VERIFIED","support":["S1"],"counterevidence":[],"independent_corroboration":false,"unresolved_conflict":false,"limitation":"Illustrative metadata only; not a factual research receipt."}
+  ]
+}

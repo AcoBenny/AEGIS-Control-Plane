@@ -1,0 +1,30 @@
+{
+  "interface": {
+    "displayName": "DRP Super Research",
+    "shortDescription": "Evidence-gated deep research",
+    "longDescription": "An independent research methodology for discovery, technical investigation, source validation, competing hypotheses, and evidence-driven synthesis. Integrates resource economy, bounded autonomous progress, quality gates and reproducible handoff. No external connector or paid service is required by the package; live lookup depends on the host's available retrieval tools.",
+    "developerName": "AcoBenny",
+    "category": "Education & Research",
+    "capabilities": [
+      "Interactive"
+    ],
+    "defaultPrompt": "DRP: Investigate the topic using the smallest sufficient set of authorized resources, verify primary evidence, compare alternatives, and return a concise cited conclusion with limitations."
+  },
+  "name": "drp-super-research",
+  "version": "0.2.0",
+  "description": "Self-contained, evidence-gated research protocol with adaptive depth, technical source verification, recursive synthesis and incremental checkpoints. Uses authorized host retrieval when available; no required third-party plugin or API.",
+  "author": {
+    "name": "AcoBenny"
+  },
+  "keywords": [
+    "research",
+    "DRP",
+    "evidence",
+    "technical research",
+    "synthesis",
+    "provenance",
+    "ARD",
+    "adaptive recursive discovery"
+  ],
+  "skills": "./skills"
+}

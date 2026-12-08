@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "avengers-asamble",
+  "version": "0.4.9",
+  "description": "Reusable agent orchestration, contextual evidence and QA with optional Avengers Precision Lab v0.1.0 specialist routing for YahveWatcher, YahVeon OS and ANRE Trainer.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Avengers Asamble",
+        "shortDescription": "Agent orchestration and QA",
+        "longDescription": "25 bundled skills and 40 core role definitions plus optional routing to three separately installed Avengers Precision Lab v0.1 specialist workflows for requirements, official documentation and editable diagrams. No independent agent invocation, source certification or real-runtime QA without evidence.",
+        "category": "Developer Tools",
+        "capabilities": [],
+        "defaultPrompt": [
+          "Avengers Asamble: route this task to the right specialists and enforce independent QA.",
+          "Audit this GitHub skill or agent; recommend safe adoption or rejection.",
+          "Use the YahveWatcher, YahVeon OS or ANRE playbook to create a verified implementation plan."
+        ]
+      }
+    }
+  }
+}

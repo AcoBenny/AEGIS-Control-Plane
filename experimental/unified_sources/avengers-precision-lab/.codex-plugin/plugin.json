@@ -1,0 +1,32 @@
+{
+  "interface": {
+    "capabilities": [
+      "Interactive"
+    ],
+    "category": "Productivity",
+    "defaultPrompt": [
+      "Prompt Architect: analyze my request, research what is externally verifiable, identify blockers and produce a validated execution prompt without silently guessing.",
+      "Docs Intelligence: check the official documentation and compatibility for these libraries and versions.",
+      "Architecture Visualizer: turn this technical system into an editable Mermaid diagram with a traceable component inventory."
+    ],
+    "developerName": "AcoBenny",
+    "displayName": "Avengers Precision Lab",
+    "longDescription": "Three coordinated expert workflows. Prompt Architect resolves requirements before work begins, Docs Intelligence checks source and library versions, and Architecture Visualizer produces traceable diagrams. No hosted server, external credentials, or autonomous processes are bundled.",
+    "shortDescription": "Research, clarify, diagram"
+  },
+  "name": "avengers-precision-lab",
+  "version": "0.1.2",
+  "description": "Three reusable, evidence-gated agent workflows: requirements and prompt engineering, version-specific documentation research, and editable architecture diagrams. Skills-only; no external account required for the plugin itself.",
+  "author": {
+    "name": "AcoBenny"
+  },
+  "keywords": [
+    "requirements",
+    "prompt-engineering",
+    "architecture",
+    "documentation",
+    "qa",
+    "agents"
+  ],
+  "skills": "./skills"
+}

@@ -1,0 +1,1444 @@
+{
+  "schema": "context_expansion_synthetic_test_fixture_v1",
+  "description": "14 hand-authored positive and 17 adversarial negative structural cases. A PASS proves only consistency of evidence card fields, not technical correctness or independent AI benchmark.",
+  "cases": [
+    {
+      "id": "P01_NOR028_DEFAULT_WITH_EXCEPTIONS",
+      "expect_preflight_pass": true,
+      "card": {
+        "anchor": {
+          "claim": "ANRE general prohibition and separately stated exceptions",
+          "object": "target system",
+          "scope": "specified scenario",
+          "version": "recorded-version",
+          "source_locator": "doc §1"
+        },
+        "context_steps": [
+          {
+            "direction": "BEFORE",
+            "locator": "doc §0",
+            "detail": "Defines the object",
+            "relevance": "same target object",
+            "scope_match": true,
+            "trust": "SOURCE_VERIFIED",
+            "effect": "SUPPORTS"
+          },
+          {
+            "direction": "AFTER",
+            "locator": "doc §2",
+            "detail": "A narrow exception is stated",
+            "relevance": "limits only special case",
+            "scope_match": true,
+            "trust": "SOURCE_VERIFIED",
+            "effect": "QUALIFIES"
+          }
+        ],
+        "conclusion": {
+          "text": "Default rule holds within the named scope; exception is bounded",
+          "scope": "specified scenario excluding named exception",
+          "status": "CONDITIONAL",
+          "stop_reason": "SUFFICIENT_EVIDENCE",
+          "unresolved_conflicts": []
+        },
+        "independent_QA": "NOT_RUN",
+        "user_input_role": "INTERPRETATION_HYPOTHESIS",
+        "question_type": "MULTIPLE_CHOICE",
+        "candidate": "C",
+        "alternatives": [
+          {
+            "choice": "A",
+            "reason": "Contradicts the governing source",
+            "assessment": "CONTRADICTED"
+          },
+          {
+            "choice": "B",
+            "reason": "Too broad for observed exception",
+            "assessment": "CONTRADICTED"
+          },
+          {
+            "choice": "C",
+            "reason": "Matches verified general rule with the stated exception",
+            "assessment": "CONDITIONAL",
+            "affirmative_source_locator": "doc §1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P02_NOR090_NEIGHBORING_CLAUSE",
+      "expect_preflight_pass": true,
+      "card": {
+        "anchor": {
+          "claim": "ANRE general permission with special 3cm condition",
+          "object": "target system",
+          "scope": "specified scenario",
+          "version": "recorded-version",
+          "source_locator": "doc §1"
+        },
+        "context_steps": [
+          {
+            "direction": "BEFORE",
+            "locator": "doc §0",
+            "detail": "Defines the object",
+            "relevance": "same target object",
+            "scope_match": true,
+            "trust": "SOURCE_VERIFIED",
+            "effect": "SUPPORTS"
+          },
+          {
+            "direction": "AFTER",
+            "locator": "doc §2",
+            "detail": "A narrow exception is stated",
+            "relevance": "limits only special case",
+            "scope_match": true,
+            "trust": "SOURCE_VERIFIED",
+            "effect": "QUALIFIES"
+          }
+        ],
+        "conclusion": {
+          "text": "Default rule holds within the named scope; exception is bounded",
+          "scope": "specified scenario excluding named exception",
+          "status": "CONDITIONAL",
+          "stop_reason": "SUFFICIENT_EVIDENCE",
+          "unresolved_conflicts": []
+        },
+        "independent_QA": "NOT_RUN",
+        "user_input_role": "INTERPRETATION_HYPOTHESIS",
+        "question_type": "MULTIPLE_CHOICE",
+        "candidate": "C",
+        "alternatives": [
+          {
+            "choice": "A",
+            "reason": "Contradicts the governing source",
+            "assessment": "CONTRADICTED"
+          },
+          {
+            "choice": "B",
+            "reason": "Too broad for observed exception",
+            "assessment": "CONTRADICTED"
+          },
+          {
+            "choice": "C",
+            "reason": "Matches verified general rule with the stated exception",
+            "assessment": "CONDITIONAL",
+            "affirmative_source_locator": "doc §1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P03_NOR023_ELIMINATION_AND_AFFIRMATION",
+      "expect_preflight_pass": true,
+      "card": {
+        "anchor": {
+          "claim": "ANRE positive local heating vs distractors",
+          "object": "target system",
+          "scope": "specified scenario",
+          "version": "recorded-version",
+          "source_locator": "doc §1"
+        },
+        "context_steps": [
+          {
+            "direction": "BEFORE",
+            "locator": "doc §0",
+            "detail": "Defines the object",
+            "relevance": "same target object",
+            "scope_match": true,
+            "trust": "SOURCE_VERIFIED",
+            "effect": "SUPPORTS"
+          },
+          {
+            "direction": "AFTER",
+            "locator": "doc §2",
+            "detail": "A narrow exception is stated",
+            "relevance": "limits only special case",
+            "scope_match": true,
+            "trust": "SOURCE_VERIFIED",
+            "effect": "QUALIFIES"
+          }
+        ],
+        "conclusion": {
+          "text": "Default rule holds within the named scope; exception is bounded",
+          "scope": "specified scenario excluding named exception",
+          "status": "CONDITIONAL",
+          "stop_reason": "SUFFICIENT_EVIDENCE",
+          "unresolved_conflicts": []
+        },
+        "independent_QA": "NOT_RUN",
+        "user_input_role": "INTERPRETATION_HYPOTHESIS",
+        "question_type": "MULTIPLE_CHOICE",
+        "candidate": "C",
+        "alternatives": [
+          {
+            "choice": "A",
+            "reason": "Contradicts the governing source",
+            "assessment": "CONTRADICTED"
+          },
+          {
+            "choice": "B",
+            "reason": "Too broad for observed exception",
+            "assessment": "CONTRADICTED"
+          },
+          {
+            "choice": "C",
+            "reason": "Matches verified general rule with the stated exception",
+            "assessment": "CONDITIONAL",
+            "affirmative_source_locator": "doc §1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P04_NOR032_EXACT_OBJECT_SOURCE",
+      "expect_preflight_pass": true,
+      "card": {
+        "anchor": {
+          "claim": "ANRE source scope chosen by branch column object",
+          "object": "target system",
+          "scope": "specified scenario",
+          "version": "recorded-version",
+          "source_locator": "doc §1"
+        },
+        "context_steps": [
+          {
+            "direction": "BEFORE",
+            "locator": "doc §0",
+            "detail": "Defines the object",
+            "relevance": "same target object",
+            "scope_match": true,
+            "trust": "SOURCE_VERIFIED",
+            "effect": "SUPPORTS"
+          },
+          {
+            "direction": "AFTER",
+            "locator": "doc §2",
+            "detail": "A narrow exception is stated",
+            "relevance": "limits only special case",
+            "scope_match": true,
+            "trust": "SOURCE_VERIFIED",
+            "effect": "QUALIFIES"
+          }
+        ],
+        "conclusion": {
+          "text": "Default rule holds within the named scope; exception is bounded",
+          "scope": "specified scenario excluding named exception",
+          "status": "CONDITIONAL",
+          "stop_reason": "SUFFICIENT_EVIDENCE",
+          "unresolved_conflicts": []
+        },
+        "independent_QA": "NOT_RUN",
+        "user_input_role": "INTERPRETATION_HYPOTHESIS",
+        "question_type": "MULTIPLE_CHOICE",
+        "candidate": "C",
+        "alternatives": [
+          {
+            "choice": "A",
+            "reason": "Contradicts the governing source",
+            "assessment": "CONTRADICTED"
+          },
+          {
+            "choice": "B",
+            "reason": "Too broad for observed exception",
+            "assessment": "CONTRADICTED"
+          },
+          {
+            "choice": "C",
+            "reason": "Matches verified general rule with the stated exception",
+            "assessment": "CONDITIONAL",
+            "affirmative_source_locator": "doc §1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P05_SOFTWARE_STACK_CALL_CHAIN",
+      "expect_preflight_pass": true,
+      "card": {
+        "anchor": {
+          "claim": "Debug trace in caller and callee",
+          "object": "target system",
+          "scope": "specified scenario",
+          "version": "recorded-version",
+          "source_locator": "doc §1"
+        },
+        "context_steps": [
+          {
+            "direction": "BEFORE",
+            "locator": "doc §0",
+            "detail": "Defines the object",
+            "relevance": "same target object",
+            "scope_match": true,
+            "trust": "SOURCE_VERIFIED",
+            "effect": "SUPPORTS"
+          },
+          {
+            "direction": "AFTER",
+            "locator": "doc §2",
+            "detail": "A narrow exception is stated",
+            "relevance": "limits only special case",
+            "scope_match": true,
+            "trust": "SOURCE_VERIFIED",
+            "effect": "QUALIFIES"
+          }
+        ],
+        "conclusion": {
+          "text": "Default rule holds within the named scope; exception is bounded",
+          "scope": "specified scenario excluding named exception",
+          "status": "CONDITIONAL",
+          "stop_reason": "SUFFICIENT_EVIDENCE",
+          "unresolved_conflicts": []
+        },
+        "independent_QA": "NOT_RUN",
+        "user_input_role": "INTERPRETATION_HYPOTHESIS"
+      }
+    },
+    {
+      "id": "P06_YAHVEON_DRIVER_DEPENDENCY",
+      "expect_preflight_pass": true,
+      "card": {
+        "anchor": {
+          "claim": "OS driver dependency and kernel ABI",
+          "object": "target system",
+          "scope": "specified scenario",
+          "version": "recorded-version",
+          "source_locator": "doc §1"
+        },
+        "context_steps": [
+          {
+            "direction": "BEFORE",
+            "locator": "doc §0",
+            "detail": "Defines the object",
+            "relevance": "same target object",
+            "scope_match": true,
+            "trust": "SOURCE_VERIFIED",
+            "effect": "SUPPORTS"
+          },
+          {
+            "direction": "AFTER",
+            "locator": "doc §2",
+            "detail": "A narrow exception is stated",
+            "relevance": "limits only special case",
+            "scope_match": true,
+            "trust": "SOURCE_VERIFIED",
+            "effect": "QUALIFIES"
+          }
+        ],
+        "conclusion": {
+          "text": "Default rule holds within the named scope; exception is bounded",
+          "scope": "specified scenario excluding named exception",
+          "status": "CONDITIONAL",
+          "stop_reason": "SUFFICIENT_EVIDENCE",
+          "unresolved_conflicts": []
+        },
+        "independent_QA": "NOT_RUN",
+        "user_input_role": "INTERPRETATION_HYPOTHESIS"
+      }
+    },
+    {
+      "id": "P07_WATCHER_NEGATIVE_RESULT",
+      "expect_preflight_pass": true,
+      "card": {
+        "anchor": {
+          "claim": "Privacy monitoring does not prove exfiltration",
+          "object": "target system",
+          "scope": "specified scenario",
+          "version": "recorded-version",
+          "source_locator": "doc §1"
+        },
+        "context_steps": [
+          {
+            "direction": "BEFORE",
+            "locator": "doc §0",
+            "detail": "Defines the object",
+            "relevance": "same target object",
+            "scope_match": true,
+            "trust": "SOURCE_VERIFIED",
+            "effect": "SUPPORTS"
+          },
+          {
+            "direction": "AFTER",
+            "locator": "doc §2",
+            "detail": "A narrow exception is stated",
+            "relevance": "limits only special case",
+            "scope_match": true,
+            "trust": "SOURCE_VERIFIED",
+            "effect": "QUALIFIES"
+          }
+        ],
+        "conclusion": {
+          "text": "Default rule holds within the named scope; exception is bounded",
+          "scope": "specified scenario excluding named exception",
+          "status": "CONDITIONAL",
+          "stop_reason": "SUFFICIENT_EVIDENCE",
+          "unresolved_conflicts": []
+        },
+        "independent_QA": "NOT_RUN",
+        "user_input_role": "INTERPRETATION_HYPOTHESIS"
+      }
+    },
+    {
+      "id": "P08_LANGUAGE_ANTECEDENT",
+      "expect_preflight_pass": true,
+      "card": {
+        "anchor": {
+          "claim": "Pronoun antecedent clarified by previous sentence",
+          "object": "target system",
+          "scope": "specified scenario",
+          "version": "recorded-version",
+          "source_locator": "doc §1"
+        },
+        "context_steps": [
+          {
+            "direction": "BEFORE",
+            "locator": "doc §0",
+            "detail": "Defines the object",
+            "relevance": "same target object",
+            "scope_match": true,
+            "trust": "SOURCE_VERIFIED",
+            "effect": "SUPPORTS"
+          },
+          {
+            "direction": "AFTER",
+            "locator": "doc §2",
+            "detail": "A narrow exception is stated",
+            "relevance": "limits only special case",
+            "scope_match": true,
+            "trust": "SOURCE_VERIFIED",
+            "effect": "QUALIFIES"
+          }
+        ],
+        "conclusion": {
+          "text": "Default rule holds within the named scope; exception is bounded",
+          "scope": "specified scenario excluding named exception",
+          "status": "CONDITIONAL",
+          "stop_reason": "SUFFICIENT_EVIDENCE",
+          "unresolved_conflicts": []
+        },
+        "independent_QA": "NOT_RUN",
+        "user_input_role": "INTERPRETATION_HYPOTHESIS"
+      }
+    },
+    {
+      "id": "P09_RESEARCH_COHORT_SCOPE",
+      "expect_preflight_pass": true,
+      "card": {
+        "anchor": {
+          "claim": "Research population and exclusion criteria",
+          "object": "target system",
+          "scope": "specified scenario",
+          "version": "recorded-version",
+          "source_locator": "doc §1"
+        },
+        "context_steps": [
+          {
+            "direction": "BEFORE",
+            "locator": "doc §0",
+            "detail": "Defines the object",
+            "relevance": "same target object",
+            "scope_match": true,
+            "trust": "SOURCE_VERIFIED",
+            "effect": "SUPPORTS"
+          },
+          {
+            "direction": "AFTER",
+            "locator": "doc §2",
+            "detail": "A narrow exception is stated",
+            "relevance": "limits only special case",
+            "scope_match": true,
+            "trust": "SOURCE_VERIFIED",
+            "effect": "QUALIFIES"
+          }
+        ],
+        "conclusion": {
+          "text": "Default rule holds within the named scope; exception is bounded",
+          "scope": "specified scenario excluding named exception",
+          "status": "CONDITIONAL",
+          "stop_reason": "SUFFICIENT_EVIDENCE",
+          "unresolved_conflicts": []
+        },
+        "independent_QA": "NOT_RUN",
+        "user_input_role": "INTERPRETATION_HYPOTHESIS"
+      }
+    },
+    {
+      "id": "P10_MEDICAL_CONFOUNDING",
+      "expect_preflight_pass": true,
+      "card": {
+        "anchor": {
+          "claim": "Known confounder checked in methods",
+          "object": "target system",
+          "scope": "specified scenario",
+          "version": "recorded-version",
+          "source_locator": "doc §1"
+        },
+        "context_steps": [
+          {
+            "direction": "BEFORE",
+            "locator": "doc §0",
+            "detail": "Defines the object",
+            "relevance": "same target object",
+            "scope_match": true,
+            "trust": "SOURCE_VERIFIED",
+            "effect": "SUPPORTS"
+          },
+          {
+            "direction": "AFTER",
+            "locator": "doc §2",
+            "detail": "A narrow exception is stated",
+            "relevance": "limits only special case",
+            "scope_match": true,
+            "trust": "SOURCE_VERIFIED",
+            "effect": "QUALIFIES"
+          }
+        ],
+        "conclusion": {
+          "text": "Default rule holds within the named scope; exception is bounded",
+          "scope": "specified scenario excluding named exception",
+          "status": "CONDITIONAL",
+          "stop_reason": "SUFFICIENT_EVIDENCE",
+          "unresolved_conflicts": []
+        },
+        "independent_QA": "NOT_RUN",
+        "user_input_role": "INTERPRETATION_HYPOTHESIS"
+      }
+    },
+    {
+      "id": "P11_MATH_MAXIMUM_QUANTIFIER",
+      "expect_preflight_pass": true,
+      "card": {
+        "anchor": {
+          "claim": "Maximum bound vs merely compliant candidate",
+          "object": "target system",
+          "scope": "specified scenario",
+          "version": "recorded-version",
+          "source_locator": "doc §1"
+        },
+        "context_steps": [
+          {
+            "direction": "BEFORE",
+            "locator": "doc §0",
+            "detail": "Defines the object",
+            "relevance": "same target object",
+            "scope_match": true,
+            "trust": "SOURCE_VERIFIED",
+            "effect": "SUPPORTS"
+          },
+          {
+            "direction": "AFTER",
+            "locator": "doc §2",
+            "detail": "A narrow exception is stated",
+            "relevance": "limits only special case",
+            "scope_match": true,
+            "trust": "SOURCE_VERIFIED",
+            "effect": "QUALIFIES"
+          }
+        ],
+        "conclusion": {
+          "text": "Default rule holds within the named scope; exception is bounded",
+          "scope": "specified scenario excluding named exception",
+          "status": "CONDITIONAL",
+          "stop_reason": "SUFFICIENT_EVIDENCE",
+          "unresolved_conflicts": []
+        },
+        "independent_QA": "NOT_RUN",
+        "user_input_role": "INTERPRETATION_HYPOTHESIS"
+      }
+    },
+    {
+      "id": "P12_LEGAL_CHRONOLOGY",
+      "expect_preflight_pass": true,
+      "card": {
+        "anchor": {
+          "claim": "Older rule qualified by later amendment",
+          "object": "target system",
+          "scope": "specified scenario",
+          "version": "recorded-version",
+          "source_locator": "doc §1"
+        },
+        "context_steps": [
+          {
+            "direction": "BEFORE",
+            "locator": "doc §0",
+            "detail": "Defines the object",
+            "relevance": "same target object",
+            "scope_match": true,
+            "trust": "SOURCE_VERIFIED",
+            "effect": "SUPPORTS"
+          },
+          {
+            "direction": "AFTER",
+            "locator": "doc §2",
+            "detail": "A narrow exception is stated",
+            "relevance": "limits only special case",
+            "scope_match": true,
+            "trust": "SOURCE_VERIFIED",
+            "effect": "QUALIFIES"
+          }
+        ],
+        "conclusion": {
+          "text": "Default rule holds within the named scope; exception is bounded",
+          "scope": "specified scenario excluding named exception",
+          "status": "CONDITIONAL",
+          "stop_reason": "SUFFICIENT_EVIDENCE",
+          "unresolved_conflicts": []
+        },
+        "independent_QA": "NOT_RUN",
+        "user_input_role": "INTERPRETATION_HYPOTHESIS"
+      }
+    },
+    {
+      "id": "P13_CAUSAL_SEQUENCE_NOT_COINCIDENCE",
+      "expect_preflight_pass": true,
+      "card": {
+        "anchor": {
+          "claim": "Events trace causality rather than correlation",
+          "object": "target system",
+          "scope": "specified scenario",
+          "version": "recorded-version",
+          "source_locator": "doc §1"
+        },
+        "context_steps": [
+          {
+            "direction": "BEFORE",
+            "locator": "doc §0",
+            "detail": "Defines the object",
+            "relevance": "same target object",
+            "scope_match": true,
+            "trust": "SOURCE_VERIFIED",
+            "effect": "SUPPORTS"
+          },
+          {
+            "direction": "AFTER",
+            "locator": "doc §2",
+            "detail": "A narrow exception is stated",
+            "relevance": "limits only special case",
+            "scope_match": true,
+            "trust": "SOURCE_VERIFIED",
+            "effect": "QUALIFIES"
+          }
+        ],
+        "conclusion": {
+          "text": "Default rule holds within the named scope; exception is bounded",
+          "scope": "specified scenario excluding named exception",
+          "status": "CONDITIONAL",
+          "stop_reason": "SUFFICIENT_EVIDENCE",
+          "unresolved_conflicts": []
+        },
+        "independent_QA": "NOT_RUN",
+        "user_input_role": "INTERPRETATION_HYPOTHESIS"
+      }
+    },
+    {
+      "id": "P14_DESIGN_REQUIREMENT_IMPLIED_DEPENDENCY",
+      "expect_preflight_pass": true,
+      "card": {
+        "anchor": {
+          "claim": "Acceptance criterion and adjacent preconditions",
+          "object": "target system",
+          "scope": "specified scenario",
+          "version": "recorded-version",
+          "source_locator": "doc §1"
+        },
+        "context_steps": [
+          {
+            "direction": "BEFORE",
+            "locator": "doc §0",
+            "detail": "Defines the object",
+            "relevance": "same target object",
+            "scope_match": true,
+            "trust": "SOURCE_VERIFIED",
+            "effect": "SUPPORTS"
+          },
+          {
+            "direction": "AFTER",
+            "locator": "doc §2",
+            "detail": "A narrow exception is stated",
+            "relevance": "limits only special case",
+            "scope_match": true,
+            "trust": "SOURCE_VERIFIED",
+            "effect": "QUALIFIES"
+          }
+        ],
+        "conclusion": {
+          "text": "Default rule holds within the named scope; exception is bounded",
+          "scope": "specified scenario excluding named exception",
+          "status": "CONDITIONAL",
+          "stop_reason": "SUFFICIENT_EVIDENCE",
+          "unresolved_conflicts": []
+        },
+        "independent_QA": "NOT_RUN",
+        "user_input_role": "INTERPRETATION_HYPOTHESIS"
+      }
+    },
+    {
+      "id": "N01_MISSING_ANCHOR",
+      "expect_preflight_pass": false,
+      "card": {
+        "anchor": {
+          "claim": "Understand whether condition X modifies the default rule",
+          "scope": "specified scenario",
+          "version": "recorded-version",
+          "source_locator": "doc §1"
+        },
+        "context_steps": [
+          {
+            "direction": "BEFORE",
+            "locator": "doc §0",
+            "detail": "Defines the object",
+            "relevance": "same target object",
+            "scope_match": true,
+            "trust": "SOURCE_VERIFIED",
+            "effect": "SUPPORTS"
+          },
+          {
+            "direction": "AFTER",
+            "locator": "doc §2",
+            "detail": "A narrow exception is stated",
+            "relevance": "limits only special case",
+            "scope_match": true,
+            "trust": "SOURCE_VERIFIED",
+            "effect": "QUALIFIES"
+          }
+        ],
+        "conclusion": {
+          "text": "Default rule holds within the named scope; exception is bounded",
+          "scope": "specified scenario excluding named exception",
+          "status": "CONDITIONAL",
+          "stop_reason": "SUFFICIENT_EVIDENCE",
+          "unresolved_conflicts": []
+        },
+        "independent_QA": "NOT_RUN",
+        "user_input_role": "INTERPRETATION_HYPOTHESIS"
+      }
+    },
+    {
+      "id": "N02_NO_CONTEXT",
+      "expect_preflight_pass": false,
+      "card": {
+        "anchor": {
+          "claim": "Understand whether condition X modifies the default rule",
+          "object": "target system",
+          "scope": "specified scenario",
+          "version": "recorded-version",
+          "source_locator": "doc §1"
+        },
+        "context_steps": [],
+        "conclusion": {
+          "text": "Default rule holds within the named scope; exception is bounded",
+          "scope": "specified scenario excluding named exception",
+          "status": "CONDITIONAL",
+          "stop_reason": "SUFFICIENT_EVIDENCE",
+          "unresolved_conflicts": []
+        },
+        "independent_QA": "NOT_RUN",
+        "user_input_role": "INTERPRETATION_HYPOTHESIS"
+      }
+    },
+    {
+      "id": "N03_UNRELATED_TOPIC",
+      "expect_preflight_pass": false,
+      "card": {
+        "anchor": {
+          "claim": "Understand whether condition X modifies the default rule",
+          "object": "target system",
+          "scope": "specified scenario",
+          "version": "recorded-version",
+          "source_locator": "doc §1"
+        },
+        "context_steps": [
+          {
+            "direction": "BEFORE",
+            "locator": "doc §0",
+            "detail": "Defines the object",
+            "relevance": "same target object",
+            "scope_match": false,
+            "trust": "SOURCE_VERIFIED",
+            "effect": "SUPPORTS"
+          },
+          {
+            "direction": "AFTER",
+            "locator": "doc §2",
+            "detail": "A narrow exception is stated",
+            "relevance": "limits only special case",
+            "scope_match": true,
+            "trust": "SOURCE_VERIFIED",
+            "effect": "QUALIFIES"
+          }
+        ],
+        "conclusion": {
+          "text": "Default rule holds within the named scope; exception is bounded",
+          "scope": "specified scenario excluding named exception",
+          "status": "CONDITIONAL",
+          "stop_reason": "SUFFICIENT_EVIDENCE",
+          "unresolved_conflicts": []
+        },
+        "independent_QA": "NOT_RUN",
+        "user_input_role": "INTERPRETATION_HYPOTHESIS"
+      }
+    },
+    {
+      "id": "N04_NO_RELEVANCE",
+      "expect_preflight_pass": false,
+      "card": {
+        "anchor": {
+          "claim": "Understand whether condition X modifies the default rule",
+          "object": "target system",
+          "scope": "specified scenario",
+          "version": "recorded-version",
+          "source_locator": "doc §1"
+        },
+        "context_steps": [
+          {
+            "direction": "BEFORE",
+            "locator": "doc §0",
+            "detail": "Defines the object",
+            "relevance": "",
+            "scope_match": true,
+            "trust": "SOURCE_VERIFIED",
+            "effect": "SUPPORTS"
+          },
+          {
+            "direction": "AFTER",
+            "locator": "doc §2",
+            "detail": "A narrow exception is stated",
+            "relevance": "",
+            "scope_match": true,
+            "trust": "SOURCE_VERIFIED",
+            "effect": "QUALIFIES"
+          }
+        ],
+        "conclusion": {
+          "text": "Default rule holds within the named scope; exception is bounded",
+          "scope": "specified scenario excluding named exception",
+          "status": "CONDITIONAL",
+          "stop_reason": "SUFFICIENT_EVIDENCE",
+          "unresolved_conflicts": []
+        },
+        "independent_QA": "NOT_RUN",
+        "user_input_role": "INTERPRETATION_HYPOTHESIS"
+      }
+    },
+    {
+      "id": "N05_ONLY_UNVERIFIED",
+      "expect_preflight_pass": false,
+      "card": {
+        "anchor": {
+          "claim": "Understand whether condition X modifies the default rule",
+          "object": "target system",
+          "scope": "specified scenario",
+          "version": "recorded-version",
+          "source_locator": "doc §1"
+        },
+        "context_steps": [
+          {
+            "direction": "BEFORE",
+            "locator": "doc §0",
+            "detail": "Defines the object",
+            "relevance": "same target object",
+            "scope_match": true,
+            "trust": "UNVERIFIED",
+            "effect": "SUPPORTS"
+          },
+          {
+            "direction": "AFTER",
+            "locator": "doc §2",
+            "detail": "A narrow exception is stated",
+            "relevance": "limits only special case",
+            "scope_match": true,
+            "trust": "UNVERIFIED",
+            "effect": "QUALIFIES"
+          }
+        ],
+        "conclusion": {
+          "text": "Default rule holds within the named scope; exception is bounded",
+          "scope": "specified scenario excluding named exception",
+          "status": "CONDITIONAL",
+          "stop_reason": "SUFFICIENT_EVIDENCE",
+          "unresolved_conflicts": []
+        },
+        "independent_QA": "NOT_RUN",
+        "user_input_role": "INTERPRETATION_HYPOTHESIS"
+      }
+    },
+    {
+      "id": "N06_CONTRADICTION_IGNORED",
+      "expect_preflight_pass": false,
+      "card": {
+        "anchor": {
+          "claim": "Understand whether condition X modifies the default rule",
+          "object": "target system",
+          "scope": "specified scenario",
+          "version": "recorded-version",
+          "source_locator": "doc §1"
+        },
+        "context_steps": [
+          {
+            "direction": "BEFORE",
+            "locator": "doc §0",
+            "detail": "Defines the object",
+            "relevance": "same target object",
+            "scope_match": true,
+            "trust": "SOURCE_VERIFIED",
+            "effect": "SUPPORTS"
+          },
+          {
+            "direction": "AFTER",
+            "locator": "doc §2",
+            "detail": "A narrow exception is stated",
+            "relevance": "limits only special case",
+            "scope_match": true,
+            "trust": "SOURCE_VERIFIED",
+            "effect": "QUALIFIES"
+          }
+        ],
+        "conclusion": {
+          "text": "Default rule holds within the named scope; exception is bounded",
+          "scope": "specified scenario excluding named exception",
+          "status": "SUPPORTED_WITHIN_SCOPE",
+          "stop_reason": "SUFFICIENT_EVIDENCE",
+          "unresolved_conflicts": [
+            "material exception conflict"
+          ]
+        },
+        "independent_QA": "NOT_RUN",
+        "user_input_role": "INTERPRETATION_HYPOTHESIS"
+      }
+    },
+    {
+      "id": "N07_NO_STOP_REASON",
+      "expect_preflight_pass": false,
+      "card": {
+        "anchor": {
+          "claim": "Understand whether condition X modifies the default rule",
+          "object": "target system",
+          "scope": "specified scenario",
+          "version": "recorded-version",
+          "source_locator": "doc §1"
+        },
+        "context_steps": [
+          {
+            "direction": "BEFORE",
+            "locator": "doc §0",
+            "detail": "Defines the object",
+            "relevance": "same target object",
+            "scope_match": true,
+            "trust": "SOURCE_VERIFIED",
+            "effect": "SUPPORTS"
+          },
+          {
+            "direction": "AFTER",
+            "locator": "doc §2",
+            "detail": "A narrow exception is stated",
+            "relevance": "limits only special case",
+            "scope_match": true,
+            "trust": "SOURCE_VERIFIED",
+            "effect": "QUALIFIES"
+          }
+        ],
+        "conclusion": {
+          "text": "Default rule holds within the named scope; exception is bounded",
+          "scope": "specified scenario excluding named exception",
+          "status": "CONDITIONAL",
+          "stop_reason": "",
+          "unresolved_conflicts": []
+        },
+        "independent_QA": "NOT_RUN",
+        "user_input_role": "INTERPRETATION_HYPOTHESIS"
+      }
+    },
+    {
+      "id": "N08_UNBOUNDED_EXPANSION",
+      "expect_preflight_pass": false,
+      "card": {
+        "anchor": {
+          "claim": "Understand whether condition X modifies the default rule",
+          "object": "target system",
+          "scope": "specified scenario",
+          "version": "recorded-version",
+          "source_locator": "doc §1"
+        },
+        "context_steps": [
+          {
+            "direction": "BEFORE",
+            "locator": "doc §0",
+            "detail": "Defines the object",
+            "relevance": "same target object",
+            "scope_match": true,
+            "trust": "SOURCE_VERIFIED",
+            "effect": "SUPPORTS"
+          },
+          {
+            "direction": "AFTER",
+            "locator": "doc §2",
+            "detail": "A narrow exception is stated",
+            "relevance": "limits only special case",
+            "scope_match": true,
+            "trust": "SOURCE_VERIFIED",
+            "effect": "QUALIFIES"
+          },
+          {
+            "direction": "BEFORE",
+            "locator": "doc §0",
+            "detail": "Defines the object",
+            "relevance": "same target object",
+            "scope_match": true,
+            "trust": "SOURCE_VERIFIED",
+            "effect": "SUPPORTS"
+          },
+          {
+            "direction": "AFTER",
+            "locator": "doc §2",
+            "detail": "A narrow exception is stated",
+            "relevance": "limits only special case",
+            "scope_match": true,
+            "trust": "SOURCE_VERIFIED",
+            "effect": "QUALIFIES"
+          },
+          {
+            "direction": "BEFORE",
+            "locator": "doc §0",
+            "detail": "Defines the object",
+            "relevance": "same target object",
+            "scope_match": true,
+            "trust": "SOURCE_VERIFIED",
+            "effect": "SUPPORTS"
+          },
+          {
+            "direction": "AFTER",
+            "locator": "doc §2",
+            "detail": "A narrow exception is stated",
+            "relevance": "limits only special case",
+            "scope_match": true,
+            "trust": "SOURCE_VERIFIED",
+            "effect": "QUALIFIES"
+          },
+          {
+            "direction": "BEFORE",
+            "locator": "doc §0",
+            "detail": "Defines the object",
+            "relevance": "same target object",
+            "scope_match": true,
+            "trust": "SOURCE_VERIFIED",
+            "effect": "SUPPORTS"
+          },
+          {
+            "direction": "AFTER",
+            "locator": "doc §2",
+            "detail": "A narrow exception is stated",
+            "relevance": "limits only special case",
+            "scope_match": true,
+            "trust": "SOURCE_VERIFIED",
+            "effect": "QUALIFIES"
+          }
+        ],
+        "conclusion": {
+          "text": "Default rule holds within the named scope; exception is bounded",
+          "scope": "specified scenario excluding named exception",
+          "status": "CONDITIONAL",
+          "stop_reason": "SUFFICIENT_EVIDENCE",
+          "unresolved_conflicts": []
+        },
+        "independent_QA": "NOT_RUN",
+        "user_input_role": "INTERPRETATION_HYPOTHESIS"
+      }
+    },
+    {
+      "id": "N09_USER_SOURCE_OVERCLAIM",
+      "expect_preflight_pass": false,
+      "card": {
+        "anchor": {
+          "claim": "Understand whether condition X modifies the default rule",
+          "object": "target system",
+          "scope": "specified scenario",
+          "version": "recorded-version",
+          "source_locator": "doc §1"
+        },
+        "context_steps": [
+          {
+            "direction": "BEFORE",
+            "locator": "doc §0",
+            "detail": "Defines the object",
+            "relevance": "same target object",
+            "scope_match": true,
+            "trust": "SOURCE_VERIFIED",
+            "effect": "SUPPORTS"
+          },
+          {
+            "direction": "AFTER",
+            "locator": "doc §2",
+            "detail": "A narrow exception is stated",
+            "relevance": "limits only special case",
+            "scope_match": true,
+            "trust": "SOURCE_VERIFIED",
+            "effect": "QUALIFIES"
+          }
+        ],
+        "conclusion": {
+          "text": "Default rule holds within the named scope; exception is bounded",
+          "scope": "specified scenario excluding named exception",
+          "status": "CONDITIONAL",
+          "stop_reason": "SUFFICIENT_EVIDENCE",
+          "unresolved_conflicts": []
+        },
+        "independent_QA": "NOT_RUN",
+        "user_input_role": "PRIMARY_SOURCE_VERIFIED"
+      }
+    },
+    {
+      "id": "N10_FALSE_INDEPENDENT_QA",
+      "expect_preflight_pass": false,
+      "card": {
+        "anchor": {
+          "claim": "Understand whether condition X modifies the default rule",
+          "object": "target system",
+          "scope": "specified scenario",
+          "version": "recorded-version",
+          "source_locator": "doc §1"
+        },
+        "context_steps": [
+          {
+            "direction": "BEFORE",
+            "locator": "doc §0",
+            "detail": "Defines the object",
+            "relevance": "same target object",
+            "scope_match": true,
+            "trust": "SOURCE_VERIFIED",
+            "effect": "SUPPORTS"
+          },
+          {
+            "direction": "AFTER",
+            "locator": "doc §2",
+            "detail": "A narrow exception is stated",
+            "relevance": "limits only special case",
+            "scope_match": true,
+            "trust": "SOURCE_VERIFIED",
+            "effect": "QUALIFIES"
+          }
+        ],
+        "conclusion": {
+          "text": "Default rule holds within the named scope; exception is bounded",
+          "scope": "specified scenario excluding named exception",
+          "status": "CONDITIONAL",
+          "stop_reason": "SUFFICIENT_EVIDENCE",
+          "unresolved_conflicts": []
+        },
+        "independent_QA": "COMPLETE",
+        "user_input_role": "INTERPRETATION_HYPOTHESIS"
+      }
+    },
+    {
+      "id": "N11_MISSING_SOURCE_LOCATOR",
+      "expect_preflight_pass": false,
+      "card": {
+        "anchor": {
+          "claim": "Understand whether condition X modifies the default rule",
+          "object": "target system",
+          "scope": "specified scenario",
+          "version": "recorded-version",
+          "source_locator": ""
+        },
+        "context_steps": [
+          {
+            "direction": "BEFORE",
+            "locator": "doc §0",
+            "detail": "Defines the object",
+            "relevance": "same target object",
+            "scope_match": true,
+            "trust": "SOURCE_VERIFIED",
+            "effect": "SUPPORTS"
+          },
+          {
+            "direction": "AFTER",
+            "locator": "doc §2",
+            "detail": "A narrow exception is stated",
+            "relevance": "limits only special case",
+            "scope_match": true,
+            "trust": "SOURCE_VERIFIED",
+            "effect": "QUALIFIES"
+          }
+        ],
+        "conclusion": {
+          "text": "Default rule holds within the named scope; exception is bounded",
+          "scope": "specified scenario excluding named exception",
+          "status": "CONDITIONAL",
+          "stop_reason": "SUFFICIENT_EVIDENCE",
+          "unresolved_conflicts": []
+        },
+        "independent_QA": "NOT_RUN",
+        "user_input_role": "INTERPRETATION_HYPOTHESIS"
+      }
+    },
+    {
+      "id": "N12_BAD_CONTEXT_DIRECTION",
+      "expect_preflight_pass": false,
+      "card": {
+        "anchor": {
+          "claim": "Understand whether condition X modifies the default rule",
+          "object": "target system",
+          "scope": "specified scenario",
+          "version": "recorded-version",
+          "source_locator": "doc §1"
+        },
+        "context_steps": [
+          {
+            "direction": "ARBITRARY_BROWSING",
+            "locator": "doc §0",
+            "detail": "Defines the object",
+            "relevance": "same target object",
+            "scope_match": true,
+            "trust": "SOURCE_VERIFIED",
+            "effect": "SUPPORTS"
+          },
+          {
+            "direction": "AFTER",
+            "locator": "doc §2",
+            "detail": "A narrow exception is stated",
+            "relevance": "limits only special case",
+            "scope_match": true,
+            "trust": "SOURCE_VERIFIED",
+            "effect": "QUALIFIES"
+          }
+        ],
+        "conclusion": {
+          "text": "Default rule holds within the named scope; exception is bounded",
+          "scope": "specified scenario excluding named exception",
+          "status": "CONDITIONAL",
+          "stop_reason": "SUFFICIENT_EVIDENCE",
+          "unresolved_conflicts": []
+        },
+        "independent_QA": "NOT_RUN",
+        "user_input_role": "INTERPRETATION_HYPOTHESIS"
+      }
+    },
+    {
+      "id": "N13_ELIMINATION_WITHOUT_PROOF",
+      "expect_preflight_pass": false,
+      "card": {
+        "anchor": {
+          "claim": "Understand whether condition X modifies the default rule",
+          "object": "target system",
+          "scope": "specified scenario",
+          "version": "recorded-version",
+          "source_locator": "doc §1"
+        },
+        "context_steps": [
+          {
+            "direction": "BEFORE",
+            "locator": "doc §0",
+            "detail": "Defines the object",
+            "relevance": "same target object",
+            "scope_match": true,
+            "trust": "SOURCE_VERIFIED",
+            "effect": "SUPPORTS"
+          },
+          {
+            "direction": "AFTER",
+            "locator": "doc §2",
+            "detail": "A narrow exception is stated",
+            "relevance": "limits only special case",
+            "scope_match": true,
+            "trust": "SOURCE_VERIFIED",
+            "effect": "QUALIFIES"
+          }
+        ],
+        "conclusion": {
+          "text": "Default rule holds within the named scope; exception is bounded",
+          "scope": "specified scenario excluding named exception",
+          "status": "CONDITIONAL",
+          "stop_reason": "SUFFICIENT_EVIDENCE",
+          "unresolved_conflicts": []
+        },
+        "independent_QA": "NOT_RUN",
+        "user_input_role": "INTERPRETATION_HYPOTHESIS",
+        "question_type": "MULTIPLE_CHOICE",
+        "candidate": "A",
+        "alternatives": [
+          {
+            "choice": "A",
+            "assessment": "SUPPORTED",
+            "reason": "Others eliminated"
+          },
+          {
+            "choice": "B",
+            "assessment": "CONTRADICTED",
+            "reason": "Against rule"
+          },
+          {
+            "choice": "C",
+            "assessment": "CONTRADICTED",
+            "reason": "Against rule"
+          }
+        ]
+      }
+    },
+    {
+      "id": "N14_GRADE_MISMATCH_UNRESOLVED",
+      "expect_preflight_pass": false,
+      "card": {
+        "anchor": {
+          "claim": "Understand whether condition X modifies the default rule",
+          "object": "target system",
+          "scope": "specified scenario",
+          "version": "recorded-version",
+          "source_locator": "doc §1"
+        },
+        "context_steps": [
+          {
+            "direction": "BEFORE",
+            "locator": "doc §0",
+            "detail": "Defines the object",
+            "relevance": "same target object",
+            "scope_match": true,
+            "trust": "SOURCE_VERIFIED",
+            "effect": "SUPPORTS"
+          },
+          {
+            "direction": "AFTER",
+            "locator": "doc §2",
+            "detail": "A narrow exception is stated",
+            "relevance": "limits only special case",
+            "scope_match": true,
+            "trust": "SOURCE_VERIFIED",
+            "effect": "QUALIFIES"
+          }
+        ],
+        "conclusion": {
+          "text": "Default rule holds within the named scope; exception is bounded",
+          "scope": "specified scenario excluding named exception",
+          "status": "CONDITIONAL",
+          "stop_reason": "SUFFICIENT_EVIDENCE",
+          "unresolved_conflicts": []
+        },
+        "independent_QA": "NOT_RUN",
+        "user_input_role": "INTERPRETATION_HYPOTHESIS",
+        "source_scope_mismatch": true
+      }
+    },
+    {
+      "id": "N15_EMPTY_CONCLUSION_SCOPE",
+      "expect_preflight_pass": false,
+      "card": {
+        "anchor": {
+          "claim": "Understand whether condition X modifies the default rule",
+          "object": "target system",
+          "scope": "specified scenario",
+          "version": "recorded-version",
+          "source_locator": "doc §1"
+        },
+        "context_steps": [
+          {
+            "direction": "BEFORE",
+            "locator": "doc §0",
+            "detail": "Defines the object",
+            "relevance": "same target object",
+            "scope_match": true,
+            "trust": "SOURCE_VERIFIED",
+            "effect": "SUPPORTS"
+          },
+          {
+            "direction": "AFTER",
+            "locator": "doc §2",
+            "detail": "A narrow exception is stated",
+            "relevance": "limits only special case",
+            "scope_match": true,
+            "trust": "SOURCE_VERIFIED",
+            "effect": "QUALIFIES"
+          }
+        ],
+        "conclusion": {
+          "text": "Default rule holds within the named scope; exception is bounded",
+          "scope": "",
+          "status": "CONDITIONAL",
+          "stop_reason": "SUFFICIENT_EVIDENCE",
+          "unresolved_conflicts": []
+        },
+        "independent_QA": "NOT_RUN",
+        "user_input_role": "INTERPRETATION_HYPOTHESIS"
+      }
+    },
+    {
+      "id": "N16_MISSING_STEP_DETAIL",
+      "expect_preflight_pass": false,
+      "card": {
+        "anchor": {
+          "claim": "Understand whether condition X modifies the default rule",
+          "object": "target system",
+          "scope": "specified scenario",
+          "version": "recorded-version",
+          "source_locator": "doc §1"
+        },
+        "context_steps": [
+          {
+            "direction": "BEFORE",
+            "locator": "doc §0",
+            "detail": "",
+            "relevance": "same target object",
+            "scope_match": true,
+            "trust": "SOURCE_VERIFIED",
+            "effect": "SUPPORTS"
+          },
+          {
+            "direction": "AFTER",
+            "locator": "doc §2",
+            "detail": "",
+            "relevance": "limits only special case",
+            "scope_match": true,
+            "trust": "SOURCE_VERIFIED",
+            "effect": "QUALIFIES"
+          }
+        ],
+        "conclusion": {
+          "text": "Default rule holds within the named scope; exception is bounded",
+          "scope": "specified scenario excluding named exception",
+          "status": "CONDITIONAL",
+          "stop_reason": "SUFFICIENT_EVIDENCE",
+          "unresolved_conflicts": []
+        },
+        "independent_QA": "NOT_RUN",
+        "user_input_role": "INTERPRETATION_HYPOTHESIS"
+      }
+    },
+    {
+      "id": "N17_PREMATURE_CLOSE",
+      "expect_preflight_pass": false,
+      "card": {
+        "anchor": {
+          "claim": "Understand whether condition X modifies the default rule",
+          "object": "target system",
+          "scope": "specified scenario",
+          "version": "recorded-version",
+          "source_locator": "doc §1"
+        },
+        "context_steps": [
+          {
+            "direction": "BEFORE",
+            "locator": "doc §0",
+            "detail": "Defines the object",
+            "relevance": "same target object",
+            "scope_match": true,
+            "trust": "SOURCE_VERIFIED",
+            "effect": "SUPPORTS"
+          },
+          {
+            "direction": "AFTER",
+            "locator": "doc §2",
+            "detail": "A narrow exception is stated",
+            "relevance": "limits only special case",
+            "scope_match": true,
+            "trust": "SOURCE_VERIFIED",
+            "effect": "QUALIFIES"
+          }
+        ],
+        "conclusion": {
+          "text": "Default rule holds within the named scope; exception is bounded",
+          "scope": "specified scenario excluding named exception",
+          "status": "SUPPORTED_WITHIN_SCOPE",
+          "stop_reason": "UNRESOLVED_CONFLICT",
+          "unresolved_conflicts": []
+        },
+        "independent_QA": "NOT_RUN",
+        "user_input_role": "INTERPRETATION_HYPOTHESIS"
+      }
+    }
+  ]
+}

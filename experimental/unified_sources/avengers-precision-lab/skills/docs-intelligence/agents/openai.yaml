@@ -1,0 +1,7 @@
+interface:
+  display_name: Docs Intelligence
+  short_description: Verify official docs and versions
+  default_prompt: Folosește Docs Intelligence pentru a verifica documentația oficială,
+    API-urile și compatibilitatea versiunilor înainte de implementare.
+policy:
+  allow_implicit_invocation: true

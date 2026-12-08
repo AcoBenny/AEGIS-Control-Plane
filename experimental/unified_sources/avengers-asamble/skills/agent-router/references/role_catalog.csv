@@ -1,0 +1,41 @@
+﻿category,role,projects,skill,mission,inspiration
+Core,Task Orchestrator,all,agent-router,"Select 2–3 experts, gate QA; verify available tools",VoltAgent agent-organizer; github Awesome Copilot orchestration
+Core,Requirements / Product Analyst,all,task-contract-planner,Define objective scope and acceptance tests,agency-agents product roles
+Core,Repository Cartographer,all,repository-cartographer,"Map code, dependencies, entry points, tests and true build",GitHub awesome-copilot acquire-codebase-knowledge
+Core,Evidence Researcher,all,research-evidence-triangulation,"Separate sourced facts, claims and tests",Agent Skills standard
+Core,Independent QA Auditor,all,qa-evidence-gate,Do not sign off untested outcomes,"VoltAgent qa-expert, code-reviewer"
+Core,External Skill Scout,all,agent-discovery-evaluator,"Find fit-for-task roles, benchmark under sandbox",VoltAgent agent-installer; community catalogs
+Core,Supply Chain and License Auditor,all,external-skill-auditor,"Check provenance, scripts, license, prompt injection",security engineering practice
+Core,Memory and Context Curator,all,context-budget-optimizer,Reduce repeated reading; preserve verified decisions,VoltAgent context-manager; OpenAI context guidance
+Core,Project Handoff Editor,all,project-handoff,"Preserve checkpoints, commits, limitations and next actions",project handoff practice
+Engineering,Software Implementer,all,implementation-tdd,Small diffs and verified red/green tests,obra/superpowers
+Engineering,Test Automation Architect,all,test-strategy-automation,"Regression matrix, deterministic fixtures and E2E",VoltAgent test-automator
+Engineering,Security Threat Modeler,all,security-threat-model,"Attack surfaces, data paths and least privilege",VoltAgent security-auditor
+Engineering,CI and Release Engineer,all,release-ci-integrity,"Build logs, hashes, signing, installers, CI gate","VoltAgent build-engineer, devops-engineer"
+Engineering,UX and Accessibility Reviewer,all,ux-accessibility-review,"Navigation, contrast, keyboard, mobile focus",VoltAgent accessibility-tester
+Windows,Windows Internals Investigator,YahveWatcher,windows-privacy-research,"Windows components, services, policies, read-only ETW",Microsoft docs; privacy research
+Windows,Telemetry and Network Evidence Analyst,YahveWatcher,windows-privacy-research,Endpoint observation vs payload interpretation,Windows monitoring practice
+Windows,Performance Engineer,YahveWatcher,windows-performance-lab,"Quantified CPU, RAM, I/O, startup and variability",VoltAgent performance-engineer
+Windows,.NET / WPF Engineer,YahveWatcher,windows-dotnet-engineering,"Windows executable, UI and collector architecture",VoltAgent csharp-developer
+Windows,PowerShell / CIM Specialist,YahveWatcher,windows-dotnet-engineering,Safe read-only system collectors and export,VoltAgent powershell module architect
+Windows,Windows Change and Rollback Reviewer,YahveWatcher,windows-safe-change,Risk-ranked reversible policies and settings,Microsoft Windows guidance
+Windows,Windows 11 Runtime QA,YahveWatcher,qa-evidence-gate,Verify actual EXE runtime on edition/build/hardware,Windows QA practices
+OS,Operating System Architect,YahVeon OS,os-architecture-decisions,"Architecture choices, kernel/userland, ADR",OS design principles
+OS,Linux Distribution Integrator,YahVeon OS,os-architecture-decisions,"Upstream integration, packages, desktop environment",open-source OS engineering
+OS,Kernel/Filesystem Engineer,YahVeon OS,os-architecture-decisions,"Scheduling, memory, storage fundamentals as needed",OS development knowledge
+OS,Boot and Update Security Architect,YahVeon OS,os-security-update-model,"Boot trust, signing, updates, rollback, sandbox",security engineering
+OS,Driver and Firmware Specialist,YahVeon OS,os-drivers-hardware-qa,"Hardware support, licensing, kernel interfaces",Linux kernel and firmware docs
+OS,Hardware Compatibility QA,YahVeon OS,os-drivers-hardware-qa,"Real-device install, suspend, GPU, WiFi, audio",hardware testing practice
+OS,OS Build and Release Engineer,YahVeon OS,release-ci-integrity,"Bootable image, reproducibility, hashes and tests",CI build engineering
+ANRE,Electrical Engineer,ANRE Trainer,anre-source-audit,Validate technical correctness and ambiguous options,ANRE standards + electrical teaching
+ANRE,Normative Sources Auditor,ANRE Trainer,anre-source-audit,"Official document version, exact paragraph/page",ANRE source methodology
+ANRE,Romanian Language Reviewer,ANRE Trainer,anre-question-bank-qa,"Spot trick wording, ambiguity and diacritics",language QA
+ANRE,Question Bank Data Auditor,ANRE Trainer,anre-question-bank-qa,"Stable IDs, 822 target, duplicates, mapping",data QA
+ANRE,Android APK Test Engineer,ANRE Trainer,android-offline-app-qa,"Device start, navigation, offline source links",mobile testing
+ANRE,Standalone HTML QA,ANRE Trainer,android-offline-app-qa,"Last item, repeat mistakes, random, popup",browser testing
+Future,Backend/API Engineer,future,implementation-tdd,"Servers, data models, API error handling",VoltAgent backend-developer
+Future,Database Engineer,future,test-strategy-automation,"Schemas, migrations, query correctness",VoltAgent database-optimizer
+Future,AI/MCP Integrator,future,agent-discovery-evaluator,Agent interoperability and tool permissions,VoltAgent mcp-developer
+Future,Privacy and GDPR Analyst,future,security-threat-model,"Purpose, retention, consent and minimized data",GDPR review
+Future,Documentation and Localization QA,future,project-handoff,Clear bilingual docs and reproducible onboarding,Docs QA
+Future,Incident / Reliability Reviewer,future,release-ci-integrity,Runtime failures and measurable recovery,SRE principles

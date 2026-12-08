@@ -1,0 +1,163 @@
+{
+  "schema": "aegis-public-companion-snapshot-v1",
+  "baseline": "8e986aa67cf31b460d774eef364c3aae400fb945",
+  "sources": [
+    {
+      "package": "drp-super-research",
+      "version": "0.2.0",
+      "source_files": 16,
+      "published_text_files": 16,
+      "skills": 1,
+      "excluded": [],
+      "changed": [
+        ".codex-plugin/plugin.json (manifest formatting/contact redaction)",
+        "plugin.json (manifest formatting/contact redaction)"
+      ],
+      "paths": [
+        ".codex-plugin/plugin.json",
+        "plugin.json",
+        "skills/drp/SKILL.md",
+        "skills/drp/qa/ARD_VALIDATION.md",
+        "skills/drp/qa/SCENARIOS.md",
+        "skills/drp/qa/ard_frontier.py",
+        "skills/drp/qa/audit_ledger.py",
+        "skills/drp/qa/example-frontier.json",
+        "skills/drp/qa/example-ledger.json",
+        "skills/drp/qa/test_ard_frontier.py",
+        "skills/drp/qa/test_audit_ledger.py",
+        "skills/drp/references/checkpoint.md",
+        "skills/drp/references/discovery.md",
+        "skills/drp/references/evidence.md",
+        "skills/drp/references/synthesis.md",
+        "skills/drp/references/technical.md"
+      ],
+      "license": "No standalone license declared in source manifest; publication does not grant a new redistribution license."
+    },
+    {
+      "package": "ara-protocol",
+      "version": "1.0.2",
+      "source_files": 4,
+      "published_text_files": 4,
+      "skills": 1,
+      "excluded": [],
+      "changed": [
+        ".codex-plugin/plugin.json (manifest formatting/contact redaction)",
+        "plugin.json (manifest formatting/contact redaction)"
+      ],
+      "paths": [
+        ".codex-plugin/plugin.json",
+        "plugin.json",
+        "skills/ara/SKILL.md",
+        "skills/ara/references/resource-policy.md"
+      ],
+      "license": "No standalone license declared in source manifest; publication does not grant a new redistribution license."
+    },
+    {
+      "package": "avengers-precision-lab",
+      "version": "0.1.2",
+      "source_files": 16,
+      "published_text_files": 16,
+      "skills": 3,
+      "excluded": [],
+      "changed": [
+        ".codex-plugin/plugin.json (manifest formatting/contact redaction)",
+        "plugin.json (manifest formatting/contact redaction)"
+      ],
+      "paths": [
+        ".codex-plugin/plugin.json",
+        "README.md",
+        "plugin.json",
+        "qa/preflight.py",
+        "qa/test-scenarios.json",
+        "skills/architecture-visualizer/SKILL.md",
+        "skills/architecture-visualizer/agents/openai.yaml",
+        "skills/architecture-visualizer/references/graph-contract.md",
+        "skills/docs-intelligence/SKILL.md",
+        "skills/docs-intelligence/agents/openai.yaml",
+        "skills/docs-intelligence/references/contiguous-original-source.md",
+        "skills/docs-intelligence/references/evidence-card.md",
+        "skills/prompt-architect/SKILL.md",
+        "skills/prompt-architect/agents/openai.yaml",
+        "skills/prompt-architect/references/negative-cases.md",
+        "skills/prompt-architect/references/prompt-contract.md"
+      ],
+      "license": "No standalone license declared in source manifest; publication does not grant a new redistribution license."
+    },
+    {
+      "package": "avengers-asamble",
+      "version": "0.4.9",
+      "source_files": 58,
+      "published_text_files": 57,
+      "skills": 27,
+      "excluded": [
+        "skills/agent-benchmark/scripts/__pycache__/benchmark.cpython-313.pyc"
+      ],
+      "changed": [
+        "skills/agent-router/references/role_catalog.csv (reader-normalized line endings; exact raw bytes not established)"
+      ],
+      "paths": [
+        ".codex-plugin/plugin.json",
+        "AGENTS.md",
+        "CHANGELOG.md",
+        "CKPT048_DEV_PATCH_README.md",
+        "README_RO.md",
+        "plugin.json",
+        "skills/agent-benchmark/README.md",
+        "skills/agent-benchmark/SKILL.md",
+        "skills/agent-benchmark/fixtures/cases.json",
+        "skills/agent-benchmark/fixtures/example_fail.jsonl",
+        "skills/agent-benchmark/fixtures/example_pass.jsonl",
+        "skills/agent-benchmark/scripts/benchmark.py",
+        "skills/agent-benchmark/tests/test_benchmark.py",
+        "skills/agent-discovery-evaluator/SKILL.md",
+        "skills/agent-router/SKILL.md",
+        "skills/agent-router/references/PRECISION_LAB_V01_BRIDGE.md",
+        "skills/agent-router/references/PROJECT_PLAYBOOKS.md",
+        "skills/agent-router/references/ROLE_CATALOG.md",
+        "skills/agent-router/references/role_catalog.csv",
+        "skills/agent-router/references/role_catalog.json",
+        "skills/agent-router/scripts/extract_original_context.py",
+        "skills/agent-router/scripts/source_fidelity_gate.py",
+        "skills/agent-router/tests/test_original_extractor.py",
+        "skills/agent-router/tests/test_precision_lab_bridge.py",
+        "skills/agent-router/tests/test_source_fidelity_gate.py",
+        "skills/android-offline-app-qa/SKILL.md",
+        "skills/anre-question-bank-qa/SKILL.md",
+        "skills/anre-source-audit/SKILL.md",
+        "skills/anre-source-audit/scripts/source_scope_gate.py",
+        "skills/anre-source-audit/tests/source_scope_cases.json",
+        "skills/bidirectional-answer-inference/SKILL.md",
+        "skills/bidirectional-answer-inference/scripts/bidirectional_gate.py",
+        "skills/bidirectional-answer-inference/tests/test_bidirectional_gate.py",
+        "skills/context-budget-optimizer/SKILL.md",
+        "skills/context-expansion-reasoning/SKILL.md",
+        "skills/context-expansion-reasoning/fixtures/cases.json",
+        "skills/context-expansion-reasoning/scripts/context_expansion_gate.py",
+        "skills/context-expansion-reasoning/scripts/semantic_field_alignment.py",
+        "skills/context-expansion-reasoning/scripts/terminology_authority_gate.py",
+        "skills/external-skill-auditor/SKILL.md",
+        "skills/implementation-tdd/SKILL.md",
+        "skills/os-architecture-decisions/SKILL.md",
+        "skills/os-drivers-hardware-qa/SKILL.md",
+        "skills/os-security-update-model/SKILL.md",
+        "skills/project-handoff/SKILL.md",
+        "skills/qa-evidence-gate/SKILL.md",
+        "skills/release-ci-integrity/SKILL.md",
+        "skills/repository-cartographer/SKILL.md",
+        "skills/research-evidence-triangulation/SKILL.md",
+        "skills/security-threat-model/SKILL.md",
+        "skills/task-contract-planner/SKILL.md",
+        "skills/test-strategy-automation/SKILL.md",
+        "skills/ux-accessibility-review/SKILL.md",
+        "skills/windows-dotnet-engineering/SKILL.md",
+        "skills/windows-performance-lab/SKILL.md",
+        "skills/windows-privacy-research/SKILL.md",
+        "skills/windows-safe-change/SKILL.md"
+      ],
+      "license": "No standalone license declared in source manifest; publication does not grant a new redistribution license."
+    }
+  ],
+  "exact_private_archive_equivalence": false,
+  "qualification": "NOT_RUN",
+  "new_license_grant": false
+}

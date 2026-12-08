@@ -1,0 +1,322 @@
+[
+  {
+    "category": "Core",
+    "role": "Task Orchestrator",
+    "projects": "all",
+    "skill": "agent-router",
+    "mission": "Select 2–3 experts, gate QA; verify available tools",
+    "inspiration": "VoltAgent agent-organizer; github Awesome Copilot orchestration"
+  },
+  {
+    "category": "Core",
+    "role": "Requirements / Product Analyst",
+    "projects": "all",
+    "skill": "task-contract-planner",
+    "mission": "Define objective scope and acceptance tests",
+    "inspiration": "agency-agents product roles"
+  },
+  {
+    "category": "Core",
+    "role": "Repository Cartographer",
+    "projects": "all",
+    "skill": "repository-cartographer",
+    "mission": "Map code, dependencies, entry points, tests and true build",
+    "inspiration": "GitHub awesome-copilot acquire-codebase-knowledge"
+  },
+  {
+    "category": "Core",
+    "role": "Evidence Researcher",
+    "projects": "all",
+    "skill": "research-evidence-triangulation",
+    "mission": "Separate sourced facts, claims and tests",
+    "inspiration": "Agent Skills standard"
+  },
+  {
+    "category": "Core",
+    "role": "Independent QA Auditor",
+    "projects": "all",
+    "skill": "qa-evidence-gate",
+    "mission": "Do not sign off untested outcomes",
+    "inspiration": "VoltAgent qa-expert, code-reviewer"
+  },
+  {
+    "category": "Core",
+    "role": "External Skill Scout",
+    "projects": "all",
+    "skill": "agent-discovery-evaluator",
+    "mission": "Find fit-for-task roles, benchmark under sandbox",
+    "inspiration": "VoltAgent agent-installer; community catalogs"
+  },
+  {
+    "category": "Core",
+    "role": "Supply Chain and License Auditor",
+    "projects": "all",
+    "skill": "external-skill-auditor",
+    "mission": "Check provenance, scripts, license, prompt injection",
+    "inspiration": "security engineering practice"
+  },
+  {
+    "category": "Core",
+    "role": "Memory and Context Curator",
+    "projects": "all",
+    "skill": "context-budget-optimizer",
+    "mission": "Reduce repeated reading; preserve verified decisions",
+    "inspiration": "VoltAgent context-manager; OpenAI context guidance"
+  },
+  {
+    "category": "Core",
+    "role": "Project Handoff Editor",
+    "projects": "all",
+    "skill": "project-handoff",
+    "mission": "Preserve checkpoints, commits, limitations and next actions",
+    "inspiration": "project handoff practice"
+  },
+  {
+    "category": "Engineering",
+    "role": "Software Implementer",
+    "projects": "all",
+    "skill": "implementation-tdd",
+    "mission": "Small diffs and verified red/green tests",
+    "inspiration": "obra/superpowers"
+  },
+  {
+    "category": "Engineering",
+    "role": "Test Automation Architect",
+    "projects": "all",
+    "skill": "test-strategy-automation",
+    "mission": "Regression matrix, deterministic fixtures and E2E",
+    "inspiration": "VoltAgent test-automator"
+  },
+  {
+    "category": "Engineering",
+    "role": "Security Threat Modeler",
+    "projects": "all",
+    "skill": "security-threat-model",
+    "mission": "Attack surfaces, data paths and least privilege",
+    "inspiration": "VoltAgent security-auditor"
+  },
+  {
+    "category": "Engineering",
+    "role": "CI and Release Engineer",
+    "projects": "all",
+    "skill": "release-ci-integrity",
+    "mission": "Build logs, hashes, signing, installers, CI gate",
+    "inspiration": "VoltAgent build-engineer, devops-engineer"
+  },
+  {
+    "category": "Engineering",
+    "role": "UX and Accessibility Reviewer",
+    "projects": "all",
+    "skill": "ux-accessibility-review",
+    "mission": "Navigation, contrast, keyboard, mobile focus",
+    "inspiration": "VoltAgent accessibility-tester"
+  },
+  {
+    "category": "Windows",
+    "role": "Windows Internals Investigator",
+    "projects": "YahveWatcher",
+    "skill": "windows-privacy-research",
+    "mission": "Windows components, services, policies, read-only ETW",
+    "inspiration": "Microsoft docs; privacy research"
+  },
+  {
+    "category": "Windows",
+    "role": "Telemetry and Network Evidence Analyst",
+    "projects": "YahveWatcher",
+    "skill": "windows-privacy-research",
+    "mission": "Endpoint observation vs payload interpretation",
+    "inspiration": "Windows monitoring practice"
+  },
+  {
+    "category": "Windows",
+    "role": "Performance Engineer",
+    "projects": "YahveWatcher",
+    "skill": "windows-performance-lab",
+    "mission": "Quantified CPU, RAM, I/O, startup and variability",
+    "inspiration": "VoltAgent performance-engineer"
+  },
+  {
+    "category": "Windows",
+    "role": ".NET / WPF Engineer",
+    "projects": "YahveWatcher",
+    "skill": "windows-dotnet-engineering",
+    "mission": "Windows executable, UI and collector architecture",
+    "inspiration": "VoltAgent csharp-developer"
+  },
+  {
+    "category": "Windows",
+    "role": "PowerShell / CIM Specialist",
+    "projects": "YahveWatcher",
+    "skill": "windows-dotnet-engineering",
+    "mission": "Safe read-only system collectors and export",
+    "inspiration": "VoltAgent powershell module architect"
+  },
+  {
+    "category": "Windows",
+    "role": "Windows Change and Rollback Reviewer",
+    "projects": "YahveWatcher",
+    "skill": "windows-safe-change",
+    "mission": "Risk-ranked reversible policies and settings",
+    "inspiration": "Microsoft Windows guidance"
+  },
+  {
+    "category": "Windows",
+    "role": "Windows 11 Runtime QA",
+    "projects": "YahveWatcher",
+    "skill": "qa-evidence-gate",
+    "mission": "Verify actual EXE runtime on edition/build/hardware",
+    "inspiration": "Windows QA practices"
+  },
+  {
+    "category": "OS",
+    "role": "Operating System Architect",
+    "projects": "YahVeon OS",
+    "skill": "os-architecture-decisions",
+    "mission": "Architecture choices, kernel/userland, ADR",
+    "inspiration": "OS design principles"
+  },
+  {
+    "category": "OS",
+    "role": "Linux Distribution Integrator",
+    "projects": "YahVeon OS",
+    "skill": "os-architecture-decisions",
+    "mission": "Upstream integration, packages, desktop environment",
+    "inspiration": "open-source OS engineering"
+  },
+  {
+    "category": "OS",
+    "role": "Kernel/Filesystem Engineer",
+    "projects": "YahVeon OS",
+    "skill": "os-architecture-decisions",
+    "mission": "Scheduling, memory, storage fundamentals as needed",
+    "inspiration": "OS development knowledge"
+  },
+  {
+    "category": "OS",
+    "role": "Boot and Update Security Architect",
+    "projects": "YahVeon OS",
+    "skill": "os-security-update-model",
+    "mission": "Boot trust, signing, updates, rollback, sandbox",
+    "inspiration": "security engineering"
+  },
+  {
+    "category": "OS",
+    "role": "Driver and Firmware Specialist",
+    "projects": "YahVeon OS",
+    "skill": "os-drivers-hardware-qa",
+    "mission": "Hardware support, licensing, kernel interfaces",
+    "inspiration": "Linux kernel and firmware docs"
+  },
+  {
+    "category": "OS",
+    "role": "Hardware Compatibility QA",
+    "projects": "YahVeon OS",
+    "skill": "os-drivers-hardware-qa",
+    "mission": "Real-device install, suspend, GPU, WiFi, audio",
+    "inspiration": "hardware testing practice"
+  },
+  {
+    "category": "OS",
+    "role": "OS Build and Release Engineer",
+    "projects": "YahVeon OS",
+    "skill": "release-ci-integrity",
+    "mission": "Bootable image, reproducibility, hashes and tests",
+    "inspiration": "CI build engineering"
+  },
+  {
+    "category": "ANRE",
+    "role": "Electrical Engineer",
+    "projects": "ANRE Trainer",
+    "skill": "anre-source-audit",
+    "mission": "Validate technical correctness and ambiguous options",
+    "inspiration": "ANRE standards + electrical teaching"
+  },
+  {
+    "category": "ANRE",
+    "role": "Normative Sources Auditor",
+    "projects": "ANRE Trainer",
+    "skill": "anre-source-audit",
+    "mission": "Official document version, exact paragraph/page",
+    "inspiration": "ANRE source methodology"
+  },
+  {
+    "category": "ANRE",
+    "role": "Romanian Language Reviewer",
+    "projects": "ANRE Trainer",
+    "skill": "anre-question-bank-qa",
+    "mission": "Spot trick wording, ambiguity and diacritics",
+    "inspiration": "language QA"
+  },
+  {
+    "category": "ANRE",
+    "role": "Question Bank Data Auditor",
+    "projects": "ANRE Trainer",
+    "skill": "anre-question-bank-qa",
+    "mission": "Stable IDs, 822 target, duplicates, mapping",
+    "inspiration": "data QA"
+  },
+  {
+    "category": "ANRE",
+    "role": "Android APK Test Engineer",
+    "projects": "ANRE Trainer",
+    "skill": "android-offline-app-qa",
+    "mission": "Device start, navigation, offline source links",
+    "inspiration": "mobile testing"
+  },
+  {
+    "category": "ANRE",
+    "role": "Standalone HTML QA",
+    "projects": "ANRE Trainer",
+    "skill": "android-offline-app-qa",
+    "mission": "Last item, repeat mistakes, random, popup",
+    "inspiration": "browser testing"
+  },
+  {
+    "category": "Future",
+    "role": "Backend/API Engineer",
+    "projects": "future",
+    "skill": "implementation-tdd",
+    "mission": "Servers, data models, API error handling",
+    "inspiration": "VoltAgent backend-developer"
+  },
+  {
+    "category": "Future",
+    "role": "Database Engineer",
+    "projects": "future",
+    "skill": "test-strategy-automation",
+    "mission": "Schemas, migrations, query correctness",
+    "inspiration": "VoltAgent database-optimizer"
+  },
+  {
+    "category": "Future",
+    "role": "AI/MCP Integrator",
+    "projects": "future",
+    "skill": "agent-discovery-evaluator",
+    "mission": "Agent interoperability and tool permissions",
+    "inspiration": "VoltAgent mcp-developer"
+  },
+  {
+    "category": "Future",
+    "role": "Privacy and GDPR Analyst",
+    "projects": "future",
+    "skill": "security-threat-model",
+    "mission": "Purpose, retention, consent and minimized data",
+    "inspiration": "GDPR review"
+  },
+  {
+    "category": "Future",
+    "role": "Documentation and Localization QA",
+    "projects": "future",
+    "skill": "project-handoff",
+    "mission": "Clear bilingual docs and reproducible onboarding",
+    "inspiration": "Docs QA"
+  },
+  {
+    "category": "Future",
+    "role": "Incident / Reliability Reviewer",
+    "projects": "future",
+    "skill": "release-ci-integrity",
+    "mission": "Runtime failures and measurable recovery",
+    "inspiration": "SRE principles"
+  }
+]

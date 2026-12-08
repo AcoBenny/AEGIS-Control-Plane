@@ -1,0 +1,8 @@
+interface:
+  display_name: Prompt Architect
+  short_description: Research, clarify, verify
+  default_prompt: 'Analizează-mi cererea cu Prompt Architect: recuperează deciziile
+    deja luate, cercetează ce se poate verifica, semnalează blocajele și creează un
+    prompt executabil fără presupuneri ascunse.'
+policy:
+  allow_implicit_invocation: true

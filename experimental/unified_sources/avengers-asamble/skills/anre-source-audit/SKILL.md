@@ -1,0 +1,21 @@
+---
+name: anre-source-audit
+description: Audit ANRE electrical licensing questions with exact source-object and version match, source citations, answer alternatives, offline references and explicit ambiguity gates.
+---
+
+# ANRE Source Audit: mandatory source-specificity gate (v0.4.3)
+
+1. Recover exact canonical ID, question, A/B/C order, key and grade before searching. Preserve hashes and source provenance.
+2. Extract the **physical/legal object and action being asked** (e.g., *horizontal service branch column with junction box*, not simply "tubes"; *contract termination*, not *disconnection*). Declare key qualifiers, applicable grade, era and conditions.
+3. For EVERY proposed normative/didactic source, record the **exact same object, action, condition, purpose, physical regime, grade and edition** and the precise paragraph/page. Compare candidate sources by scope **before** using their numeric value or answer option. Reject a generic/topic-adjacent source as definitive evidence if a more specific provision covers the question. Never silently import a general rule into a specifically regulated installation or procedure.
+4. **Context expansion mandatory for ambiguity:** inspect the source's immediate preceding and following rule, headings, notes, definitions and exceptions; extend to cross-references and competing exact-scope sources only when relevant. Apply the cross-domain `context-expansion-reasoning` rule: surrounding clues may qualify rather than contradict the general rule; do not mislabel an unqualified generic exam question as exception-specific. Give the user the relevant passage with neighboring context when asking for interpretation. Record user interpretations separately as valuable *hypotheses*, not source-certification.
+5. Mandatory source-scope preflight: run `python skills/anre-source-audit/scripts/source_scope_gate.py check evidence.json` where feasible, or manually apply equivalent fields if runtime unavailable. The structural script can return only `SCOPE_PREFLIGHT_PASS_NOT_ANSWER_APPROVAL` or `BLOCKED_SOURCE_SCOPE`, NEVER validates a technical/legal answer.
+6. For each A/B/C, document exact proof, counterexample, exception and linguistic qualifiers ("maxim", "numai", "trebuie", "poate", "de regulă"). **Eliminate contradicted alternatives but still require affirmative source support**; if a distractor can also be literally true, mark ambiguity even if the intended source value is clear. Grade and edition in the *currently applicable exam bibliography* must be proven separately.
+7. If sources disagree, record **scope/source mismatch** and re-open the specific norm before proposing a key change. Keep old conclusions in history; add an explicit superseding correction with exact old/new source and why the former was wrong. No "validated" from prior proximity or copied explanations.
+8. Require distinct source reopening and option-by-option technical/linguistic QA. Distinguish genuine independent agent review from a single-assistant checklist; preserve source access failures. No human certification or learning release without evidence.
+9. Preserve offline linkage and rights; do not distribute inaccessible standards or third-party PDFs without rights. Avoid duplicate explanation sections and highlight only directly relevant passages.
+10. Regression before handoff: `python skills/anre-source-audit/scripts/source_scope_gate.py selftest`. **NOR032 negative:** general I7 §5.2.12.3.10 (generic conduit pulling box at 25m) must be blocked for a branch-column junction-box question; **NOR032 positive research match:** PE155/1992 §3.2.10 (horizontal branch column, 15m) may pass *scope preflight only*, not final answer QA. Also include NOR027 (PE102 grade scope), NOR028 (general rule + explicit exceptions), NOR029 (unique maximum wording), NOR090 (neighboring qualified environment), and edition unknown tests.
+
+## Explicit limitations
+
+Object/scope tags and flags are supplied by the auditor; the script **cannot verify that they truthfully reflect source text**, official validity, answer uniqueness, and the current law. A PASS is only a scope-consistency preflight. Source-original verification and independent reviewer remain mandatory. For technical claims use original clauses, not copied answer keys.

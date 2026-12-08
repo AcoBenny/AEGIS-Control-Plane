@@ -1,0 +1,7 @@
+interface:
+  display_name: Architecture Visualizer
+  short_description: Make traceable editable diagrams
+  default_prompt: Folosește Architecture Visualizer ca să creezi o diagramă Mermaid
+    editabilă a arhitecturii, cu surse și ipoteze marcate separat.
+policy:
+  allow_implicit_invocation: true
