@@ -33,3 +33,9 @@ Every development batch is complete only after the appropriate branch contains t
 ## Next (supersedes previous Next only)
 
 RC11 staged, local validation only; independent exact-revision review and genuine host proof remain HOLD. UC01 historical HOLD, formal B07 review and unresolved alias admission unchanged. No further broad unchanged-source red-team loop absent material new evidence. No deployment in this batch.
+
+## RC11 experimental deployment | 2026-12-09
+
+Owner authorized private experimental deployment only. Candidate archive SHA-256 matched the RC11 test summary. Guarded update of existing `aegis-unified` from 0.3.0-rc.8 to 0.3.0-rc.11 succeeded. Post-update metadata and release listing confirm RC11 current; RC8 remains in release history. Inventory of 229 paths matched the candidate; nine selected source/manifest/test text files matched local content fingerprints. This was a targeted readback, not full installed-byte cryptographic attestation. ACP Stable 0.2.7 metadata and release unchanged. No public plugin release, merge, or CI dispatch. Private release identifiers omitted.
+
+Next: evaluate in a fresh session with RC11 explicitly selected; record observed host identity, routing and behavior without claiming isolation unless demonstrated. Independent review, host qualification, UC01 historical HOLD and other previously open obligations remain unchanged. Experimental deployment does not confer Stable acceptance or operational authority.
