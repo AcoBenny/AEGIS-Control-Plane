@@ -17,3 +17,19 @@ Independent exact-revision semantic review for critical governance changes, genu
 
 ## Next
 Review the RC10 delta and provenance, resolve mandatory independent review and host gates without repeating unchanged regressions. Candidate remains staged.
+
+## RC11 recovery checkpoint | 2026-12-09
+
+- Owner-approved scope: RT3-01/02 only, no redundant audit, no deployment, no Stable/main writes. Original RC11 preparation was interrupted before transfer and its exact bytes were unavailable. Reconstructed from exact RC10 and the original Red Team III report; new results supersede no historical verdict.
+- RT3-01: replay uses event-bound historical revalidations; checkpoints commit the consumed prefix; stale/missing/tampered/unlinked/unconsumed records and retroactive insertion fail closed. Legitimate consecutive cycles succeed without resetting attempt budgets.
+- RT3-02: strict typed nonblank canonical principal collections, exact membership, exclusion of implementer aliases and historical-source validation. These are metadata checks, not actual identity authentication.
+- Local: 236 passing test executions / 226 distinct IDs, 11 new RT3 tests, package preflight passed. Reconstructed tree 229 files, no missing/changed bytes against the tested candidate. See RC11_TEST_SUMMARY.json and RC10_AAQ_RED_TEAM_III.md. Patch includes executable tests.
+- Recovery: decode RC11.patch.gz.b64 with `base64 -d RC11.patch.gz.b64 | gzip -d > RC11.patch`; verify SHA-256 `2edaae55cadd45cf3099f62a0486e719995085e92684641f9012fc7d61713ad7`; apply to exact RC10 using `patch -p1 --batch --forward < RC11.patch`; use the original deterministic ZIP convention and verify archive SHA-256 `0a644b47b3e23dde817e258e890f441a9a6e965f62562989827d5e9154f051c5`. Previous RC6–RC10 history and rollback archives remain separate. Patch transport blob was read back and matched local bytes.
+
+## GitHub First — permanent owner-approved continuity policy
+
+Every development batch is complete only after the appropriate branch contains the reproducible source delta, executable affected tests and observed results, decisions, blockers and next milestone, with verified commit/readback. Save a durable checkpoint before large transfers; do not repeat verified work after interruption. Public repository gets only authorized public/redacted artifacts; private transcripts, credentials, live journals and private archive bytes stay separate. Record incomplete transfers as HOLD. Never substitute a conversation for the source of truth. Preserve original baselines, rollback and protected Stable; no release, merge, CI spend or deployment without separate applicable authorization. GitHub persistence is not independent certification.
+
+## Next (supersedes previous Next only)
+
+RC11 staged, local validation only; independent exact-revision review and genuine host proof remain HOLD. UC01 historical HOLD, formal B07 review and unresolved alias admission unchanged. No further broad unchanged-source red-team loop absent material new evidence. No deployment in this batch.
