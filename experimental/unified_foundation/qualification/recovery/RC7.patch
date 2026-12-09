@@ -1,0 +1,143 @@
+--- a/.codex-plugin/plugin.json
++++ b/.codex-plugin/plugin.json
+@@ -11,7 +11,7 @@
+     "developerName": "Workspace upload"
+   },
+   "name": "aegis-unified",
+-  "version": "0.3.0-rc.6",
++  "version": "0.3.0-rc.7",
+   "description": "Experimental unified governance, research, execution and specialist workflows",
+   "author": {
+     "name": "Workspace upload"
+--- a/plugin.json
++++ b/plugin.json
+@@ -1,7 +1,7 @@
+ {
+   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+   "name": "aegis-unified",
+-  "version": "0.3.0-rc.6",
++  "version": "0.3.0-rc.7",
+   "description": "Experimental unified governance, research, execution and specialist workflows",
+   "repository": "https://github.com/AcoBenny/AEGIS-Control-Plane",
+   "extensions": {
+--- a/qa/precision_preflight.py
++++ b/qa/precision_preflight.py
+@@ -12,7 +12,7 @@
+ manifest=json.loads((root/"plugin.json").read_text(encoding="utf-8"))
+ assert manifest["$schema"]=="https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
+ assert manifest["name"]=="aegis-unified"
+-assert manifest["version"]=="0.3.0-rc.6"
++assert manifest["version"]=="0.3.0-rc.7"
+ assert len(manifest["extensions"]["com.openai"]["interface"]["shortDescription"])<=30
+ expected={"prompt-architect", "docs-intelligence", "architecture-visualizer"}
+ for name in expected:
+--- a/skills/aegis-entry/scripts/discovery.py
++++ b/skills/aegis-entry/scripts/discovery.py
+@@ -5,6 +5,7 @@
+ from governed import plan_task
+ from dynamic_router import extend_assessment, qualification
+ from unified_runtime import normalize, bind, receipt_gaps
++from routing_integrity import is_unified_id
+ 
+ # Explicit classes, not an assurance ranking. None is a substitute for another.
+ PROOF_KINDS = frozenset({
+@@ -22,7 +23,7 @@
+     if unified is not None:
+         normalized,dynamic=normalize(visible,dynamic,unified)
+         visible=normalized["visible"]
+-    elif any(x.startswith("aegis-unified/") for x in visible):
++    elif any(is_unified_id(x) for x in visible):
+         raise ValueError("unified physical IDs require reviewed registry")
+     visible, observed = set(visible), set(observed)
+     current = [c for c in caps if c['id'] in visible]
+--- a/skills/aegis-entry/scripts/routing_integrity.py
++++ b/skills/aegis-entry/scripts/routing_integrity.py
+@@ -17,6 +17,7 @@
+ def digest_ok(s): return isinstance(s,str) and bool(DIGEST.fullmatch(s))
+ def nonempty(s): return isinstance(s,str) and bool(s.strip())
+ def id_ok(s): return isinstance(s,str) and bool(ID.fullmatch(s))
++def is_unified_id(s): return isinstance(s,str) and s.partition('/')[0].casefold() == 'aegis-unified'
+ 
+ def freeze_inventory(roots, expected, target):
+     """Freeze exact unpacked bytes; archive SHA and license review are separate."""
+@@ -56,6 +57,7 @@
+     """Translate observed new physical aliases, not user pins, to canonical IDs.
+     Caller must independently review alias equivalence; unreviewed/changed = HOLD.
+     External unknown/unprofiled metadata survives unchanged for the existing HSR.
++    The reserved unified namespace never uses the external fallback.
+     """
+     by_id={}; aliases={}; canonical={}; observed=set(visible)
+     if len(catalog)>4096 or len(entries)>4096: raise ValueError('catalog bound exceeded; hold and reconcile')
+@@ -66,7 +68,7 @@
+     if observed-set(by_id): raise ValueError('visible IDs missing catalog metadata')
+     for e in entries:
+         old,new=e.get('id'),e.get('physical_id')
+-        if not id_ok(old) or not id_ok(new) or old in canonical or new in aliases or old==new or not digest_ok(e.get('revision')): raise ValueError('invalid or duplicate alias')
++        if not id_ok(old) or not id_ok(new) or is_unified_id(old) or old in canonical or new in aliases or old==new or not digest_ok(e.get('revision')): raise ValueError('invalid or duplicate alias')
+         canonical[old]=e; aliases[new]=old
+     if set(canonical)&set(aliases): raise ValueError('alias chain or cycle')
+     result=[]; physical={}; holds={}
+@@ -84,6 +86,8 @@
+             selected=present[0]
+         physical[old]=selected['id']; result.append(dict(selected,id=old))
+     for k in sorted(observed-set(canonical)-set(aliases)):
++        if is_unified_id(k):
++            holds[k]='UNREGISTERED_UNIFIED_ID'; continue
+         physical[k]=k; result.append(dict(by_id[k]))
+     return {'catalog':result,'visible':sorted(physical),'physical':physical,'holds':holds,'assurance':'CALLER_REVIEWED_METADATA_ONLY'}
+ 
+--- /dev/null
++++ b/skills/aegis-entry/scripts/test_ri01.py
+@@ -0,0 +1,52 @@
++"""RI-01 deterministic tests; no host authentication or independent approval."""
++import copy
++import json
++from pathlib import Path
++import unittest
++from discovery import assess
++from routing_integrity import canonical_catalog
++from unified_runtime import complete_frozen
++from test_dynamic_integration import CAPS, OWNER, G, routing
++from strategy import compile_strategy
++
++ROOT=Path(__file__).resolve().parents[1]
++REG=json.loads((ROOT/'references/UNIFIED_REGISTRY.json').read_text())['entries']
++ENTRY=next(e for e in REG if e['physical_id']=='aegis-unified/task-contract-planner')
++PHYS=ENTRY['physical_id']; OLD=ENTRY['id']
++ROW=dict(id=PHYS,description=ENTRY['description'],revision=ENTRY['revision'])
++EXT=dict(id='third-party/design',description='external design',revision='a'*64)
++
++class RI01(unittest.TestCase):
++    def test_missing_entry_quarantined(self):
++        x=canonical_catalog([e for e in REG if e!=ENTRY],[ROW,EXT],[PHYS,EXT['id']])
++        self.assertEqual(x['holds'][PHYS],'UNREGISTERED_UNIFIED_ID')
++        self.assertEqual(x['visible'],[EXT['id']]); self.assertEqual(x['catalog'],[EXT]);self.assertNotIn(PHYS,x['physical'])
++    def test_empty_registry_and_case_variant(self):
++        for k in [PHYS,'AEGIS-UNIFIED/task-contract-planner','aegis-unified/new-skill']:
++            with self.subTest(k=k):
++                x=canonical_catalog([], [dict(ROW,id=k)], [k]);self.assertEqual(x['holds'][k],'UNREGISTERED_UNIFIED_ID');self.assertEqual(x['visible'],[])
++    def test_reserved_canonical_id_rejected(self):
++        with self.assertRaises(ValueError): canonical_catalog([dict(ENTRY,id=PHYS,physical_id='external/planner')],[ROW],[PHYS])
++    def test_reviewed_alias_and_external(self):
++        x=canonical_catalog([ENTRY],[ROW,EXT],[PHYS,EXT['id']]);self.assertEqual(x['physical'],{OLD:PHYS,EXT['id']:EXT['id']})
++    def test_unreviewed_or_stale_alias_holds(self):
++        for e,reason in [(dict(ENTRY,review_ref=None),'ALIAS_NOT_REVIEWED'),(dict(ENTRY,revision='b'*64),'BODY_OR_DESCRIPTION_MISMATCH')]:
++            x=canonical_catalog([e],[ROW],[PHYS]);self.assertEqual(x['holds'][OLD],reason);self.assertEqual(x['visible'],[])
++    def test_actual_registry_preserves_32_reviewed_and_acp_hold(self):
++        rows=[dict(id=e['physical_id'],description=e['description'],revision=e['revision']) for e in REG]
++        x=canonical_catalog(REG,rows,[r['id'] for r in rows]);self.assertEqual(len(x['visible']),32);self.assertEqual(x['holds'],{'aegis-control-plane/aegis-entry':'ALIAS_NOT_REVIEWED'})
++    def route(self, registry, *, pin=PHYS, row=ROW):
++        catalog=[dict(id=c['id'],revision='UNKNOWN',description=c['id']) for c in CAPS if c['id']!=OLD]+[row]
++        d=dict(catalog=catalog,intents=[dict(gate=G,reason='planner',evidence='reviewed output',proof_kind='ui-observation',required_skill=pin)],mappings=[dict(id=pin,revision=row['revision'],description=row['description'],gates=[G],requires=['skill_reader'],review_ref='synthetic-review')])
++        return routing(d,visible=[c['id'] for c in catalog],unified=dict(registry=registry,catalog=catalog))
++    def test_dcr_missing_entry_with_explicit_pin_and_mapping(self):
++        r=self.route([]);a=assess(**r);self.assertIn(G,a['route']['blocked']);self.assertNotIn(PHYS,a['route']['selected']);self.assertNotIn(PHYS,a['dynamic']['suggestions'][G]);self.assertEqual(a['unified_routing']['holds'][PHYS],'UNREGISTERED_UNIFIED_ID')
++    def test_frozen_acceptance_stays_blocked(self):
++        r=self.route([]);r.pop('caps');c=compile_strategy(OWNER,{},[],r,CAPS);self.assertIn(G,c['routing']['route']['blocked']);self.assertEqual(complete_frozen(c,{},[])['status'],'BLOCKED')
++    def test_no_registry_case_variant_rejected(self):
++        row=dict(ROW,id='AEGIS-UNIFIED/task-contract-planner');r=self.route([],pin=row['id'],row=row);r.pop('unified')
++        with self.assertRaises(ValueError): assess(**r)
++    def test_legitimate_external_dcr_still_routes(self):
++        a=assess(**self.route([],pin=EXT['id'],row=EXT));self.assertEqual(a['route']['assignments'][G],EXT['id'])
++
++if __name__=='__main__':unittest.main()

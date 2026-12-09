@@ -1,0 +1,9 @@
+{
+  "executions": 502,
+  "distinct_ids": 492,
+  "aaq_distinct_ids": 55,
+  "failed": 0,
+  "scope": "local deterministic implementer-side",
+  "independent_review": "NOT_RUN",
+  "host": "NOT_RUN"
+}

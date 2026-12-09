@@ -1,0 +1,338 @@
+--- a/.codex-plugin/plugin.json
++++ b/.codex-plugin/plugin.json
+@@ -11,7 +11,7 @@
+     "developerName": "Workspace upload"
+   },
+   "name": "aegis-unified",
+-  "version": "0.3.0-rc.7",
++  "version": "0.3.0-rc.8",
+   "description": "Experimental unified governance, research, execution and specialist workflows",
+   "author": {
+     "name": "Workspace upload"
+--- a/README.md
++++ b/README.md
+@@ -1,2 +1,3 @@
+-# AEGIS Unified experimental staging (B03–B05)
+-33 skill bodies, 28 protected profiles, one ACP coordinator and Cognitive Guardian. No release or redistribution grant. ACP license in ACP_LICENSE.txt; companion notices in source_notes. Exact archive, component rights, changed ACP alias review, real host activation and comparative qualification remain open.
++# AEGIS Unified 0.3.0-rc.8 Experimental
++
++33 skill bodies, 28 protected profiles, one ACP coordinator and Cognitive Guardian. Private experimental candidate; not Stable or UC01 admission. RC7 RI-01 hardening retained; RC8 consolidates the reviewed local completion-interface proposal. ACP license in ACP_LICENSE.txt; the four owner-controlled companions are granted MIT as documented in source_notes/COMPANION_LICENSE_SCOPE.md and their separate LICENSE files. Third-party terms and notices remain applicable. The original source snapshots and their historical notices are unchanged. Exact-revision independent semantic review, host execution and formal license review remain open; the registry retains its HOLD and unreviewed ACP alias. No autonomous host enforcement is claimed.
+--- a/plugin.json
++++ b/plugin.json
+@@ -1,7 +1,7 @@
+ {
+   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+   "name": "aegis-unified",
+-  "version": "0.3.0-rc.7",
++  "version": "0.3.0-rc.8",
+   "description": "Experimental unified governance, research, execution and specialist workflows",
+   "repository": "https://github.com/AcoBenny/AEGIS-Control-Plane",
+   "extensions": {
+--- a/qa/precision_preflight.py
++++ b/qa/precision_preflight.py
+@@ -12,7 +12,7 @@
+ manifest=json.loads((root/"plugin.json").read_text(encoding="utf-8"))
+ assert manifest["$schema"]=="https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
+ assert manifest["name"]=="aegis-unified"
+-assert manifest["version"]=="0.3.0-rc.7"
++assert manifest["version"]=="0.3.0-rc.8"
+ assert len(manifest["extensions"]["com.openai"]["interface"]["shortDescription"])<=30
+ expected={"prompt-architect", "docs-intelligence", "architecture-visualizer"}
+ for name in expected:
+--- a/skills/aegis-entry/references/QUALIFIED_LOCAL_INTERFACES.md
++++ b/skills/aegis-entry/references/QUALIFIED_LOCAL_INTERFACES.md
+@@ -3,7 +3,7 @@
+ Scope: deterministic source qualification at public commit ab2674727f1bf83c4954e0b266bf9568a848b82b, Windows run 47414597010 (395/395). The public reference configuration is not the complete installed private package. No fresh host smoke or independent model comparison is claimed. This paragraph records the historical 0.2.5 qualification. Stable 0.2.6 separately includes the owner-approved HSR/DCR and unified development guidance in GUIDED mode. No independent model comparison, autonomous enforcement, or shared adaptive-guidance promotion is implied. Use these interfaces only when explicitly requested and the applicable authority and trusted runtime are observed.
+ 
+ ## Proof Kinds
+-When an approved requirement explicitly supplies `proof_kind`, preserve it in the frozen owner contract; the compiler exposes `required_kinds` at acceptance. Pass that exact mapping and reviewed observations to `discovery.py completion`. Wrong proof kinds cannot substitute for required kinds. Ordinary requirements do not acquire new proof types. The corrected ACE contract validator preserves the owner-declared kind without changing mandatory rule IDs. This is metadata validation, not proof authentication. PPE receipt verification still requires a trusted evaluator; do not infer typed acceptance from its comparative metadata alone. Do not close mandatory obligations on a helper result.
++When an approved requirement explicitly supplies `proof_kind`, preserve it in the frozen owner contract; the compiler exposes `required_kinds` at acceptance. For legacy, non-Unified routes, pass that exact mapping and reviewed observations to `discovery.py completion`. For a Unified route, pass the complete original compiler contract and inspected receipts to `unified_runtime.complete_frozen` (`discovery.py complete-frozen`), or `unified_runtime.guarded_complete` (`discovery.py guarded-complete`) for cognitive routes. Do not detach the checklist, holds, or route. The legacy interface rejects supplied Unified metadata; a caller that strips every route marker is indistinguishable from a legacy caller, so its result cannot establish Unified qualification. Wrong proof kinds cannot substitute for required kinds. Ordinary requirements do not acquire new proof types. The corrected ACE contract validator preserves the owner-declared kind without changing mandatory rule IDs. This is metadata validation, not proof authentication. PPE receipt verification still requires a trusted evaluator; do not infer typed acceptance from its comparative metadata alone. Do not close mandatory obligations on a helper result.
+ 
+ ## Read-only AEE observer
+ Use only with explicit authorization and an existing owner-scoped SQLite ACP database. In a trusted local checkout run `python scripts/aee_observer.py request.json --db existing.sqlite`. The request contains `contract`, `scope` (project, version, task_class, phase), `problem`, `metric`, `comparison` (baseline, candidate, evaluation, conditions SHA-256), and `current_dependencies` (SHA-256 list). Review and provenance are caller-attested APM records, not authenticated by this CLI. It reads reviewed, matching-scope observations; at least three distinct proposals require distinct reviewed support. The SQLite connection is read-only. READY_FOR_TRIAL means eligible only; no reservation, test, write, permission, or promotion. Do not send live databases or private records to the model or public repository. Existing PPE matched trials and explicit owner approval remain mandatory for new shared adaptive guidance.
+--- a/skills/aegis-entry/scripts/discovery.py
++++ b/skills/aegis-entry/scripts/discovery.py
+@@ -63,6 +63,23 @@
+ def completion(revision, required, observations, trusted_sources, blocked,
+                *, independent=(), implementer=None, required_kinds=None,
+                dynamic=None, activation_events=(), unified_routing=None, unified_receipts=None):
++    """Legacy detached checklist only. Unified routes require the original contract.
++
++    This is an advisory interface boundary, not host enforcement. A caller that
++    strips all route metadata is indistinguishable from a genuine legacy caller.
++    """
++    if (unified_routing is not None or unified_receipts is not None
++            or (isinstance(dynamic, dict) and 'unified_bindings' in dynamic)):
++        return {'status': 'BLOCKED', 'assurance': 'METADATA_CHECK_ONLY',
++                'reason': 'FROZEN_UNIFIED_ENTRY_REQUIRED'}
++    return _check_completion(revision, required, observations, trusted_sources, blocked,
++        independent=independent, implementer=implementer, required_kinds=required_kinds,
++        dynamic=dynamic, activation_events=activation_events)
++
++
++def _check_completion(revision, required, observations, trusted_sources, blocked,
++                      *, independent=(), implementer=None, required_kinds=None,
++                      dynamic=None, activation_events=(), unified_routing=None, unified_receipts=None):
+     """Check supplied receipt metadata against a frozen checklist, not proof origin.
+     Caller must independently verify observations and retain the approved checklist.
+     Supply required_kinds from the same frozen owner contract; never infer it
+@@ -112,7 +129,7 @@
+     import argparse, json
+     from pathlib import Path
+     p = argparse.ArgumentParser(description=__doc__)
+-    p.add_argument('mode', choices=['assess', 'candidate', 'completion'])
++    p.add_argument('mode', choices=['assess', 'candidate', 'completion', 'complete-frozen', 'guarded-complete'])
+     p.add_argument('input', type=Path)
+     a = p.parse_args()
+     data = json.loads(a.input.read_text(encoding='utf-8'))
+@@ -121,6 +138,12 @@
+         result = assess(caps=caps, **data)
+     elif a.mode == 'candidate':
+         result = candidate_decision(**data)
++    elif a.mode == 'complete-frozen':
++        from unified_runtime import complete_frozen
++        result = complete_frozen(**data)
++    elif a.mode == 'guarded-complete':
++        from unified_runtime import guarded_complete
++        result = guarded_complete(**data)
+     else:
+         result = completion(**data)
+     print(json.dumps(result, sort_keys=True))
+--- a/skills/aegis-entry/scripts/strategy.py
++++ b/skills/aegis-entry/scripts/strategy.py
+@@ -188,11 +188,11 @@
+             output['directive']+=' Resolve each routed check with applicable evidence; an assignment is not evidence or approval.'
+     if 'dynamic' in contract.get('routing',{}):
+         output['dynamic_routing']=copy.deepcopy(contract['routing']['dynamic'])
+-        if phase=='accept': output['directive']+=' Pass this frozen dynamic route and inspected activation receipts to discovery.completion; require its typed evidence and preserve all other checks.'
++        if phase=='accept' and 'unified_routing' not in contract['routing']: output['directive']+=' Pass this frozen dynamic route and inspected activation receipts to discovery.completion; require its typed evidence and preserve all other checks.'
+         elif phase in ('pre','execute'): output['directive']+=' Load only the exact reviewed skill revision; record distinct read and application evidence, never count selection as execution.'
+     if 'unified_routing' in contract.get('routing',{}):
+         output['unified_routing']=copy.deepcopy(contract['routing']['unified_routing'])
+-        output['directive']+=' Resolve canonical IDs via observed physical locators. For cognitive acceptance use guarded_complete with the frozen unified route, typed physical receipts and reviewed trace; never infer activation.'
++        output['directive']+=' Resolve canonical IDs via observed physical locators. For unified acceptance use complete_frozen with the complete original compiler snapshot and inspected activation and typed physical receipts; for cognitive routes use guarded_complete with the reviewed trace as well. Never use detached discovery.completion for a unified route or infer activation.'
+         output['cognitive_guardian']={'mode':'GUIDED_OBSERVATIONS_ONLY','method':'references/COGNITIVE_GUARDIAN.md','auto_execution':False}
+         if phase in ('pre','execute','correct'):
+             output['ownership_policy']='references/SDA005_OWNERSHIP.md'
+--- /dev/null
++++ b/skills/aegis-entry/scripts/test_completion_boundary.py
+@@ -0,0 +1,80 @@
++"""Synthetic local regression of the Unified completion interface; no host or QA attestation."""
++import json
++from pathlib import Path
++import subprocess
++import sys
++import tempfile
++import unittest
++from discovery import completion
++from strategy import compile_strategy, prompt
++from unified_runtime import complete_frozen, receipt_gaps
++from test_ri01 import RI01, CAPS, OWNER, G, EXT, ENTRY, OLD, PHYS, ROW
++from test_dynamic_integration import compile_case, dynamic
++
++
++def fixture(*, external=False):
++    r=RI01().route([], **({'pin':EXT['id'], 'row':EXT} if external else {}));r.pop('caps')
++    c=compile_strategy(OWNER,{},[],r,CAPS);p=prompt(c,'accept');route=c['routing']
++    gates=set(route['route']['assignments'])|set(route['route']['blocked'])|{i['id'] for i in p['acceptance_checklist']}
++    obs={g:dict(revision='r1',status='PASS',source='fixture-reviewer',ref='synthetic-'+g,independent=True,proof_kind='ui-observation') for g in gates}
++    events=[]
++    if external:
++        a=route['dynamic']['activation_plan'][G]
++        e=dict(gate=G,id=a['id'],revision=a['revision'],description=EXT['description'],task_revision='r1',stage='LOADED',ref='synthetic-load')
++        events=[e,dict(e,stage='APPLIED',ref='synthetic-apply')]
++    return c,gates,obs,events
++
++class CompletionBoundary(unittest.TestCase):
++    def test_unified_prompt_no_detached_instruction(self):
++        c,*_=fixture();s=prompt(c,'accept')['directive'];self.assertNotIn('Pass this frozen dynamic route and inspected activation receipts to discovery.completion',s);self.assertIn('complete_frozen',s);self.assertIn('guarded_complete',s)
++    def test_legacy_prompt_still_supported(self):
++        s=prompt(compile_case(dynamic()),'accept')['directive'];self.assertIn('Pass this frozen dynamic route and inspected activation receipts to discovery.completion',s)
++    def test_raw_empty_unified_binding_rejected(self):
++        c,g,o,e=fixture(external=True);d=c['routing']['dynamic'];self.assertEqual(d['unified_bindings'],{})
++        self.assertEqual(completion('r1',g,o,['fixture-reviewer'],[],dynamic=d,activation_events=e)['reason'],'FROZEN_UNIFIED_ENTRY_REQUIRED')
++    def test_raw_explicit_unified_route_rejected(self):
++        c,g,o,e=fixture(external=True);self.assertEqual(completion('r1',g,o,['fixture-reviewer'],[],unified_routing=c['routing']['unified_routing'])['status'],'BLOCKED')
++    def test_raw_explicit_empty_receipt_rejected(self):
++        self.assertEqual(completion('r1',['x'],{},[],[],unified_receipts={})['status'],'BLOCKED')
++    def test_low_level_missing_empty_embedded_route(self):
++        self.assertEqual(receipt_gaps('r1',set(),{}, {},set(),{'unified_bindings':{}},None,None),['UNIFIED_ROUTE_REQUIRED'])
++    def test_frozen_blocked_even_with_supplied_pass(self):
++        c,g,o,e=fixture();self.assertEqual(complete_frozen(c,o,['fixture-reviewer'],implementer='fixture-author')['status'],'BLOCKED')
++    def test_frozen_external_valid(self):
++        c,g,o,e=fixture(external=True);self.assertEqual(complete_frozen(c,o,['fixture-reviewer'],implementer='fixture-author',activation_events=e)['status'],'READY_FOR_REVIEW')
++    def test_frozen_cli_blocks(self):
++        c,g,o,e=fixture()
++        with tempfile.TemporaryDirectory() as d:
++            p=Path(d)/'request.json';p.write_text(json.dumps(dict(contract=c,observations=o,trusted_sources=['fixture-reviewer'],implementer='fixture-author')))
++            result=subprocess.run([sys.executable,'-B',str(Path(__file__).with_name('discovery.py')),'complete-frozen',str(p)],capture_output=True,text=True,check=True)
++        self.assertEqual(json.loads(result.stdout)['status'],'BLOCKED')
++    def alias_case(self):
++        r=RI01().route([ENTRY]);r.pop('caps');r['dynamic']['mappings'][0]['id']=OLD
++        r['unified']['proof_kinds']={'requirements':'ui-observation'}
++        c=compile_strategy(OWNER,{},[],r,CAPS);p=prompt(c,'accept');route=c['routing']
++        gates=set(route['route']['assignments'])|set(route['route']['blocked'])|{i['id'] for i in p['acceptance_checklist']}
++        obs={g:dict(revision='r1',status='PASS',source='fixture-reviewer',ref='synthetic-'+g,independent=True,proof_kind='ui-observation') for g in gates}
++        a=route['dynamic']['activation_plan'][G];e=dict(gate=G,id=a['id'],revision=a['revision'],description=ROW['description'],task_revision='r1',stage='LOADED',ref='synthetic-activation-load')
++        events=[e,dict(e,stage='APPLIED',ref='synthetic-activation-apply')]
++        receipts={}
++        for g,b in route['unified_routing']['bindings'].items():
++            b=dict(b,gate=g,task_revision='r1',attempt='fixture-1')
++            receipts[g]=dict(attempt='fixture-1',events=[dict(b,stage='LOADED',ref='loaded-'+g),dict(b,stage='APPLIED',ref='applied-'+g)],output=dict(b,proof_kind='ui-observation',ref=obs[g]['ref']))
++        return c,obs,events,receipts
++    def test_aliased_route_requires_physical_receipts(self):
++        c,o,e,r=self.alias_case();self.assertEqual(complete_frozen(c,o,['fixture-reviewer'],implementer='fixture-author',activation_events=e)['status'],'BLOCKED')
++    def test_aliased_route_accepts_complete_fixture_metadata(self):
++        c,o,e,r=self.alias_case();self.assertEqual(complete_frozen(c,o,['fixture-reviewer'],implementer='fixture-author',activation_events=e,unified_receipts=r)['status'],'READY_FOR_REVIEW')
++    def test_aliased_route_wrong_physical_id_blocks(self):
++        c,o,e,r=self.alias_case();r[G]['events'][0]['physical_id']=OLD
++        self.assertEqual(complete_frozen(c,o,['fixture-reviewer'],implementer='fixture-author',activation_events=e,unified_receipts=r)['status'],'BLOCKED')
++    def test_guarded_cli_blocks(self):
++        c,g,o,e=fixture()
++        with tempfile.TemporaryDirectory() as d:
++            p=Path(d)/'request.json';p.write_text(json.dumps(dict(contract=c,observations=o,trusted_sources=['fixture-reviewer'],events=[],authorized=False)))
++            result=subprocess.run([sys.executable,'-B',str(Path(__file__).with_name('discovery.py')),'guarded-complete',str(p)],capture_output=True,text=True,check=True)
++            self.assertEqual(json.loads(result.stdout)['status'],'BLOCKED')
++    def test_legacy_qualified_metadata_still_ready(self):
++        o={'x':dict(revision='r1',status='PASS',source='fixture',ref='synthetic')};self.assertEqual(completion('r1',['x'],o,['fixture'],[])['status'],'READY_FOR_REVIEW')
++
++if __name__=='__main__':unittest.main()
+--- a/skills/aegis-entry/scripts/unified_runtime.py
++++ b/skills/aegis-entry/scripts/unified_runtime.py
+@@ -44,7 +44,7 @@
+     """Add checks, never replace baseline qualification. Use frozen compiler route."""
+     embedded=(dynamic or {}).get('unified_bindings')
+     if unified_routing is None:
+-        if embedded or unified_receipts: return ['UNIFIED_ROUTE_REQUIRED']
++        if embedded is not None or unified_receipts is not None: return ['UNIFIED_ROUTE_REQUIRED']
+         return []
+     bindings=unified_routing.get('bindings')
+     if not isinstance(bindings,dict) or not set(bindings)<=set(required):
+@@ -72,7 +72,7 @@
+ def complete_frozen(contract,observations,trusted_sources,*,implementer=None,activation_events=(),unified_receipts=None):
+     """Single acceptance entry for a unified compiled route; delegates to ACP."""
+     from strategy import prompt
+-    from discovery import completion,PROOF_KINDS
++    from discovery import _check_completion,PROOF_KINDS
+     p=prompt(contract,'accept')
+     if p.get('status')!='READY_GUIDED':
+         return {'status':'BLOCKED','assurance':'METADATA_CHECK_ONLY','reason':'COMPILED_CONTRACT_NOT_READY'}
+@@ -93,7 +93,7 @@
+     independent=set(u.get('independent',[]))|({'review'}&gates)
+     if not independent<=required:
+         return {'status':'BLOCKED','assurance':'METADATA_CHECK_ONLY','reason':'INDEPENDENT_GATE_MISMATCH'}
+-    return completion(p['revision'],required,observations,trusted_sources,route['route']['blocked'],
++    return _check_completion(p['revision'],required,observations,trusted_sources,route['route']['blocked'],
+         independent=independent,implementer=implementer,required_kinds=kinds,dynamic=d,
+         activation_events=activation_events,unified_routing=u,unified_receipts=unified_receipts)
+ 
+--- /dev/null
++++ b/source_notes/COMPANION_LICENSE_SCOPE.md
+@@ -0,0 +1,11 @@
++# Companion license scope
++
++Effective 2026-12-09; owner-confirmed MIT grant for the original owner-controlled code and documentation of ARA 1.0.2, DRP 0.2.0, Avengers Asamble 0.4.9 and Avengers Precision Lab 0.1.2, including incorporation into AEGIS Unified.
++
++Source snapshot baseline: e28a481a18b1f4823b6c2c6b80921bdb653ad32c.
++
++Published grant (read back from GitHub): https://github.com/AcoBenny/AEGIS-Control-Plane/blob/bee03aef55096b5fa845c0dd8c5686ddf8d006b7/experimental/unified_foundation/qualification/COMPANION_LICENSE_GRANT.md
++
++Third-party material retains its existing terms and notices; no third-party relicensing is implied. Historical PUBLIC_SOURCE_NOTICE.md files remain unchanged. The new explicit grant supplies the previously missing license for owner-controlled material. ACP MIT and third-party notices remain unchanged.
++
++This additive overlay is prepared for the next authorized experimental candidate. It is not installed, does not alter the RC7 release or registry, and does not constitute independent reviewer approval or final UC01 admission.
+--- /dev/null
++++ b/source_notes/ara-protocol/LICENSE
+@@ -0,0 +1,21 @@
++MIT License
++
++Copyright (c) 2026 AcoBenny
++
++Permission is hereby granted, free of charge, to any person obtaining a copy
++of this software and associated documentation files (the "Software"), to deal
++in the Software without restriction, including without limitation the rights
++to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
++copies of the Software, and to permit persons to whom the Software is
++furnished to do so, subject to the following conditions:
++
++The above copyright notice and this permission notice shall be included in all
++copies or substantial portions of the Software.
++
++THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
++IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
++FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
++AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
++LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
++OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
++SOFTWARE.
+--- /dev/null
++++ b/source_notes/avengers-asamble/LICENSE
+@@ -0,0 +1,21 @@
++MIT License
++
++Copyright (c) 2026 AcoBenny
++
++Permission is hereby granted, free of charge, to any person obtaining a copy
++of this software and associated documentation files (the "Software"), to deal
++in the Software without restriction, including without limitation the rights
++to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
++copies of the Software, and to permit persons to whom the Software is
++furnished to do so, subject to the following conditions:
++
++The above copyright notice and this permission notice shall be included in all
++copies or substantial portions of the Software.
++
++THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
++IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
++FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
++AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
++LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
++OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
++SOFTWARE.
+--- /dev/null
++++ b/source_notes/avengers-precision-lab/LICENSE
+@@ -0,0 +1,21 @@
++MIT License
++
++Copyright (c) 2026 AcoBenny
++
++Permission is hereby granted, free of charge, to any person obtaining a copy
++of this software and associated documentation files (the "Software"), to deal
++in the Software without restriction, including without limitation the rights
++to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
++copies of the Software, and to permit persons to whom the Software is
++furnished to do so, subject to the following conditions:
++
++The above copyright notice and this permission notice shall be included in all
++copies or substantial portions of the Software.
++
++THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
++IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
++FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
++AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
++LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
++OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
++SOFTWARE.
+--- /dev/null
++++ b/source_notes/drp-super-research/LICENSE
+@@ -0,0 +1,21 @@
++MIT License
++
++Copyright (c) 2026 AcoBenny
++
++Permission is hereby granted, free of charge, to any person obtaining a copy
++of this software and associated documentation files (the "Software"), to deal
++in the Software without restriction, including without limitation the rights
++to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
++copies of the Software, and to permit persons to whom the Software is
++furnished to do so, subject to the following conditions:
++
++The above copyright notice and this permission notice shall be included in all
++copies or substantial portions of the Software.
++
++THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
++IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
++FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
++AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
++LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
++OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
++SOFTWARE.

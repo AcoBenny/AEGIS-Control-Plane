@@ -1,0 +1,444 @@
+--- a/.codex-plugin/plugin.json
++++ b/.codex-plugin/plugin.json
+@@ -11,7 +11,7 @@
+     "developerName": "Workspace upload"
+   },
+   "name": "aegis-unified",
+-  "version": "0.3.0-rc.9",
++  "version": "0.3.0-rc.10",
+   "description": "Experimental unified governance, research, execution and specialist workflows",
+   "author": {
+     "name": "Workspace upload"
+--- a/README.md
++++ b/README.md
+@@ -1,5 +1,7 @@
+-# AEGIS Unified 0.3.0-rc.9 Experimental
++# AEGIS Unified 0.3.0-rc.10 Experimental
+ 
+ 33 skill bodies, 28 protected profiles, one ACP coordinator and Cognitive Guardian. Private experimental candidate; not Stable or UC01 admission. RC7 RI-01 hardening retained; RC8 consolidates the reviewed local completion-interface proposal. ACP license in ACP_LICENSE.txt; the four owner-controlled companions are granted MIT as documented in source_notes/COMPANION_LICENSE_SCOPE.md and their separate LICENSE files. Third-party terms and notices remain applicable. The original source snapshots and their historical notices are unchanged. Exact-revision independent semantic review, host execution and formal license review remain open; the registry retains its HOLD and unreviewed ACP alias. No autonomous host enforcement is claimed.
+ 
+ RC9 implements prospectively approved AAQ Hardened R01–R09 in the existing contract compiler, frozen acceptance and cognitive trace. See skills/aegis-entry/references/AAQ_HARDENED.md. Local metadata checks are not independent review or host certification. The historic UC01 HOLD is unchanged.
++
++RC10 hardens contrary-trace revalidation, shared attempt budgets, polling bounds, global integrity holds and checkpoint continuity. It is staged only; independent review and real host qualification remain open.
+--- a/plugin.json
++++ b/plugin.json
+@@ -1,7 +1,7 @@
+ {
+   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+   "name": "aegis-unified",
+-  "version": "0.3.0-rc.9",
++  "version": "0.3.0-rc.10",
+   "description": "Experimental unified governance, research, execution and specialist workflows",
+   "repository": "https://github.com/AcoBenny/AEGIS-Control-Plane",
+   "extensions": {
+--- a/qa/precision_preflight.py
++++ b/qa/precision_preflight.py
+@@ -12,7 +12,7 @@
+ manifest=json.loads((root/"plugin.json").read_text(encoding="utf-8"))
+ assert manifest["$schema"]=="https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
+ assert manifest["name"]=="aegis-unified"
+-assert manifest["version"]=="0.3.0-rc.9"
++assert manifest["version"]=="0.3.0-rc.10"
+ assert len(manifest["extensions"]["com.openai"]["interface"]["shortDescription"])<=30
+ expected={"prompt-architect", "docs-intelligence", "architecture-visualizer"}
+ for name in expected:
+--- a/skills/aegis-entry/SKILL.md
++++ b/skills/aegis-entry/SKILL.md
+@@ -16,9 +16,9 @@
+ 
+ Use [Unified Development](references/UNIFIED_DEVELOPMENT.md) as the common sequence for HSR/DCR, Adaptive Context Guardian, controlled technical authoring and existing acceptance. Before consequential versioned writes, check the latest target head and release against the frozen base and reconcile any concurrent delta; use an actual guarded write and readback. Do not treat this guided check or the optional read-only concurrent_guard helper as an atomic host lock. Do not start a parallel tracker or drop any previous obligation. Direct routine tasks stay direct.
+ 
+-## Adaptive Assurance & Qualification (AAQ Hardened, experimental RC9)
++## Adaptive Assurance & Qualification (AAQ Hardened, experimental RC10)
+ 
+-For new owner-approved substantial experimental work apply [AAQ Hardened](references/AAQ_HARDENED.md) prospectively using the existing compiler, frozen acceptance and Cognitive Guardian. Classify cumulative risk by actual effects; unknown or critical changes require independent semantic review. Bind evidence to its property, revision, host, origin and reviewed lineage. Scope preparation to reviewed direct, transitive and common dependencies; an unavailable host proof holds that property, not unrelated authorized work. Use the `aaq` owner-lock plan and `aaq-progress` for preparation advice; `guarded-complete` remains the full AAQ metadata gate. Preserve canonical strategy attempts and the existing checkpoint and budget. No helper authenticates observations or grants permission, operational alias admission, qualification or certification. Do not migrate old contracts, waive gates, claim UC01 PASS, or promote Stable implicitly. RC9 governance changes themselves require independent review; until admitted, use only authorized bounded experimental preparation. No new subsystem or host interception.
++For new owner-approved substantial experimental work apply [AAQ Hardened](references/AAQ_HARDENED.md) prospectively using the existing compiler, frozen acceptance and Cognitive Guardian. Classify cumulative risk by actual effects; unknown or critical changes require independent semantic review. Bind evidence to its property, revision, host, origin and reviewed lineage. Scope preparation to reviewed direct, transitive and common dependencies; an unavailable host proof holds that property, not unrelated authorized work. Use the `aaq` owner-lock plan and `aaq-progress` for preparation advice; `guarded-complete` remains the full AAQ metadata gate. Preserve canonical strategy attempts and the existing checkpoint and budget. No helper authenticates observations or grants permission, operational alias admission, qualification or certification. Do not migrate old contracts, waive gates, claim UC01 PASS, or promote Stable implicitly. RC9 and RC10 governance changes themselves require independent review; until admitted, use only authorized bounded experimental preparation. No new subsystem or host interception.
+ 
+ ## Adaptive Context & Semantic Control (GUIDED)
+ 
+--- a/skills/aegis-entry/references/AAQ_HARDENED.md
++++ b/skills/aegis-entry/references/AAQ_HARDENED.md
+@@ -1,4 +1,4 @@
+-# AAQ Hardened 1 | prospective experimental policy, RC9
++# AAQ Hardened 1 | prospective experimental policy, RC9; RC10 hardening addendum
+ 
+ Owner approval: conversation of 2026-12-09, explicit approval of R01–R09 and the adversarial consolidations. Applies prospectively to authorized experimental work. Historical UC01 remains HOLD under its original frozen rubric. Existing contracts keep their original acceptance criteria; migration requires an explicit owner-approved new contract and recorded lineage. No retrospective PASS, no Stable promotion, no implicit authority. The implementation is GUIDED and local metadata validation only; its critical governance changes require an admitted independent semantic reviewer before qualified operation or certification.
+ 
+@@ -22,8 +22,17 @@
+ 
+ The `aaq` object contains exactly `policy` (`AAQ-HARDENED-1`), `approval_ref`, `impact_ref`, `changes` (list of `{ref, impacts, paths}` for cumulative inspected changes), `implementers` (all implementation/trial participants excluded from review), `gates` (exact full frozen requirement and routed gate IDs, mapped to `{kind, property, host, isolation, independent}`), `common` (shared gate IDs), `tasks` (task IDs mapped to `{effect, depends, dependency_ref, known, completion_gate}`), and `strategies` (every frozen gate mapped to reviewed strategy descriptors `{hypothesis, target, expected_evidence, approach}`). Isolation is `not-required` or `isolated`. Effects are `read-only`, `isolated-fixture`, `local-draft`, `operational`; the last is never allowed by preparation advice. Every task has a distinct completion gate; unknown material dependencies use `known:false`. The cumulative critical impact floor requires a typed `independent-semantic-review` gate, not a synthetic proof. Every pre-existing independent gate and proof kind remains required. Exact examples are in `scripts/test_aaq_hardened.py` (synthetic only).
+ 
+-The `aaq-progress` and `guarded-complete` inputs are the complete original `contract`, `observations`, `trusted_sources`, full `events`, observed `authorized` flag, externally retained `previous` checkpoint when resuming, `implementer`, and applicable existing `activation_events` / `unified_receipts`. Every evidence observation additionally carries `aaq: {property, host, isolation, origin_ref, origin_sha256, review_ref, derived_from}`; isolation observation is `isolated`, `mixed`, or `unknown`. `derived_from` describes derivation of the report itself, not the sources it independently reviewed. Origin and review refs must resolve to actual inspected records. Use the existing trace schema, with `strategy` set to a frozen canonical digest. `control`/`PROGRESS` records inspected material change and causal parent; actual attempts are `action`, `write`, or `verify` (except reconciliation). Do not omit, reset, or replace a retained checkpoint. The helper detects inconsistency against a supplied anchor; it cannot detect an omitted or fabricated external history, authenticate ownership, prove semantic equivalence, verify actual side effects, or infer hidden dependencies. Those are mandatory human/coordinator responsibilities. No new journal, agent, paid service, or trust mechanism.
++The `aaq-progress` and `guarded-complete` inputs are the complete original `contract`, `observations`, `trusted_sources`, full `events`, observed `authorized` flag, externally retained `previous` checkpoint (including the initial empty-trace genesis anchor), `implementer`, and applicable existing `activation_events` / `unified_receipts`. Every evidence observation additionally carries `aaq: {property, host, isolation, origin_ref, origin_sha256, review_ref, derived_from}`; isolation observation is `isolated`, `mixed`, or `unknown`. `derived_from` describes derivation of the report itself, not the sources it independently reviewed. Origin and review refs must resolve to actual inspected records. Use the existing trace schema, with `strategy` set to a frozen canonical digest. `control`/`PROGRESS` records inspected material change and causal parent; actual attempts are `action`, `write`, or `verify` (except reconciliation). Do not omit, reset, or replace a retained checkpoint. The helper detects inconsistency against a supplied anchor; it cannot detect an omitted or fabricated external history, authenticate ownership, prove semantic equivalence, verify actual side effects, or infer hidden dependencies. Those are mandatory human/coordinator responsibilities. No new journal, agent, paid service, or trust mechanism.
+ 
+ ## Qualification boundary
+ 
+ The RC9 implementation changes governance and is itself critical. Local tests establish only behavior of the supplied metadata fixtures. Independent exact-revision semantic review and actual host validation remain HOLD; no admission, promotion, or historical UC01 PASS follows. The original frozen reviewer rubric and instructions are retained unchanged in the RC9 evidence packet alongside the RC8 rollback reference. Reuse actual prior evidence only where scope and dependencies still match.
++
++## RC10 Red Team II hardening
++
++- A contrary trace (failure, no delta, pending/uncertain effect, or poll) keeps its affected evidence on HOLD. A generic control/action/poll progress receipt cannot clear it. A typed verify/PROGRESS must link every outstanding contrary event, carry a distinct inspected receipt matching the observation's review reference, bind the current observation digest, and preserve the frozen revision and proof kind. Final acceptance separately verifies all proof scope and provenance. Retain the actual receipts externally; the helper cannot authenticate chronology or provenance. A newer observation that replaces a prior receipt requires a new causally bound revalidation; never infer that it clears history.
++- Count actual attempts in a shared group defined by the normalized hypothesis, target and expected evidence, independent of approach wording. Review semantic equivalence before freezing the plan; syntactic normalization cannot recognize arbitrary paraphrases or fabricated metadata. Controls require an existing attempt, causal link, and a single unconsumed material delta; polls require causal links and are bounded. Exhaustion is not PASS.
++- Require the externally retained latest anchor on every AAQ assessment, even genesis. The caller must obtain and retain the actual latest anchor independently; a forged or substituted anchor cannot be detected from untrusted input alone. Canonicalize principal spelling (NFKC/casefold/whitespace) to catch simple self-review aliases; actual principal identity and separation still require independent verification.
++- A global route/contract integrity conflict blocks all ordinary preparation recommendations, including dependency-free drafts. Investigation of the integrity fault requires separately observed authorization; no operational task receives L2 readiness from this planning API. A local dependency HOLD continues to permit genuinely independent, reviewed and authorized preparation.
++
++All historical UC01 criteria and verdicts are preserved. No new operational admission, host enforcement, or independent certification follows from this addendum.
+--- a/skills/aegis-entry/references/QUALIFIED_LOCAL_INTERFACES.md
++++ b/skills/aegis-entry/references/QUALIFIED_LOCAL_INTERFACES.md
+@@ -17,3 +17,5 @@
+ ## AAQ Hardened (RC9, experimental)
+ 
+ For prospectively owner-approved work see [AAQ Hardened](AAQ_HARDENED.md). `discovery.py aaq-progress input.json` provides only scoped preparation advice from the original owner-locked contract and reviewed observations. For an AAQ contract, `guarded-complete` is mandatory; `complete-frozen` alone is rejected. The added `independent-semantic-review` proof kind implies an independent gate. All original proof kinds and unified routing checks remain in force. No metadata result is independent review, host authentication, permission or certification.
++
++RC10 requires a caller-retained latest checkpoint even at AAQ genesis, a typed revalidation after contrary observations, and global integrity checks before scoped preparation. See the RC10 addendum in AAQ_HARDENED.md.
+--- a/skills/aegis-entry/references/UNIFIED_REGISTRY.json
++++ b/skills/aegis-entry/references/UNIFIED_REGISTRY.json
+@@ -5,7 +5,7 @@
+       "physical_id": "aegis-unified/aegis-entry",
+       "source_revision": "ac5bbb3139afdd49edf66b0c94dbcd7e149ed0eff6505d02503d9e83cc476558",
+       "path": "skills/aegis-entry/SKILL.md",
+-      "revision": "7b4ec54cfd3cd1b6784c45b6086d7812fb83439f841a652d4da29e5bf8c4b787",
++      "revision": "4e4d1de1fa9444443a4c2d02938fda6633666d26b10c3e546488daf8d279b75e",
+       "description": "Use when the user invokes ACP or AEGIS, or requests AEGIS-governed development, research, project recovery, or a governance capability probe.",
+       "review_ref": null
+     },
+--- a/skills/aegis-entry/scripts/cognitive_guardian.py
++++ b/skills/aegis-entry/scripts/cognitive_guardian.py
+@@ -45,39 +45,58 @@
+             raise ValueError('write without identity or replay of uncertain effect')
+     return p,uncertain
+ 
+-def aaq_attempt_gaps(contract,events):
+-    """Use frozen canonical strategies and the existing retained trace. No new ledger.
+-    Caller must authenticate observed deltas and preserve an external latest anchor.
++def aaq_attempt_gaps(contract,events,observations=None):
++    """Retain contrary traces until an inspected, typed revalidation is bound.
++    Caller authenticates origin, chronology, semantic grouping and latest anchor.
++    The helper checks metadata, not external truth.
+     """
+     from strategy import aaq_contract
+     if not contract.get('locked',{}).get('aaq'): return set()
+     plan=aaq_contract(contract); counts={}; last_attempt={}; last={}; material={}
++    dirty={}; polls={}; observations=observations or {}
+     for e in events:
+-        gate=e['obligation']; key=(gate,e['strategy']); outcome=e['outcome']; kind=e['kind']
+-        if e['strategy'] not in plan['strategies'].get(gate,[]):
+-            raise ValueError('AAQ strategy outside frozen identity')
+-        if gate in last and last[gate]['strategy']!=e['strategy'] and last[gate]['seq'] not in e['parents']:
++        gate=e['obligation']; outcome=e['outcome']; kind=e['kind']
++        groups=plan['strategy_groups'].get(gate,{})
++        if e['strategy'] not in groups: raise ValueError('AAQ strategy outside frozen identity')
++        key=(gate,groups[e['strategy']]); parents=set(e['parents']); previous=last.get(gate)
++        if previous and previous['strategy']!=e['strategy'] and previous['seq'] not in parents:
+             raise ValueError('AAQ alternative lacks causal anchor')
+         if kind=='control':
+-            # This is an inspected material change, never an executed retry.
+             if outcome!='PROGRESS' or e['effect'] is not None:
+                 raise ValueError('AAQ control must record only an inspected material change')
+-            if key in last_attempt and last_attempt[key] not in e['parents']:
++            if key not in last_attempt or last_attempt[key] not in parents:
+                 raise ValueError('AAQ material delta missing causal anchor')
++            if material.get(key,0)>last_attempt[key]:
++                raise ValueError('AAQ duplicate unconsumed material delta')
+             material[key]=e['seq']
+         elif kind=='poll':
+             if outcome not in ('PENDING','PROGRESS') or e['effect'] is not None:
+                 raise ValueError('AAQ invalid polling observation')
++            if previous and previous['seq'] not in parents:
++                raise ValueError('AAQ poll missing causal anchor')
++            polls[gate]=polls.get(gate,0)+1
++            if polls[gate]>3: raise ValueError('AAQ polling bound reached; reconcile actual status')
+         elif outcome!='RECONCILED':
+-            # Count successful attempts too: relabeling the third retry as
+-            # progress cannot renew the frozen strategy budget.
+             n=counts.get(key,0)
+             if n>=2: raise ValueError('AAQ equivalent attempt budget exhausted')
+-            if n and (material.get(key,0)<=last_attempt[key] or material[key] not in e['parents']):
++            if n and (material.get(key,0)<=last_attempt[key] or material[key] not in parents):
+                 raise ValueError('AAQ retry lacks reviewed material delta')
+             counts[key]=n+1; last_attempt[key]=e['seq']
++        if outcome in ('FAILED','NO_DELTA','PENDING','UNCERTAIN') or kind=='poll':
++            dirty.setdefault(gate,set()).add(e['seq'])
++        elif kind=='verify' and outcome=='PROGRESS' and gate in dirty:
++            # A control, poll, action, or generic progress receipt is not a
++            # fresh typed observation. Bind the new observation's bytes and
++            # reviewed receipt to every currently contrary causal observation.
++            obs=observations.get(gate,{})
++            meta=obs.get('aaq',{}) if isinstance(obs,dict) else {}
++            if (isinstance(meta,dict) and dirty[gate]<=parents and
++                obs.get('status')=='PASS' and obs.get('revision')==contract['locked']['revision'] and
++                obs.get('proof_kind')==contract['locked']['aaq']['gates'][gate]['kind'] and
++                meta.get('review_ref')==e['ref'] and e['delta']==digest(obs)):
++                dirty.pop(gate); polls[gate]=0
+         last[gate]=e
+-    return {g for g,e in last.items() if e['outcome'] in ('FAILED','NO_DELTA','PENDING','UNCERTAIN')}
++    return set(dirty)
+ 
+ 
+ def checkpoint(contract,events):
+@@ -92,7 +111,7 @@
+     return (previous['contract_id']==contract['contract_id'] and previous['owner_lock']==contract['owner_lock']
+             and type(n) is int and 0<=n<=len(events) and previous['trace_digest']==digest(events[:n]))
+ 
+-def assess(contract,events,*,authorized=False,previous=None,completion_requested=False,acceptance=None):
++def assess(contract,events,*,authorized=False,previous=None,completion_requested=False,acceptance=None,observations=None):
+     """Select one control; caller supplies actual reviewed observations, not thoughts."""
+     def result(control,reason,**more):
+         return dict(control=control,reason=reason,assurance='GUIDED_OBSERVATIONS_ONLY',executed=False,**more)
+@@ -100,7 +119,9 @@
+         return result('HOLD_AUTHORITY','No observed authorization for affected work.')
+     try:
+         p,uncertain=validate(contract,events)
+-        aaq_gaps=aaq_attempt_gaps(contract,events)
++        aaq_gaps=aaq_attempt_gaps(contract,events,observations)
++        if contract.get('locked',{}).get('aaq') and previous is None:
++            return result('HOLD_CONTINUITY','Externally retained latest anchor required, including genesis.')
+         if not retained(contract,events,previous):
+             return result('HOLD_CONTINUITY','Prior trace or contract changed; reconcile original checkpoint.')
+     except (ValueError,TypeError,KeyError,AttributeError,RecursionError):
+--- a/skills/aegis-entry/scripts/strategy.py
++++ b/skills/aegis-entry/scripts/strategy.py
+@@ -46,6 +46,10 @@
+     return isinstance(x,str) and bool(x.strip())
+ 
+ 
++def canonical_principal(value):
++    if not _aaq_text(value): return None
++    return ' '.join(unicodedata.normalize('NFKC',value).casefold().split())
++
+ def _aaq_list(x, label):
+     if not isinstance(x,list) or len(x)!=len(strings(x,label)):
+         raise ValueError('AAQ duplicate or invalid '+label)
+@@ -62,7 +66,8 @@
+     if not all(_aaq_text(plan[k]) for k in ('approval_ref','impact_ref')):
+         raise ValueError('AAQ scope and impact review required')
+     authors=_aaq_list(plan['implementers'],'implementers')
+-    if not authors: raise ValueError('AAQ implementer lineage required')
++    if not authors or len({canonical_principal(a) for a in authors})!=len(authors):
++        raise ValueError('AAQ implementer lineage required; canonical identities must be unique')
+     changes=plan['changes']; impacts=set(); refs=set()
+     if not isinstance(changes,list) or not changes: raise ValueError('AAQ cumulative change inventory required')
+     for row in changes:
+@@ -118,17 +123,19 @@
+     # not a worker-assigned name. Causal history still requires inspected evidence.
+     strategies=plan['strategies']
+     if not isinstance(strategies,dict) or set(strategies)!=set(specs): raise ValueError('AAQ strategy coverage')
+-    keys={}
++    keys={}; groups={}
+     for g,rows in strategies.items():
+         if not isinstance(rows,list) or not rows: raise ValueError('AAQ missing strategy')
+-        ids=[]
++        ids=[]; grouped={}
+         for row in rows:
+             if not isinstance(row,dict) or set(row)!={'hypothesis','target','expected_evidence','approach'} or not all(_aaq_text(v) for v in row.values()): raise ValueError('AAQ invalid strategy')
+             canonical={k:' '.join(unicodedata.normalize('NFKC',v).casefold().split()) for k,v in row.items()}
+             ids.append(digest(canonical))
++            # Changing approach alone does not reset a shared evidence objective.
++            grouped[ids[-1]]=digest({k:v for k,v in canonical.items() if k!='approach'})
+         if len(set(ids))!=len(ids): raise ValueError('AAQ equivalent strategy duplicate')
+-        keys[g]=ids
+-    return {'risk':'CRITICAL_OR_UNKNOWN' if critical else 'LOW_DECLARED_REVIEW_REQUIRED','impacts':sorted(impacts),'independent':sorted(independent),'closure':closure,'strategies':keys}
++        keys[g]=ids; groups[g]=grouped
++    return {'risk':'CRITICAL_OR_UNKNOWN' if critical else 'LOW_DECLARED_REVIEW_REQUIRED','impacts':sorted(impacts),'independent':sorted(independent),'closure':closure,'strategies':keys,'strategy_groups':groups}
+ 
+ 
+ def aaq_contract(contract):
+@@ -153,18 +160,18 @@
+     return info
+ 
+ 
+-def aaq_work(contract, unresolved, *, authorized=False, uncertain=False):
++def aaq_work(contract, unresolved, *, authorized=False, uncertain=False, global_hold=False):
+     """Only scope recommendations. Never authorizes effects or issues a PASS."""
+     info=aaq_contract(contract); plan=contract['locked']['aaq']; rows={}
+     for t,(required,unknown,operational) in info['closure'].items():
+         missing=required&set(unresolved)
+-        reason=('AUTHORITY_NOT_OBSERVED' if authorized is not True else 'DEPENDENCY_UNKNOWN' if unknown else 'DEPENDENCY_HOLD' if missing else
++        reason=('AUTHORITY_NOT_OBSERVED' if authorized is not True else 'GLOBAL_INTEGRITY_HOLD' if global_hold else 'DEPENDENCY_UNKNOWN' if unknown else 'DEPENDENCY_HOLD' if missing else
+                 'UNCERTAIN_EFFECT' if uncertain and plan['tasks'][t]['effect']!='read-only' else
+                 'OPERATIONAL_ACCEPTANCE_SEPARATE' if operational else 'EXISTING_CONTRACT_HOLD' if contract['status'] not in {'READY_GUIDED','PARTIAL_HOLD'} else None)
+         scope=required|{plan['tasks'][t]['completion_gate']}
+         rows[t]={'status':'HOLD' if reason else 'PREPARATION_ELIGIBLE_FOR_OWNER_REVIEW','reason':reason,'required':sorted(required),'unresolved':sorted(missing),'effect':plan['tasks'][t]['effect'],
+                  'L1':'PREPARATION_CANDIDATE' if not reason else 'HOLD',
+-                 'L2':'METADATA_READY_FOR_SCOPE_REVIEW' if authorized is True and not unknown and not uncertain and not scope&set(unresolved) and contract['status'] in {'READY_GUIDED','PARTIAL_HOLD'} else 'HOLD',
++                 'L2':'METADATA_READY_FOR_SCOPE_REVIEW' if authorized is True and not global_hold and not operational and not unknown and not uncertain and not scope&set(unresolved) and contract['status'] in {'READY_GUIDED','PARTIAL_HOLD'} else 'HOLD',
+                  'L3':'NOT_GRANTED'}
+     return {'policy':AAQ_POLICY,'risk':info['risk'],'work':rows,'assurance':'GUIDED_METADATA_ONLY','authority_granted':False,'qualification_granted':False}
+ 
+--- a/skills/aegis-entry/scripts/test_aaq_hardened.py
++++ b/skills/aegis-entry/scripts/test_aaq_hardened.py
+@@ -19,7 +19,7 @@
+     tasks={'draft':dict(effect='local-draft',depends=[],dependency_ref='dep-draft',known=True,completion_gate='R-draft'),
+            'child':dict(effect='isolated-fixture',depends=['draft','R-host'],dependency_ref='dep-child',known=True,completion_gate='R-child'),
+            'ops':dict(effect='operational',depends=['R-review'],dependency_ref='dep-ops',known=True,completion_gate='R-ops')}
+-    strategies={g:[dict(hypothesis='check '+g,target=g,expected_evidence=v['property'],approach='inspect primary'),dict(hypothesis='check '+g,target=g,expected_evidence=v['property'],approach='compare separate source')] for g,v in specs.items()}
++    strategies={g:[dict(hypothesis='check '+g,target=g,expected_evidence=v['property'],approach='inspect primary'),dict(hypothesis='verify separate source '+g,target=g,expected_evidence=v['property'],approach='compare separate source')] for g,v in specs.items()}
+     o['aaq']=dict(policy='AAQ-HARDENED-1',approval_ref='fixture-owner',impact_ref='fixture-reviewed-impact',changes=[dict(ref='fixture-diff',impacts=['routing' if critical else 'documentation'],paths=['skills/aegis-entry/scripts/strategy.py' if critical else 'docs/user-guide/tutorial.md'])],implementers=['author','author-2'],gates=specs,common=[],tasks=tasks,strategies=strategies)
+     return o
+ 
+@@ -38,9 +38,11 @@
+         self.o=owner(); self.c=compile_contract(self.o,{},[]); self.full=compile_contract(owner(host_missing=False),{},[])
+     def progress(self,c=None,obs=None,events=(),**kw):
+         c=c or self.c
++        kw.setdefault('previous',checkpoint(c,[]))
+         return aaq_progress(c,observations(c) if obs is None else obs,['reviewer','executor','author','author-2'],events=list(events),implementer='author',authorized=True,**kw)
+     def finish(self,c=None,obs=None,events=(),**kw):
+         c=c or self.full
++        kw.setdefault('previous',checkpoint(c,[]))
+         return guarded_complete(c,observations(c) if obs is None else obs,['reviewer','executor','author','author-2'],events=list(events),implementer='author',authorized=True,**kw)
+     def test_critical_cumulative_split(self):
+         o=owner(critical=False);o['aaq']['changes'].append(dict(ref='tiny',impacts=['documentation'],paths=['skills/aegis-entry/scripts/strategy.py']))
+@@ -120,15 +122,67 @@
+         self.assertEqual(self.finish(events=e)['cognitive']['control'],'HOLD_INVALID_TRACE')
+     def test_failed_attempt_cannot_hide_as_control(self):
+         self.assertEqual(self.finish(events=[event(self.full,1,kind='control')])['cognitive']['control'],'HOLD_INVALID_TRACE')
++    def _fresh(self,c,n,parents,strategy=0):
++        obs=observations(c); v=obs['R-review']
++        v['ref']='fresh-proof-'+str(n)
++        v['aaq']['review_ref']='fixture-event-'+str(n)
++        v['aaq']['origin_sha256']=hashlib.sha256(v['ref'].encode()).hexdigest()
++        return obs,event(c,n,strategy=strategy,outcome='PROGRESS',parents=parents,delta=digest(v))
+     def test_bounded_retry_with_material_delta_and_causal_anchor(self):
+-        e=[event(self.full,1),event(self.full,2,kind='control',outcome='PROGRESS',parents=[1]),event(self.full,3,outcome='PROGRESS',parents=[2])]
+-        self.assertEqual(self.finish(events=e)['status'],'READY_FOR_REVIEW')
+-    def test_material_new_evidence_reopens_review(self):
+-        e=[event(self.full,1),event(self.full,2,kind='control',outcome='PROGRESS',parents=[1])];self.assertEqual(self.finish(events=e)['status'],'READY_FOR_REVIEW')
++        v,last=self._fresh(self.full,3,[1,2]);e=[event(self.full,1),event(self.full,2,kind='control',outcome='PROGRESS',parents=[1]),last]
++        self.assertEqual(self.finish(obs=v,events=e)['status'],'READY_FOR_REVIEW')
++    def test_material_new_evidence_requires_typed_revalidation(self):
++        e=[event(self.full,1),event(self.full,2,kind='control',outcome='PROGRESS',parents=[1])]
++        self.assertEqual(self.finish(events=e)['cognitive']['control'],'HOLD_AAQ_CONTRARY_TRACE')
+     def test_failure_after_prior_pass_holds(self):
+         e=[event(self.full,1)];self.assertEqual(self.finish(events=e)['cognitive']['control'],'HOLD_AAQ_CONTRARY_TRACE')
+     def test_pivot_with_causal_link(self):
+-        e=[event(self.full,1),event(self.full,2,strategy=1,outcome='PROGRESS',parents=[1])];self.assertEqual(self.finish(events=e)['status'],'READY_FOR_REVIEW')
++        v,last=self._fresh(self.full,2,[1],strategy=1);e=[event(self.full,1),last]
++        self.assertEqual(self.finish(obs=v,events=e)['status'],'READY_FOR_REVIEW')
++    def test_poll_progress_cannot_restore_stale_proof(self):
++        e=[event(self.full,1),event(self.full,2,kind='poll',outcome='PROGRESS',parents=[1])]
++        self.assertEqual(self.finish(events=e)['cognitive']['control'],'HOLD_AAQ_CONTRARY_TRACE')
++    def test_poll_progress_without_causal_anchor(self):
++        e=[event(self.full,1),event(self.full,2,kind='poll',outcome='PROGRESS')]
++        self.assertEqual(self.finish(events=e)['cognitive']['control'],'HOLD_INVALID_TRACE')
++    def test_poll_bound_cannot_be_reset_by_progress_label(self):
++        e=[event(self.full,n,kind='poll',outcome='PROGRESS' if n==3 else 'PENDING',parents=[n-1] if n>1 else []) for n in range(1,5)]
++        self.assertEqual(self.finish(events=e)['cognitive']['control'],'HOLD_INVALID_TRACE')
++    def test_three_polls_then_fresh_verification(self):
++        e=[event(self.full,n,kind='poll',outcome='PENDING',parents=[n-1] if n>1 else []) for n in range(1,4)]
++        v,last=self._fresh(self.full,4,[1,2,3]);e.append(last)
++        self.assertEqual(self.finish(obs=v,events=e)['status'],'READY_FOR_REVIEW')
++    def test_generic_verify_progress_does_not_restore_stale_proof(self):
++        e=[event(self.full,1),event(self.full,2,kind='control',outcome='PROGRESS',parents=[1]),event(self.full,3,outcome='PROGRESS',parents=[1,2])]
++        self.assertEqual(self.finish(events=e)['cognitive']['control'],'HOLD_AAQ_CONTRARY_TRACE')
++    def test_fresh_revalidation_requires_causal_binding(self):
++        v,last=self._fresh(self.full,3,[2]);e=[event(self.full,1),event(self.full,2,kind='control',outcome='PROGRESS',parents=[1]),last]
++        self.assertEqual(self.finish(obs=v,events=e)['cognitive']['control'],'HOLD_AAQ_CONTRARY_TRACE')
++    def test_revalidation_digest_mismatch(self):
++        v,last=self._fresh(self.full,3,[1,2]);v['R-review']['ref']='wrong-proof';e=[event(self.full,1),event(self.full,2,kind='control',outcome='PROGRESS',parents=[1]),last]
++        self.assertEqual(self.finish(obs=v,events=e)['cognitive']['control'],'HOLD_AAQ_CONTRARY_TRACE')
++    def test_action_progress_cannot_restore_stale_proof(self):
++        v,last=self._fresh(self.full,3,[1,2]);last['kind']='action';e=[event(self.full,1),event(self.full,2,kind='control',outcome='PROGRESS',parents=[1]),last]
++        self.assertEqual(self.finish(obs=v,events=e)['cognitive']['control'],'HOLD_AAQ_CONTRARY_TRACE')
++    def test_repeated_control_cannot_extend_attempts(self):
++        e=[event(self.full,1),event(self.full,2,kind='control',outcome='PROGRESS',parents=[1]),event(self.full,3,kind='control',outcome='PROGRESS',parents=[1,2])]
++        self.assertEqual(self.finish(events=e)['cognitive']['control'],'HOLD_INVALID_TRACE')
++    def test_equivalent_approach_group_shares_budget(self):
++        o=owner(host_missing=False);r=o['aaq']['strategies']['R-review'];r[1]=dict(r[0],approach='examine primary');r.append(dict(r[0],approach='read primary'));c=compile_contract(o,{},[])
++        e=[event(c,1),event(c,2,kind='control',outcome='PROGRESS',parents=[1]),event(c,3,strategy=1,parents=[2]),event(c,4,strategy=1,kind='control',outcome='PROGRESS',parents=[3]),event(c,5,strategy=2,outcome='PROGRESS',parents=[4])]
++        self.assertEqual(self.finish(c,events=e)['cognitive']['control'],'HOLD_INVALID_TRACE')
++    def test_omitted_checkpoint_holds(self):
++        self.assertEqual(self.finish(previous=None)['cognitive']['control'],'HOLD_CONTINUITY')
++        self.assertEqual(self.progress(previous=None)['reason'],'TRACE_OR_CONTINUITY_HOLD')
++    def test_case_variant_cannot_self_review(self):
++        v=observations(self.full);v['R-review']['source']='AUTHOR-2'
++        x=guarded_complete(self.full,v,['AUTHOR-2','executor'],events=[],previous=checkpoint(self.full,[]),authorized=True,implementer='author')
++        self.assertEqual(x['aaq_gaps']['R-review'],'INDEPENDENT_ORIGIN_NOT_ESTABLISHED')
++    def test_global_integrity_holds_even_dependency_free_draft(self):
++        x=self.progress(self.full,unified_receipts={})
++        self.assertEqual(x['work']['draft']['reason'],'GLOBAL_INTEGRITY_HOLD');self.assertEqual(x['work']['draft']['L2'],'HOLD')
++    def test_operational_l2_not_admitted(self):
++        self.assertEqual(self.progress(self.full)['work']['ops']['L2'],'HOLD')
+     def test_pivot_without_causal_link_holds(self):
+         e=[event(self.full,1),event(self.full,2,strategy=1,outcome='PROGRESS')];self.assertEqual(self.finish(events=e)['cognitive']['control'],'HOLD_INVALID_TRACE')
+     def test_checkpoint_prefix_cannot_be_reset(self):
+--- a/skills/aegis-entry/scripts/unified_runtime.py
++++ b/skills/aegis-entry/scripts/unified_runtime.py
+@@ -71,7 +71,7 @@
+ 
+ def _aaq_evidence(contract, observations, trusted_sources, required):
+     """Strict metadata binding; independent origin/semantic equivalence must be reviewed outside Python."""
+-    from strategy import aaq_contract
++    from strategy import aaq_contract, canonical_principal
+     import re
+     info=aaq_contract(contract); plan=contract['locked']['aaq']; gaps={}; origins={}; digests={}
+     for gate in sorted(required):
+@@ -88,7 +88,7 @@
+                 not isinstance(meta['derived_from'],list) or any(not isinstance(x,str) or not x.strip() for x in meta['derived_from'])):
+             gaps[gate]='EVIDENCE_SCOPE_OR_PROVENANCE_MISMATCH'; continue
+         origins.setdefault(meta['origin_ref'],set()).add(gate); digests.setdefault(meta['origin_sha256'],set()).add(gate)
+-        if gate in info['independent'] and (obs.get('source') in plan['implementers'] or not obs.get('independent') is True or meta['derived_from']):
++        if gate in info['independent'] and (canonical_principal(obs.get('source')) in {canonical_principal(x) for x in plan['implementers']} or not obs.get('independent') is True or meta['derived_from']):
+             gaps[gate]='INDEPENDENT_ORIGIN_NOT_ESTABLISHED'
+     # Distinct gates may reuse one artifact but it cannot count as distinct independent review.
+     for group in list(origins.values())+list(digests.values()):
+@@ -149,39 +149,44 @@
+     from cognitive_guardian import validate, retained, aaq_attempt_gaps
+     if not contract.get('locked',{}).get('aaq'):
+         return {'status':'BLOCKED','reason':'AAQ_OWNER_SCOPE_REQUIRED','authority_granted':False}
+-    p=prompt(contract,'accept')
+-    all_gates=set(contract['locked']['aaq']['gates'])
+-    if p.get('status') not in {'READY_GUIDED','PARTIAL_HOLD'}:
+-        return {'status':'BLOCKED','reason':'FROZEN_CONTRACT_HOLD','authority_granted':False}
+     try:
++        p=prompt(contract,'accept')
++        all_gates=set(contract['locked']['aaq']['gates'])
++        if p.get('status') not in {'READY_GUIDED','PARTIAL_HOLD'}:
++            return {'status':'BLOCKED','reason':'FROZEN_CONTRACT_HOLD','authority_granted':False}
++        if authorized is not True:
++            return aaq_work(contract,all_gates,authorized=False)
+         _,uncertain=validate(contract,events)
+-        if not retained(contract,events,previous): raise ValueError('history lost')
+-        attempt_gaps=aaq_attempt_gaps(contract,events)
++        if previous is None or not retained(contract,events,previous): raise ValueError('latest anchor missing or history lost')
++        attempt_gaps=aaq_attempt_gaps(contract,events,observations)
++        base=_evaluate_frozen(contract,observations,trusted_sources,implementer=implementer,activation_events=activation_events,unified_receipts=unified_receipts,planning=True)
+     except (ValueError,TypeError,KeyError,AttributeError,RecursionError):
+         return {'status':'BLOCKED','reason':'TRACE_OR_CONTINUITY_HOLD','authority_granted':False}
+-    if authorized is not True:
+-        return aaq_work(contract,all_gates,authorized=False)
+-    base=_evaluate_frozen(contract,observations,trusted_sources,implementer=implementer,activation_events=activation_events,unified_receipts=unified_receipts,planning=True)
+     missing=set(base.get('missing',[]))|set(base.get('blocked',[]))|set(uncertain.values())|set(attempt_gaps)
+     alias_gaps=base.get('unified_gaps',[])
++    global_gap=False
+     if alias_gaps:
+-        bindings=set(contract.get('routing',{}).get('unified_routing',{}).get('bindings',{}))
++        bindings=set((contract.get('routing',{}).get('unified_routing') or {}).get('bindings',{}))
+         # All bound aliases are held when their joint receipt validation stops
+         # early. A route-integrity conflict or unexpected receipt is global.
+         global_gap=any(g in {'UNIFIED_ROUTE_REQUIRED','INVALID_UNIFIED_BINDINGS','UNIFIED_BINDINGS_CHANGED'} for g in alias_gaps)
+         extra=set(unified_receipts or {})-bindings
+-        missing|=all_gates if global_gap or extra or not bindings else bindings
++        global_gap=global_gap or bool(extra) or not bindings
++        missing|=all_gates if global_gap else bindings
+     if base.get('reason') or (base['status']=='BLOCKED' and not missing):
+-        missing|=all_gates
+-    out=aaq_work(contract,missing,authorized=True,uncertain=bool(uncertain))
++        global_gap=True; missing|=all_gates
++    out=aaq_work(contract,missing,authorized=True,uncertain=bool(uncertain),global_hold=global_gap)
+     out.update(status='SCOPED_PREPARATION_ONLY',unresolved=sorted(missing),full_acceptance='HOLD' if base['status']!='READY_FOR_REVIEW' or uncertain or attempt_gaps else 'METADATA_CHECK_ONLY',formal_certification='NOT_GRANTED',attempt_holds=sorted(attempt_gaps))
+     return out
+ 
+ def guarded_complete(contract, observations, trusted_sources, *, events, authorized=False, previous=None, implementer=None, activation_events=(), unified_receipts=None):
+     from cognitive_guardian import assess
+-    prior=assess(contract,events,authorized=authorized,previous=previous)
++    prior=assess(contract,events,authorized=authorized,previous=previous,observations=observations)
+     if prior['control'].startswith('HOLD') or prior['control']=='RECONCILE_EFFECT':
+         return {'status':'BLOCKED','assurance':'METADATA_CHECK_ONLY','cognitive':prior}
+-    base=_evaluate_frozen(contract,observations,trusted_sources,implementer=implementer,activation_events=activation_events,unified_receipts=unified_receipts)
+-    control=assess(contract,events,authorized=authorized,previous=previous,completion_requested=True,acceptance=base)
++    try:
++        base=_evaluate_frozen(contract,observations,trusted_sources,implementer=implementer,activation_events=activation_events,unified_receipts=unified_receipts)
++    except (ValueError,TypeError,KeyError,AttributeError,RecursionError):
++        return {'status':'BLOCKED','assurance':'METADATA_CHECK_ONLY','reason':'FROZEN_INTEGRITY_HOLD'}
++    control=assess(contract,events,authorized=authorized,previous=previous,completion_requested=True,acceptance=base,observations=observations)
+     return {**base,'status':base['status'] if control['control']=='STOP_READY_FOR_REVIEW' else 'BLOCKED','cognitive':control}

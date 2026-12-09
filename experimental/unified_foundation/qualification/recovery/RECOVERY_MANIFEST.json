@@ -1,0 +1,91 @@
+{
+  "schema": "AEGIS-EXPERIMENTAL-RECOVERY-1",
+  "scope": "public-source-only",
+  "historical_base": {
+    "version": "0.3.0-rc.6",
+    "archive_sha256": "209e835932e27d600642a0b9f8263eeb14a24317aa375970d9416123e510156a"
+  },
+  "revisions": [
+    {
+      "version": "0.3.0-rc.7",
+      "base_sha256": "209e835932e27d600642a0b9f8263eeb14a24317aa375970d9416123e510156a",
+      "archive_sha256": "b2e0e3076d70e2388d328febe7f1d4a6b365a4d9a27ed7ff3160c3857aea72f2",
+      "patch": "RC7.patch",
+      "patch_sha256": "256c629f8acc8917fca0b37631e587ce2c7eeeee08d8a507feb1feeaa35d2331",
+      "changes": {
+        ".codex-plugin/plugin.json": "68b7b357d8392a8c8ccfc0da65caeb8fe411a3887c5f6c845c4c1a298edc654b",
+        "plugin.json": "43ce55f759c47dca2209a3679cf7b0c9025f97e0e9405b674852d9a9175c3a18",
+        "qa/precision_preflight.py": "99be48732ff18813de7140909c754a2e25b824f564dec41533bc138fd95405c4",
+        "skills/aegis-entry/scripts/discovery.py": "4c5862d78d61a328de52ee9eee88ade90376c48c5d97ca0220f3d294e38f31af",
+        "skills/aegis-entry/scripts/routing_integrity.py": "83c85fdab2e13410aae60bbc85d0c9a0bc9b9459dc33ba45de8f9ca49aab7cfe",
+        "skills/aegis-entry/scripts/test_ri01.py": "552337cfccd8d5d9b333e68900a22dc7cb011066ed7e96d665d79115aa97f816"
+      }
+    },
+    {
+      "version": "0.3.0-rc.8",
+      "base_sha256": "b2e0e3076d70e2388d328febe7f1d4a6b365a4d9a27ed7ff3160c3857aea72f2",
+      "archive_sha256": "94062fad63154d265ac80cb14ff410d11660a334b0801159b677f0d3ba06688f",
+      "patch": "RC8.patch",
+      "patch_sha256": "b9d75ce24ca1428140e97cff32a91dd7c3f0cd8d5c62a06609d6ee266125c50f",
+      "changes": {
+        ".codex-plugin/plugin.json": "c601064e8e0e9113f37a78a16f3bbfcece6dc344dc26b5d82be25019d32343e1",
+        "README.md": "7add735a05f5cc757c28be2643cf8a9a7dc88525dc566d406f9dfbdb704fa18b",
+        "plugin.json": "bebfd5c985470e5d42abf10d89f98c1a693c5c7e5d0e907ab81717a6e2a162f4",
+        "qa/precision_preflight.py": "c2967d5c879346ae6a3dd46a8e887b517cc026e3ff7d27a85fffac437c9c89f6",
+        "skills/aegis-entry/references/QUALIFIED_LOCAL_INTERFACES.md": "e14e5730f92df38cda41502d4ef9132c0ddf481f23be7214b7cee5ad3ce5da78",
+        "skills/aegis-entry/scripts/discovery.py": "ec1e87844b3b39fad4b98218aaaab04b5b55cf318181cb1d60e074e2a5ac41d8",
+        "skills/aegis-entry/scripts/strategy.py": "5f52ec4cd9f60909af907cbaf5e999cd2988c62e9dc2fa4a0dfbf130e56e7c10",
+        "skills/aegis-entry/scripts/test_completion_boundary.py": "981cb5060599533cc6cd7e6a8794f469737fe938695a6eccbd896ea35c17f934",
+        "skills/aegis-entry/scripts/unified_runtime.py": "db6c07e458949e36ec11c954da088729a9cb9a35a302f746f67b44de8bc08e48",
+        "source_notes/COMPANION_LICENSE_SCOPE.md": "b4a6d1961be59048afc6a9521e485058ab54b950135ec5e749937c17a057fd3d",
+        "source_notes/ara-protocol/LICENSE": "752c895d02f93c6ca2897a7b8616da56118b99dec5e97947423af47f432270ef",
+        "source_notes/avengers-asamble/LICENSE": "752c895d02f93c6ca2897a7b8616da56118b99dec5e97947423af47f432270ef",
+        "source_notes/avengers-precision-lab/LICENSE": "752c895d02f93c6ca2897a7b8616da56118b99dec5e97947423af47f432270ef",
+        "source_notes/drp-super-research/LICENSE": "752c895d02f93c6ca2897a7b8616da56118b99dec5e97947423af47f432270ef"
+      }
+    },
+    {
+      "version": "0.3.0-rc.9",
+      "base_sha256": "94062fad63154d265ac80cb14ff410d11660a334b0801159b677f0d3ba06688f",
+      "archive_sha256": "46a92b17627742731430eba4e39c50257be73fdef9ed7e1b861398f0ea1b195c",
+      "patch": "RC9.patch",
+      "patch_sha256": "3c0c851bea21487f1e302254f9cf98ede40a15917445fd1d43fb7e7867632be0",
+      "changes": {
+        ".codex-plugin/plugin.json": "b657cf859e216415d984f9c62168d37bf3c1d0f1ee37a94ddc6f694b7fe41c23",
+        "README.md": "97946ab5f36c3eb672a3ac5571281140ff865731a0f29f3de082345531249da9",
+        "plugin.json": "bd025aee07dfb4e2508c5079253d36ab03264499b858939efa2371ff92fbe88c",
+        "qa/precision_preflight.py": "4f7df38046c335de5274d01c801238dbe6a86825a0889926cc9d9ae9cf90df9a",
+        "skills/aegis-entry/SKILL.md": "7b4ec54cfd3cd1b6784c45b6086d7812fb83439f841a652d4da29e5bf8c4b787",
+        "skills/aegis-entry/references/AAQ_HARDENED.md": "3446ad3e9d94057c76681d8d077e7f03782e8d14e51c9b445598b67c87e84c81",
+        "skills/aegis-entry/references/QUALIFIED_LOCAL_INTERFACES.md": "08cd3d6466d11f8fd8eaa698f6c6d15d6e2b4a051231e0a7a15cdf24845f6611",
+        "skills/aegis-entry/references/UNIFIED_REGISTRY.json": "50c462b63da93be052eab210f49510333e3b37db1633c881fcd04e7787ff533c",
+        "skills/aegis-entry/scripts/cognitive_guardian.py": "e293c7e75756a8b943dfd94e6bbcb30c09b61502e8089855c4f7bda9f9aa91ec",
+        "skills/aegis-entry/scripts/discovery.py": "b0bc704315b1c31443ea63bef56b267a07b41b4a1bae350a2beadb48624fbcc4",
+        "skills/aegis-entry/scripts/strategy.py": "c5e12f676b822072cf580cbfeac60f49b471bd62aef6305b83a51240b08ec657",
+        "skills/aegis-entry/scripts/test_aaq_hardened.py": "74aace6513d5593d4920514a22a01887910c6f6306859c3b60704ecd8c9cef48",
+        "skills/aegis-entry/scripts/unified_runtime.py": "598766e6c424c934c588237a0a8042c151bbc62923382ba967825eef19a31769"
+      }
+    },
+    {
+      "version": "0.3.0-rc.10",
+      "base_sha256": "46a92b17627742731430eba4e39c50257be73fdef9ed7e1b861398f0ea1b195c",
+      "archive_sha256": "5c43b8d4c9c05905d14a0787cc35cb1219e0b3ea875eb606f998908e4c87b0a0",
+      "patch": "RC10.patch",
+      "patch_sha256": "f542970cc8205524325b63569c714cd52b7dfb8d677e2d4dcbe17f42d2df49b5",
+      "changes": {
+        ".codex-plugin/plugin.json": "409634d65863151e00fa944147fc55936b88d8853e7bed3b155d16e73939bad6",
+        "README.md": "07b56aec18c6474f2848d28cfdc545c42ca98d5199c443114bf5b3caa4d8fd24",
+        "plugin.json": "a1c1d587bdb84f15f2e79617ae828faaac50093d331bdec1eff06c337cd25e1b",
+        "qa/precision_preflight.py": "67b2b2b3469a558dc3c2f503d4e20364d45aaf4ba972a09c80d28b115b79a767",
+        "skills/aegis-entry/SKILL.md": "4e4d1de1fa9444443a4c2d02938fda6633666d26b10c3e546488daf8d279b75e",
+        "skills/aegis-entry/references/AAQ_HARDENED.md": "36d09b9f123496553550e04b4cb236eabda1afcf7254c5307e2c5e149d0a9e45",
+        "skills/aegis-entry/references/QUALIFIED_LOCAL_INTERFACES.md": "4a81ef8b4a9539cbbe69335494ccd4de6d72629fa70f85e4eaa9f76c94a06ead",
+        "skills/aegis-entry/references/UNIFIED_REGISTRY.json": "0a54ab6403bcaa24fbad5adaaf9626e5f93e52b99bf333c8e080891565a924bb",
+        "skills/aegis-entry/scripts/cognitive_guardian.py": "c37b62c0ec27a5232b08ac994344ee237abffbc491e367ec1ff949a68f30651e",
+        "skills/aegis-entry/scripts/strategy.py": "d0013ee0565402e41cc549be952be9b1b17f7305931de95b0f56a3ebafded5b3",
+        "skills/aegis-entry/scripts/test_aaq_hardened.py": "01d0be058edde948fba21b2be14401a2d6524f410a9bf1c475218671f1f7accc",
+        "skills/aegis-entry/scripts/unified_runtime.py": "4220ce02e79fc4b0da889d4d56a727d52ce599fa05aa5c341e4c8869603d0ad6"
+      }
+    }
+  ]
+}

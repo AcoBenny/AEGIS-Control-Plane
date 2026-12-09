@@ -1,0 +1,706 @@
+--- a/.codex-plugin/plugin.json
++++ b/.codex-plugin/plugin.json
+@@ -11,7 +11,7 @@
+     "developerName": "Workspace upload"
+   },
+   "name": "aegis-unified",
+-  "version": "0.3.0-rc.8",
++  "version": "0.3.0-rc.9",
+   "description": "Experimental unified governance, research, execution and specialist workflows",
+   "author": {
+     "name": "Workspace upload"
+--- a/README.md
++++ b/README.md
+@@ -1,3 +1,5 @@
+-# AEGIS Unified 0.3.0-rc.8 Experimental
++# AEGIS Unified 0.3.0-rc.9 Experimental
+ 
+ 33 skill bodies, 28 protected profiles, one ACP coordinator and Cognitive Guardian. Private experimental candidate; not Stable or UC01 admission. RC7 RI-01 hardening retained; RC8 consolidates the reviewed local completion-interface proposal. ACP license in ACP_LICENSE.txt; the four owner-controlled companions are granted MIT as documented in source_notes/COMPANION_LICENSE_SCOPE.md and their separate LICENSE files. Third-party terms and notices remain applicable. The original source snapshots and their historical notices are unchanged. Exact-revision independent semantic review, host execution and formal license review remain open; the registry retains its HOLD and unreviewed ACP alias. No autonomous host enforcement is claimed.
++
++RC9 implements prospectively approved AAQ Hardened R01–R09 in the existing contract compiler, frozen acceptance and cognitive trace. See skills/aegis-entry/references/AAQ_HARDENED.md. Local metadata checks are not independent review or host certification. The historic UC01 HOLD is unchanged.
+--- a/plugin.json
++++ b/plugin.json
+@@ -1,7 +1,7 @@
+ {
+   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+   "name": "aegis-unified",
+-  "version": "0.3.0-rc.8",
++  "version": "0.3.0-rc.9",
+   "description": "Experimental unified governance, research, execution and specialist workflows",
+   "repository": "https://github.com/AcoBenny/AEGIS-Control-Plane",
+   "extensions": {
+--- a/qa/precision_preflight.py
++++ b/qa/precision_preflight.py
+@@ -12,7 +12,7 @@
+ manifest=json.loads((root/"plugin.json").read_text(encoding="utf-8"))
+ assert manifest["$schema"]=="https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
+ assert manifest["name"]=="aegis-unified"
+-assert manifest["version"]=="0.3.0-rc.8"
++assert manifest["version"]=="0.3.0-rc.9"
+ assert len(manifest["extensions"]["com.openai"]["interface"]["shortDescription"])<=30
+ expected={"prompt-architect", "docs-intelligence", "architecture-visualizer"}
+ for name in expected:
+--- a/skills/aegis-entry/SKILL.md
++++ b/skills/aegis-entry/SKILL.md
+@@ -15,6 +15,10 @@
+ ## Unified development procedure (substantial work)
+ 
+ Use [Unified Development](references/UNIFIED_DEVELOPMENT.md) as the common sequence for HSR/DCR, Adaptive Context Guardian, controlled technical authoring and existing acceptance. Before consequential versioned writes, check the latest target head and release against the frozen base and reconcile any concurrent delta; use an actual guarded write and readback. Do not treat this guided check or the optional read-only concurrent_guard helper as an atomic host lock. Do not start a parallel tracker or drop any previous obligation. Direct routine tasks stay direct.
++
++## Adaptive Assurance & Qualification (AAQ Hardened, experimental RC9)
++
++For new owner-approved substantial experimental work apply [AAQ Hardened](references/AAQ_HARDENED.md) prospectively using the existing compiler, frozen acceptance and Cognitive Guardian. Classify cumulative risk by actual effects; unknown or critical changes require independent semantic review. Bind evidence to its property, revision, host, origin and reviewed lineage. Scope preparation to reviewed direct, transitive and common dependencies; an unavailable host proof holds that property, not unrelated authorized work. Use the `aaq` owner-lock plan and `aaq-progress` for preparation advice; `guarded-complete` remains the full AAQ metadata gate. Preserve canonical strategy attempts and the existing checkpoint and budget. No helper authenticates observations or grants permission, operational alias admission, qualification or certification. Do not migrate old contracts, waive gates, claim UC01 PASS, or promote Stable implicitly. RC9 governance changes themselves require independent review; until admitted, use only authorized bounded experimental preparation. No new subsystem or host interception.
+ 
+ ## Adaptive Context & Semantic Control (GUIDED)
+ 
+--- /dev/null
++++ b/skills/aegis-entry/references/AAQ_HARDENED.md
+@@ -0,0 +1,29 @@
++# AAQ Hardened 1 | prospective experimental policy, RC9
++
++Owner approval: conversation of 2026-12-09, explicit approval of R01–R09 and the adversarial consolidations. Applies prospectively to authorized experimental work. Historical UC01 remains HOLD under its original frozen rubric. Existing contracts keep their original acceptance criteria; migration requires an explicit owner-approved new contract and recorded lineage. No retrospective PASS, no Stable promotion, no implicit authority. The implementation is GUIDED and local metadata validation only; its critical governance changes require an admitted independent semantic reviewer before qualified operation or certification.
++
++## Normative rules
++
++- **R01 Risk-Based Independent Review.** Classify the actual cumulative effects and dependency footprint, not the size, label, stage, or split of a change. Routing, authorization, security, evidence integrity, budget, acceptance, policy, shared runtime, and unknown risk require independent semantic review. Low risk is only a reviewed declaration for bounded noncritical work, never inferred from extension or label alone. Preserve the full inspected change inventory, impact and review references. The local helper conservatively escalates paths outside narrow user-guide/presentation candidates; even those candidates require semantic review of impact before treating them as low. No worker may waive a required gate.
++- **R02 Functional Independence.** Identify the evaluator, verify separation from all implementers and trial executors, source access, and scope. A different model/session is neither necessary nor sufficient by itself. A self-review or transformed copy of another report is not independent. Caller must verify actual reviewer identity and lineage; metadata cannot authenticate it.
++- **R03 Evidence Equivalence.** Freeze property, revision, proof kind, host/scope and isolation before assessment. Alternative observations must establish the same property under those conditions, and their provenance and equivalence must be actually reviewed. No substitution across proof kinds, revisions, or host boundaries. Missing evidence is HOLD only for its actual dependency scope; global integrity conflicts still hold all affected actions.
++- **R04 Host Capability Awareness.** Verify concrete available capabilities and negative observations; distinguish missing capability from a defect. Record mixed/unknown host without claiming isolation. Do not waive required host evidence, or represent a local run as authenticated hosted execution. An unavailable host feature cannot prove a PASS.
++- **R05 Evidence Integrity.** Source, fixture, real execution, independent semantic review, and hashes are distinct evidence types; preserve origin ref/digest, reviewed property, host, revision, review ref, and derivation lineage. Reuse an artifact when appropriate but do not count it twice as independent corroboration. A derivative report is not a new independent origin. Caller must inspect exact bytes and semantic meaning; a hash or a label alone does not establish truth.
++- **R06 Controlled Experimental Admission.** Restrict unqualified work to explicitly authorized, isolated local fixtures, read-only work, or reversible local drafts without operational effects. Existing canonical router, physical pin and fail-closed alias admission remain unchanged. No operational routing with ambiguous/unreviewed identities, no external writes, no permission escalation, no Stable change by virtue of an AAQ label. Test an unapproved alias as an inert fixture, not as an admitted route.
++- **R07 Graduated Acceptance.** Distinguish L1 experimental preparation, L2 functional qualification of exact property/component/revision/host, and L3 formal certification. No implicit promotion. Helpers report only L1 preparation candidate and L2 metadata ready for scoped review, never qualification or L3. Formal acceptance uses the full frozen acceptance contract and independent review for critical changes; no level grants operational authority. GUIDED/GATED/MEDIATED remain separate control modes. Original UC01 HOLD is historical, not reclassified.
++- **R08 Dependency-Scoped Blocking.** Freeze direct, transitive and shared dependency gates from reviewed scope. A predecessor task requires its explicit completion gate, not mere eligibility. Unknown material dependencies HOLD their dependent subgraph. Malformed graphs, missing gate coverage, ambiguous identity or corrupted common integrity HOLD until reconciled. Only explicitly authorized preparation with no unmet material dependencies may continue. An uncertain effect cannot be replayed; non-read-only preparation also stays on hold while an uncertain effect exists. No claim that all dependencies are known without reviewed evidence. Do not open UC02 dependent work using this policy to bypass UC01.
++- **R09 Evidence Convergence.** Reuse valid exact-scope observations. Retain the same existing cognitive trace/ACE budget and externally retained latest checkpoint across agent/session/rename/handoff. Freeze semantic strategy identities (hypothesis, target, expected evidence, approach); normalize presentation, review semantic equivalence, and share history for equivalent attempts. At most two actual attempts per frozen identity, including successes; retry only after causally linked inspected material change. An alternative must be genuinely distinct and reviewed before being added, with causal linkage and original budget. A `control` PROGRESS row represents an inspected material change, not an executed retry. Existing uncertain-effect and polling rules remain mandatory. No budget or gate reset by replan; exhaustion leaves HOLD or requires an authorized materially different route. New evidence may reopen the affected observation, not silently renew an exhausted strategy. No compulsory repetition of valid results.
++
++## Integration, not a second control plane
++
++`strategy.compile_contract` and `compile_strategy` accept an owner-supplied optional `aaq` object, frozen into the existing owner lock. For new substantial AAQ work compile the complete reviewed plan; if it is unavailable, do not claim scoped AAQ qualification. Legacy contracts stay on the original gate path; do not strip the AAQ object on resume. The phase prompt exposes the scope and canonical strategy IDs. `discovery.py aaq-progress input.json` calls the same frozen checks for scoped preparation advice. `discovery.py guarded-complete input.json` is the required AAQ metadata acceptance entry and uses the existing Cognitive Guardian and unified receipt checks. `complete-frozen` rejects an AAQ contract to avoid omitting trace checks. Do not use the detached legacy completion API for AAQ. All helpers remain advisory and cannot intercept native host actions.
++
++### Owner-locked plan format
++
++The `aaq` object contains exactly `policy` (`AAQ-HARDENED-1`), `approval_ref`, `impact_ref`, `changes` (list of `{ref, impacts, paths}` for cumulative inspected changes), `implementers` (all implementation/trial participants excluded from review), `gates` (exact full frozen requirement and routed gate IDs, mapped to `{kind, property, host, isolation, independent}`), `common` (shared gate IDs), `tasks` (task IDs mapped to `{effect, depends, dependency_ref, known, completion_gate}`), and `strategies` (every frozen gate mapped to reviewed strategy descriptors `{hypothesis, target, expected_evidence, approach}`). Isolation is `not-required` or `isolated`. Effects are `read-only`, `isolated-fixture`, `local-draft`, `operational`; the last is never allowed by preparation advice. Every task has a distinct completion gate; unknown material dependencies use `known:false`. The cumulative critical impact floor requires a typed `independent-semantic-review` gate, not a synthetic proof. Every pre-existing independent gate and proof kind remains required. Exact examples are in `scripts/test_aaq_hardened.py` (synthetic only).
++
++The `aaq-progress` and `guarded-complete` inputs are the complete original `contract`, `observations`, `trusted_sources`, full `events`, observed `authorized` flag, externally retained `previous` checkpoint when resuming, `implementer`, and applicable existing `activation_events` / `unified_receipts`. Every evidence observation additionally carries `aaq: {property, host, isolation, origin_ref, origin_sha256, review_ref, derived_from}`; isolation observation is `isolated`, `mixed`, or `unknown`. `derived_from` describes derivation of the report itself, not the sources it independently reviewed. Origin and review refs must resolve to actual inspected records. Use the existing trace schema, with `strategy` set to a frozen canonical digest. `control`/`PROGRESS` records inspected material change and causal parent; actual attempts are `action`, `write`, or `verify` (except reconciliation). Do not omit, reset, or replace a retained checkpoint. The helper detects inconsistency against a supplied anchor; it cannot detect an omitted or fabricated external history, authenticate ownership, prove semantic equivalence, verify actual side effects, or infer hidden dependencies. Those are mandatory human/coordinator responsibilities. No new journal, agent, paid service, or trust mechanism.
++
++## Qualification boundary
++
++The RC9 implementation changes governance and is itself critical. Local tests establish only behavior of the supplied metadata fixtures. Independent exact-revision semantic review and actual host validation remain HOLD; no admission, promotion, or historical UC01 PASS follows. The original frozen reviewer rubric and instructions are retained unchanged in the RC9 evidence packet alongside the RC8 rollback reference. Reuse actual prior evidence only where scope and dependencies still match.
+--- a/skills/aegis-entry/references/QUALIFIED_LOCAL_INTERFACES.md
++++ b/skills/aegis-entry/references/QUALIFIED_LOCAL_INTERFACES.md
+@@ -13,3 +13,7 @@
+ 
+ ## Evidence integrity hardening (AEGIS-038)
+ The helper rejects nonempty change inventories between identical revision pins, identical rename/copy endpoints, exact duplicate change rows, blank IDs, duplicate JSON object keys and excessive rule/match fan-out (100000 obligation references). Legitimate copies sharing a source remain valid. Use indexed path prefixes and union overlapping obligations; reject excessive output rather than truncate mandatory information. DRP Pulse returns METADATA_REVIEW for a changed or lost publication date even with identical evidence bytes. Content changes and stale/blocked observations retain precedence. This identifies a review need, never proves semantic novelty, waives an obligation or changes authorization.
++
++## AAQ Hardened (RC9, experimental)
++
++For prospectively owner-approved work see [AAQ Hardened](AAQ_HARDENED.md). `discovery.py aaq-progress input.json` provides only scoped preparation advice from the original owner-locked contract and reviewed observations. For an AAQ contract, `guarded-complete` is mandatory; `complete-frozen` alone is rejected. The added `independent-semantic-review` proof kind implies an independent gate. All original proof kinds and unified routing checks remain in force. No metadata result is independent review, host authentication, permission or certification.
+--- a/skills/aegis-entry/references/UNIFIED_REGISTRY.json
++++ b/skills/aegis-entry/references/UNIFIED_REGISTRY.json
+@@ -5,7 +5,7 @@
+       "physical_id": "aegis-unified/aegis-entry",
+       "source_revision": "ac5bbb3139afdd49edf66b0c94dbcd7e149ed0eff6505d02503d9e83cc476558",
+       "path": "skills/aegis-entry/SKILL.md",
+-      "revision": "23cbb89545aa42c0eaa8abe7a76fe3886d6fa53da4c09fcaceae5e0ab2e4595a",
++      "revision": "7b4ec54cfd3cd1b6784c45b6086d7812fb83439f841a652d4da29e5bf8c4b787",
+       "description": "Use when the user invokes ACP or AEGIS, or requests AEGIS-governed development, research, project recovery, or a governance capability probe.",
+       "review_ref": null
+     },
+--- a/skills/aegis-entry/scripts/cognitive_guardian.py
++++ b/skills/aegis-entry/scripts/cognitive_guardian.py
+@@ -45,8 +45,44 @@
+             raise ValueError('write without identity or replay of uncertain effect')
+     return p,uncertain
+ 
++def aaq_attempt_gaps(contract,events):
++    """Use frozen canonical strategies and the existing retained trace. No new ledger.
++    Caller must authenticate observed deltas and preserve an external latest anchor.
++    """
++    from strategy import aaq_contract
++    if not contract.get('locked',{}).get('aaq'): return set()
++    plan=aaq_contract(contract); counts={}; last_attempt={}; last={}; material={}
++    for e in events:
++        gate=e['obligation']; key=(gate,e['strategy']); outcome=e['outcome']; kind=e['kind']
++        if e['strategy'] not in plan['strategies'].get(gate,[]):
++            raise ValueError('AAQ strategy outside frozen identity')
++        if gate in last and last[gate]['strategy']!=e['strategy'] and last[gate]['seq'] not in e['parents']:
++            raise ValueError('AAQ alternative lacks causal anchor')
++        if kind=='control':
++            # This is an inspected material change, never an executed retry.
++            if outcome!='PROGRESS' or e['effect'] is not None:
++                raise ValueError('AAQ control must record only an inspected material change')
++            if key in last_attempt and last_attempt[key] not in e['parents']:
++                raise ValueError('AAQ material delta missing causal anchor')
++            material[key]=e['seq']
++        elif kind=='poll':
++            if outcome not in ('PENDING','PROGRESS') or e['effect'] is not None:
++                raise ValueError('AAQ invalid polling observation')
++        elif outcome!='RECONCILED':
++            # Count successful attempts too: relabeling the third retry as
++            # progress cannot renew the frozen strategy budget.
++            n=counts.get(key,0)
++            if n>=2: raise ValueError('AAQ equivalent attempt budget exhausted')
++            if n and (material.get(key,0)<=last_attempt[key] or material[key] not in e['parents']):
++                raise ValueError('AAQ retry lacks reviewed material delta')
++            counts[key]=n+1; last_attempt[key]=e['seq']
++        last[gate]=e
++    return {g for g,e in last.items() if e['outcome'] in ('FAILED','NO_DELTA','PENDING','UNCERTAIN')}
++
++
+ def checkpoint(contract,events):
+     validate(contract,events)
++    aaq_attempt_gaps(contract,events)
+     return dict(contract_id=contract['contract_id'],owner_lock=contract['owner_lock'],count=len(events),trace_digest=digest(events))
+ 
+ def retained(contract,events,previous):
+@@ -64,6 +100,7 @@
+         return result('HOLD_AUTHORITY','No observed authorization for affected work.')
+     try:
+         p,uncertain=validate(contract,events)
++        aaq_gaps=aaq_attempt_gaps(contract,events)
+         if not retained(contract,events,previous):
+             return result('HOLD_CONTINUITY','Prior trace or contract changed; reconcile original checkpoint.')
+     except (ValueError,TypeError,KeyError,AttributeError,RecursionError):
+@@ -72,6 +109,8 @@
+         return result('RECONCILE_EFFECT','Verify uncertain effect before another affected write.',effects=sorted(uncertain))
+     if p.get('status')!='READY_GUIDED':
+         return result('HOLD_AFFECTED','Existing ACP contract or routing hold remains binding.',blocked=p.get('blocked_obligations',[]))
++    if completion_requested is True and aaq_gaps:
++        return result('HOLD_AAQ_CONTRARY_TRACE','Reconcile the affected failed or pending observations; no acceptance from stale PASS.',blocked=sorted(aaq_gaps))
+     if completion_requested is True and isinstance(acceptance,dict) and acceptance.get('status')=='READY_FOR_REVIEW':
+         return result('STOP_READY_FOR_REVIEW','ACP metadata gate is ready; independent/owner acceptance remains separate.')
+     # Separate obligations. Progress on another output cannot erase an unresolved loop.
+--- a/skills/aegis-entry/scripts/discovery.py
++++ b/skills/aegis-entry/scripts/discovery.py
+@@ -12,6 +12,7 @@
+     'artifact-download', 'build-compile', 'source-verification', 'synthetic-fixture',
+     'interactive-desktop', 'runtime-measurement', 'paired-measurement',
+     'target-readback', 'lifecycle-event', 'owner-grant', 'ui-observation',
++    'independent-semantic-review',
+ })
+ 
+ 
+@@ -69,7 +70,7 @@
+     strips all route metadata is indistinguishable from a genuine legacy caller.
+     """
+     if (unified_routing is not None or unified_receipts is not None
+-            or (isinstance(dynamic, dict) and 'unified_bindings' in dynamic)):
++            or (isinstance(dynamic, dict) and ('unified_bindings' in dynamic or 'aaq' in dynamic))):
+         return {'status': 'BLOCKED', 'assurance': 'METADATA_CHECK_ONLY',
+                 'reason': 'FROZEN_UNIFIED_ENTRY_REQUIRED'}
+     return _check_completion(revision, required, observations, trusted_sources, blocked,
+@@ -97,6 +98,7 @@
+     if any(k in kinds and kinds[k]!=v for k,v in dynamic_kinds.items()):
+         raise ValueError('frozen dynamic proof kind mismatch')
+     kinds = {**kinds, **dynamic_kinds}
++    independent |= {g for g,k in kinds.items() if k=='independent-semantic-review'}
+     missing, kind_mismatch = [], []
+     for gate in sorted(required):
+         obs = observations.get(gate, {})
+@@ -129,7 +131,7 @@
+     import argparse, json
+     from pathlib import Path
+     p = argparse.ArgumentParser(description=__doc__)
+-    p.add_argument('mode', choices=['assess', 'candidate', 'completion', 'complete-frozen', 'guarded-complete'])
++    p.add_argument('mode', choices=['assess', 'candidate', 'completion', 'complete-frozen', 'guarded-complete', 'aaq-progress'])
+     p.add_argument('input', type=Path)
+     a = p.parse_args()
+     data = json.loads(a.input.read_text(encoding='utf-8'))
+@@ -144,6 +146,9 @@
+     elif a.mode == 'guarded-complete':
+         from unified_runtime import guarded_complete
+         result = guarded_complete(**data)
++    elif a.mode == 'aaq-progress':
++        from unified_runtime import aaq_progress
++        result = aaq_progress(**data)
+     else:
+         result = completion(**data)
+     print(json.dumps(result, sort_keys=True))
+--- a/skills/aegis-entry/scripts/strategy.py
++++ b/skills/aegis-entry/scripts/strategy.py
+@@ -7,12 +7,17 @@
+ import hashlib
+ import json
+ import re
++import unicodedata
+ from pathlib import Path
+ 
+ from discovery import PROOF_KINDS, assess
+ from arsenal import select as select_arsenal
+ 
+ FIELDS = ('project','objective','milestone','revision','requirements','allowed','protected','budget')
++AAQ_POLICY = 'AAQ-HARDENED-1'
++AAQ_CRITICAL = frozenset({'routing','authorization','security','evidence','budget','acceptance','policy','shared-runtime','unknown'})
++AAQ_IMPACTS = AAQ_CRITICAL | {'documentation','presentation','local-fixture'}
++AAQ_PREPARATION = frozenset({'read-only','isolated-fixture','local-draft'})
+ PHASES = ('pre','execute','correct','accept')
+ # Local adaptations of complementary AoA methods; not extra skill profiles.
+ # Explicit needs are selected by the caller from the grounded project briefing.
+@@ -36,6 +41,132 @@
+         raise ValueError('invalid '+label)
+     return sorted(set(value))
+ 
++
++def _aaq_text(x):
++    return isinstance(x,str) and bool(x.strip())
++
++
++def _aaq_list(x, label):
++    if not isinstance(x,list) or len(x)!=len(strings(x,label)):
++        raise ValueError('AAQ duplicate or invalid '+label)
++    return set(x)
++
++
++def aaq_validate(plan, gates=None, kinds=None):
++    """Owner-locked declaration, not authentication or semantic impact proof.
++    No caller labels can grant operational authority or certify a release.
++    """
++    fields={'policy','approval_ref','impact_ref','changes','implementers','gates','common','tasks','strategies'}
++    if not isinstance(plan,dict) or set(plan)!=fields or plan['policy']!=AAQ_POLICY:
++        raise ValueError('AAQ invalid policy fields')
++    if not all(_aaq_text(plan[k]) for k in ('approval_ref','impact_ref')):
++        raise ValueError('AAQ scope and impact review required')
++    authors=_aaq_list(plan['implementers'],'implementers')
++    if not authors: raise ValueError('AAQ implementer lineage required')
++    changes=plan['changes']; impacts=set(); refs=set()
++    if not isinstance(changes,list) or not changes: raise ValueError('AAQ cumulative change inventory required')
++    for row in changes:
++        if not isinstance(row,dict) or set(row)!={'ref','impacts','paths'} or not _aaq_text(row['ref']) or row['ref'] in refs:
++            raise ValueError('AAQ change lineage')
++        refs.add(row['ref']); impact=_aaq_list(row['impacts'],'impacts')
++        if not impact or not impact<=AAQ_IMPACTS: raise ValueError('AAQ impact unknown: declare unknown explicitly')
++        paths=_aaq_list(row['paths'],'changed paths')
++        if not paths or any(p.startswith('/') or '\\' in p or '..' in p.split('/') or not p.strip() for p in paths):
++            raise ValueError('AAQ reviewed relative change paths required')
++        # Never infer low risk from a label or a small diff. The only narrow
++        # low-risk candidate paths are reviewed user-facing docs/presentation.
++        if any(not (p.startswith('docs/user-guide/') and p.endswith(('.md','.txt')) or p.startswith('assets/presentation/') and p.endswith(('.png','.jpg','.svg'))) for p in paths):
++            impact.add('unknown')
++        impacts |= impact
++    critical=bool(impacts&AAQ_CRITICAL)
++    specs=plan['gates']
++    if not isinstance(specs,dict) or not specs or len(specs)>256 or not all(_aaq_text(g) for g in specs): raise ValueError('AAQ gate coverage')
++    if gates is not None and set(specs)!=set(gates): raise ValueError('AAQ frozen gate coverage changed')
++    independent=set()
++    for g,v in specs.items():
++        if not isinstance(v,dict) or set(v)!={'kind','property','host','isolation','independent'} or v['kind'] not in PROOF_KINDS or not all(_aaq_text(v[k]) for k in ('property','host')) or v['isolation'] not in {'not-required','isolated'} or type(v['independent']) is not bool:
++            raise ValueError('AAQ invalid frozen evidence specification')
++        if kinds and g in kinds and v['kind']!=kinds[g]: raise ValueError('AAQ frozen proof kind conflict')
++        if v['kind']=='independent-semantic-review' and not v['independent']:
++            raise ValueError('AAQ semantic review must be independent')
++        if v['independent']: independent.add(g)
++    if critical and not any(specs[g]['kind']=='independent-semantic-review' for g in independent):
++        raise ValueError('AAQ critical change requires independent semantic review gate')
++    common=_aaq_list(plan['common'],'common dependencies')
++    if not common<=set(specs): raise ValueError('AAQ unknown common gate')
++    tasks=plan['tasks']
++    if not isinstance(tasks,dict) or not tasks or len(tasks)>128 or set(tasks)&set(specs) or not all(_aaq_text(t) for t in tasks): raise ValueError('AAQ task identity')
++    for t,v in tasks.items():
++        if not isinstance(v,dict) or set(v)!={'effect','depends','dependency_ref','known','completion_gate'} or not _aaq_text(v['dependency_ref']) or type(v['known']) is not bool or v['effect'] not in AAQ_PREPARATION|{'operational'} or v['completion_gate'] not in specs:
++            raise ValueError('AAQ invalid task scope')
++        deps=_aaq_list(v['depends'],'dependencies')
++        if t in deps or v['completion_gate'] in deps or not deps<=set(specs)|set(tasks): raise ValueError('AAQ unresolved dependency')
++    if len({v['completion_gate'] for v in tasks.values()})!=len(tasks): raise ValueError('AAQ task completion gate reused')
++    closure={}
++    def visit(t,stack):
++        if t in stack: raise ValueError('AAQ dependency cycle')
++        if t in closure: return closure[t]
++        v=tasks[t]; required=set(common); unknown=not v['known']; operational=v['effect']=='operational'
++        for d in v['depends']:
++            if d in specs: required.add(d)
++            else:
++                sub,u,o=visit(d,stack|{t}); required|=sub|{tasks[d]['completion_gate']}; unknown|=u; operational|=o
++        closure[t]=(required,unknown,operational)
++        return closure[t]
++    for t in tasks: visit(t,set())
++    # The canonical strategy identity is semantic metadata frozen by the owner,
++    # not a worker-assigned name. Causal history still requires inspected evidence.
++    strategies=plan['strategies']
++    if not isinstance(strategies,dict) or set(strategies)!=set(specs): raise ValueError('AAQ strategy coverage')
++    keys={}
++    for g,rows in strategies.items():
++        if not isinstance(rows,list) or not rows: raise ValueError('AAQ missing strategy')
++        ids=[]
++        for row in rows:
++            if not isinstance(row,dict) or set(row)!={'hypothesis','target','expected_evidence','approach'} or not all(_aaq_text(v) for v in row.values()): raise ValueError('AAQ invalid strategy')
++            canonical={k:' '.join(unicodedata.normalize('NFKC',v).casefold().split()) for k,v in row.items()}
++            ids.append(digest(canonical))
++        if len(set(ids))!=len(ids): raise ValueError('AAQ equivalent strategy duplicate')
++        keys[g]=ids
++    return {'risk':'CRITICAL_OR_UNKNOWN' if critical else 'LOW_DECLARED_REVIEW_REQUIRED','impacts':sorted(impacts),'independent':sorted(independent),'closure':closure,'strategies':keys}
++
++
++def aaq_contract(contract):
++    plan=contract['locked'].get('aaq')
++    if plan is None: return None
++    # A recomputed snapshot hash is not permission to change frozen rules.
++    expected=[]
++    for r in contract['locked']['requirements']:
++        row=dict(id='R-'+r['id'],trigger=r['trigger'],instruction=r['instruction'],evidence=r['evidence'],resource=r['resource'],mandatory=True)
++        if 'proof_kind' in r: row['proof_kind']=r['proof_kind']
++        expected.append(row)
++    if contract['rules']!=expected: raise ValueError('AAQ mandatory rule drift')
++    gates={r['id'] for r in contract['rules']}|_route_ids(contract)
++    kinds={r['id']:r['proof_kind'] for r in contract['rules'] if 'proof_kind' in r}
++    route=contract.get('routing',{}); u=route.get('unified_routing',{})
++    for g,k in list(u.get('proof_kinds',{}).items())+[(g,r['proof_kind']) for g,r in route.get('dynamic',{}).get('requirements',{}).items()]:
++        if g in kinds and kinds[g]!=k: raise ValueError('AAQ frozen route proof conflict')
++        kinds[g]=k
++    info=aaq_validate(plan,gates,kinds)
++    baseline=set(u.get('independent',[]))|({'review'}&_route_ids(contract))
++    if not baseline<=set(info['independent']): raise ValueError('AAQ independent floor changed')
++    return info
++
++
++def aaq_work(contract, unresolved, *, authorized=False, uncertain=False):
++    """Only scope recommendations. Never authorizes effects or issues a PASS."""
++    info=aaq_contract(contract); plan=contract['locked']['aaq']; rows={}
++    for t,(required,unknown,operational) in info['closure'].items():
++        missing=required&set(unresolved)
++        reason=('AUTHORITY_NOT_OBSERVED' if authorized is not True else 'DEPENDENCY_UNKNOWN' if unknown else 'DEPENDENCY_HOLD' if missing else
++                'UNCERTAIN_EFFECT' if uncertain and plan['tasks'][t]['effect']!='read-only' else
++                'OPERATIONAL_ACCEPTANCE_SEPARATE' if operational else 'EXISTING_CONTRACT_HOLD' if contract['status'] not in {'READY_GUIDED','PARTIAL_HOLD'} else None)
++        scope=required|{plan['tasks'][t]['completion_gate']}
++        rows[t]={'status':'HOLD' if reason else 'PREPARATION_ELIGIBLE_FOR_OWNER_REVIEW','reason':reason,'required':sorted(required),'unresolved':sorted(missing),'effect':plan['tasks'][t]['effect'],
++                 'L1':'PREPARATION_CANDIDATE' if not reason else 'HOLD',
++                 'L2':'METADATA_READY_FOR_SCOPE_REVIEW' if authorized is True and not unknown and not uncertain and not scope&set(unresolved) and contract['status'] in {'READY_GUIDED','PARTIAL_HOLD'} else 'HOLD',
++                 'L3':'NOT_GRANTED'}
++    return {'policy':AAQ_POLICY,'risk':info['risk'],'work':rows,'assurance':'GUIDED_METADATA_ONLY','authority_granted':False,'qualification_granted':False}
+ 
+ def select_lenses(needs=()):
+     requested = set(strings(needs, 'strategy needs'))
+@@ -83,6 +214,8 @@
+     if any('proof_kind' in r and (not isinstance(r['proof_kind'],str) or r['proof_kind'] not in PROOF_KINDS)
+            for r in reqs): raise ValueError('invalid requirement proof kind')
+     locked=copy.deepcopy({k:owner[k] for k in FIELDS})
++    if 'aaq' in owner:
++        aaq_validate(owner['aaq']); locked['aaq']=copy.deepcopy(owner['aaq'])
+     lock=digest(locked)
+     if previous is not None:
+         if not isinstance(previous,dict) or not isinstance(previous.get('locked'),dict) or previous.get('owner_lock')!=digest(previous['locked']):
+@@ -101,7 +234,7 @@
+     needed={r['resource'] for r in rules if r['resource']}
+     active=sorted(needed & observed)
+     missing=sorted(needed-observed)
+-    conflicts=sorted(k for k in FIELDS if k in report and report[k]!=owner[k])
++    conflicts=sorted(k for k in (*FIELDS,'aaq') if k in report and report[k]!=owner.get(k))
+     future=sorted(set(strings(report.get('future_resources',[]),'future resources'))-observed)
+     selected=set(strings(report.get('selected_resources',[]),'selected resources'))
+     status='RECONCILE' if conflicts else 'PARTIAL_HOLD' if missing else 'READY_GUIDED'
+@@ -109,6 +242,7 @@
+     chosen=select_arsenal(arsenal_requests,limit=arsenal_limit)
+     if chosen:
+         result['arsenal']=chosen
++    if not routed and 'aaq' in locked: aaq_contract(result)
+     result['contract_id']=digest(result)
+     return result
+ 
+@@ -137,6 +271,7 @@
+         if missing or changed:
+             return _route_recheck(previous,missing,changed)
+     if route['route']['blocked'] and result['status']=='READY_GUIDED': result['status']='PARTIAL_HOLD'
++    if 'aaq' in result['locked']: aaq_contract(result)
+     result.pop('contract_id')
+     result['contract_id']=digest(result)
+     return result
+@@ -199,6 +334,11 @@
+             output['ownership_groups']='references/SDA005_GROUPS.json'
+             output['reuse_advisor']='scripts/sda_reuse.py'
+             output['directive']+=' Reuse one generic owner per exact output; apply distinct required specialist contributions, preserve pins, proof and independent review.'
++    if 'aaq' in contract['locked']:
++        aaq=aaq_contract(contract)
++        output['aaq']=aaq_work(contract,set(contract['locked']['aaq']['gates']))
++        output['aaq']['canonical_strategies']=aaq['strategies']
++        output['directive']+=' AAQ: only scoped preparation may be eligible; inspect actual dependency evidence using aaq-progress. Preserve the complete frozen acceptance gate and independent critical review; no level grants authority or certification. Use guarded-complete for AAQ acceptance.'
+     if contract.get('arsenal'):
+         cards=contract['arsenal']
+         overlays=[c for c in cards if c.get('offline_arsenal')]
+--- /dev/null
++++ b/skills/aegis-entry/scripts/test_aaq_hardened.py
+@@ -0,0 +1,147 @@
++"""Synthetic adversarial AAQ tests; no independent QA or host authentication."""
++import copy
++import hashlib
++import json
++from pathlib import Path
++import unittest
++from strategy import compile_contract, compile_strategy, prompt, aaq_contract, digest
++from unified_runtime import aaq_progress, guarded_complete, complete_frozen
++from cognitive_guardian import checkpoint, assess
++from test_dynamic_integration import CAPS, OWNER, G
++import test_ri01
++
++
++def owner(*, critical=True, host_missing=True):
++    o=copy.deepcopy(OWNER)
++    gates=['review','host','draft','child','ops','common']
++    o['requirements']=[dict(id=g,trigger='accept',instruction='verify '+g,evidence='exact '+g,resource='host-runtime' if g=='host' and host_missing else '',proof_kind='independent-semantic-review' if g=='review' else 'runtime-measurement' if g=='host' else 'source-verification') for g in gates]
++    specs={'R-'+g:dict(kind=r['proof_kind'],property='exact '+g,host='chatgpt' if g=='host' else 'local',isolation='isolated' if g=='host' else 'not-required',independent=g=='review') for g,r in zip(gates,o['requirements'])}
++    tasks={'draft':dict(effect='local-draft',depends=[],dependency_ref='dep-draft',known=True,completion_gate='R-draft'),
++           'child':dict(effect='isolated-fixture',depends=['draft','R-host'],dependency_ref='dep-child',known=True,completion_gate='R-child'),
++           'ops':dict(effect='operational',depends=['R-review'],dependency_ref='dep-ops',known=True,completion_gate='R-ops')}
++    strategies={g:[dict(hypothesis='check '+g,target=g,expected_evidence=v['property'],approach='inspect primary'),dict(hypothesis='check '+g,target=g,expected_evidence=v['property'],approach='compare separate source')] for g,v in specs.items()}
++    o['aaq']=dict(policy='AAQ-HARDENED-1',approval_ref='fixture-owner',impact_ref='fixture-reviewed-impact',changes=[dict(ref='fixture-diff',impacts=['routing' if critical else 'documentation'],paths=['skills/aegis-entry/scripts/strategy.py' if critical else 'docs/user-guide/tutorial.md'])],implementers=['author','author-2'],gates=specs,common=[],tasks=tasks,strategies=strategies)
++    return o
++
++
++def observations(c):
++    return {g:dict(revision='r1',status='PASS',source='reviewer' if v['independent'] else 'executor',ref='proof-'+g,proof_kind=v['kind'],independent=v['independent'],aaq=dict(property=v['property'],host=v['host'],isolation='isolated' if v['isolation']=='isolated' else 'unknown',origin_ref='origin-'+g,origin_sha256=hashlib.sha256(g.encode()).hexdigest(),review_ref='inspected-'+g,derived_from=[])) for g,v in c['locked']['aaq']['gates'].items()}
++
++
++def event(c,n,g='R-review',strategy=0,outcome='FAILED',parents=(),**kw):
++    e=dict(seq=n,obligation=g,strategy=aaq_contract(c)['strategies'][g][strategy],kind='verify',outcome=outcome,ref='fixture-event-'+str(n),effect=None,delta='delta-'+str(n) if outcome=='PROGRESS' else None,cause='context_gap',parents=list(parents))
++    e.update(kw);return e
++
++
++class AAQ(unittest.TestCase):
++    def setUp(self):
++        self.o=owner(); self.c=compile_contract(self.o,{},[]); self.full=compile_contract(owner(host_missing=False),{},[])
++    def progress(self,c=None,obs=None,events=(),**kw):
++        c=c or self.c
++        return aaq_progress(c,observations(c) if obs is None else obs,['reviewer','executor','author','author-2'],events=list(events),implementer='author',authorized=True,**kw)
++    def finish(self,c=None,obs=None,events=(),**kw):
++        c=c or self.full
++        return guarded_complete(c,observations(c) if obs is None else obs,['reviewer','executor','author','author-2'],events=list(events),implementer='author',authorized=True,**kw)
++    def test_critical_cumulative_split(self):
++        o=owner(critical=False);o['aaq']['changes'].append(dict(ref='tiny',impacts=['documentation'],paths=['skills/aegis-entry/scripts/strategy.py']))
++        self.assertEqual(aaq_contract(compile_contract(o,{},[]))['risk'],'CRITICAL_OR_UNKNOWN')
++    def test_low_is_declared_not_certified(self):
++        self.assertEqual(aaq_contract(compile_contract(owner(critical=False),{},[]))['risk'],'LOW_DECLARED_REVIEW_REQUIRED')
++    def test_unknown_impact_requires_semantic_review(self):
++        o=owner();o['aaq']['changes'][0]['impacts']=['unknown'];o['aaq']['gates']['R-review']['independent']=False
++        with self.assertRaises(ValueError):compile_contract(o,{},[])
++    def test_synthetic_independent_not_semantic(self):
++        o=owner();o['requirements'][0]['proof_kind']='synthetic-fixture';o['aaq']['gates']['R-review']['kind']='synthetic-fixture'
++        with self.assertRaisesRegex(ValueError,'semantic review'):compile_contract(o,{},[])
++    def test_scope_must_cover_every_gate(self):
++        o=owner();o['aaq']['gates'].pop('R-host');o['aaq']['strategies'].pop('R-host');o['aaq']['tasks']['child']['depends']=['draft']
++        with self.assertRaises(ValueError):compile_contract(o,{},[])
++    def test_owner_lock_cannot_drop_aaq_or_dependencies(self):
++        o=copy.deepcopy(self.o);o.pop('aaq');self.assertEqual(compile_contract(o,{},[],previous=self.c)['status'],'OWNER_CHANGE_REQUIRED')
++        o=copy.deepcopy(self.o);o['aaq']['tasks']['child']['depends']=[];self.assertEqual(compile_contract(o,{},[],previous=self.c)['status'],'OWNER_CHANGE_REQUIRED')
++    def test_rehashed_rule_drift_blocked(self):
++        c=copy.deepcopy(self.c);c['rules'][0]['instruction']='waive';c['contract_id']=digest({k:v for k,v in c.items() if k!='contract_id'})
++        with self.assertRaisesRegex(ValueError,'mandatory rule drift'):prompt(c,'accept')
++    def test_preparation_does_not_close_full_acceptance(self):
++        x=self.progress();self.assertEqual(x['work']['draft']['L1'],'PREPARATION_CANDIDATE');self.assertEqual(x['work']['child']['status'],'HOLD');self.assertEqual(x['full_acceptance'],'HOLD');self.assertFalse(x['authority_granted']);self.assertFalse(x['qualification_granted'])
++    def test_authority_required(self):
++        x=aaq_progress(self.c,{},[],events=[],authorized=False);self.assertEqual(x['work']['draft']['reason'],'AUTHORITY_NOT_OBSERVED')
++    def test_transitive_task_output_required(self):
++        o=observations(self.full);o.pop('R-draft');x=self.progress(self.full,o);self.assertIn('R-draft',x['work']['child']['unresolved']);self.assertEqual(x['work']['child']['L1'],'HOLD')
++    def test_common_gate_hold(self):
++        o=owner();o['aaq']['common']=['R-common'];c=compile_contract(o,{},[]);v=observations(c);v.pop('R-common');self.assertEqual(self.progress(c,v)['work']['draft']['reason'],'DEPENDENCY_HOLD')
++    def test_unknown_dependency_inherited(self):
++        o=owner();o['aaq']['tasks']['draft']['known']=False;c=compile_contract(o,{},[]);self.assertEqual(self.progress(c)['work']['child']['reason'],'DEPENDENCY_UNKNOWN')
++    def test_dependency_cycle_rejected(self):
++        o=owner();o['aaq']['tasks']['draft']['depends']=['child'];self.assertRaises(ValueError,compile_contract,o,{},[])
++    def test_unknown_dependency_id_rejected(self):
++        o=owner();o['aaq']['tasks']['draft']['depends']=['not-a-frozen-id'];self.assertRaises(ValueError,compile_contract,o,{},[])
++    def test_no_operational_alias_or_stable_grant(self):
++        x=self.progress(self.full);self.assertEqual(x['work']['ops']['reason'],'OPERATIONAL_ACCEPTANCE_SEPARATE');self.assertEqual(x['work']['ops']['L3'],'NOT_GRANTED')
++    def test_self_review_by_any_implementer_blocked(self):
++        v=observations(self.full);v['R-review']['source']='author-2';x=self.finish(obs=v);self.assertEqual(x['status'],'BLOCKED');self.assertEqual(x['aaq_gaps']['R-review'],'INDEPENDENT_ORIGIN_NOT_ESTABLISHED')
++    def test_wrong_kind_blocked(self):
++        v=observations(self.full);v['R-review']['proof_kind']='synthetic-fixture';self.assertIn('R-review',self.finish(obs=v)['kind_mismatch'])
++    def test_mixed_host_cannot_claim_isolated(self):
++        v=observations(self.full);v['R-host']['aaq']['isolation']='mixed';self.assertIn('R-host',self.finish(obs=v)['aaq_gaps'])
++    def test_wrong_property_or_host_blocked(self):
++        for k in ('property','host'):
++            v=observations(self.full);v['R-host']['aaq'][k]='other';self.assertIn('R-host',self.finish(obs=v)['aaq_gaps'])
++    def test_stale_evidence_blocked(self):
++        v=observations(self.full);v['R-host']['revision']='r0';self.assertIn('R-host',self.finish(obs=v)['missing'])
++    def test_independent_origin_reuse_detected_even_renamed(self):
++        v=observations(self.full);v['R-review']['aaq']['origin_sha256']=v['R-host']['aaq']['origin_sha256'];self.assertEqual(self.finish(obs=v)['aaq_gaps']['R-review'],'INDEPENDENT_ORIGIN_REUSED')
++    def test_derived_report_not_independent(self):
++        v=observations(self.full);v['R-review']['aaq']['derived_from']=['previous-report'];self.assertEqual(self.finish(obs=v)['aaq_gaps']['R-review'],'INDEPENDENT_ORIGIN_NOT_ESTABLISHED')
++    def test_no_detached_frozen_acceptance(self):
++        self.assertEqual(complete_frozen(self.full,observations(self.full),[])['reason'],'AAQ_GUARDED_ENTRY_REQUIRED')
++    def test_new_proof_type_cannot_skip_independence_in_legacy(self):
++        from discovery import completion
++        v=observations(self.full)['R-review'];v['source']='author';v['independent']=False
++        self.assertEqual(completion('r1',['R-review'],{'R-review':v},['author'],[],implementer='author',required_kinds={'R-review':'independent-semantic-review'})['status'],'BLOCKED')
++    def test_invalid_trace_cannot_be_sealed(self):
++        e=[event(self.full,1),event(self.full,2,parents=[1])]
++        self.assertRaises(ValueError,checkpoint,self.full,e)
++    def test_ready_is_metadata_only(self):
++        x=self.finish();self.assertEqual(x['status'],'READY_FOR_REVIEW');self.assertEqual(x['formal_certification'],'NOT_GRANTED');self.assertEqual(x['assurance'],'METADATA_CHECK_ONLY')
++    def test_equivalent_strategy_rename_rejected(self):
++        o=owner();row=copy.deepcopy(o['aaq']['strategies']['R-review'][0]);row['approach']='  INSPECT PRIMARY  ';o['aaq']['strategies']['R-review'].append(row);self.assertRaises(ValueError,compile_contract,o,{},[])
++    def test_unfrozen_strategy_label_rejected(self):
++        e=event(self.full,1);e['strategy']='renamed';self.assertEqual(self.finish(events=[e])['cognitive']['control'],'HOLD_INVALID_TRACE')
++    def test_retry_without_material_delta_rejected(self):
++        e=[event(self.full,1),event(self.full,2,parents=[1])];self.assertEqual(self.finish(events=e)['cognitive']['control'],'HOLD_INVALID_TRACE')
++    def test_third_equivalent_attempt_rejected(self):
++        e=[event(self.full,1),event(self.full,2,kind='control',outcome='PROGRESS',parents=[1]),event(self.full,3,parents=[2]),event(self.full,4,kind='control',outcome='PROGRESS',parents=[3]),event(self.full,5,parents=[4])];self.assertEqual(self.finish(events=e)['cognitive']['control'],'HOLD_INVALID_TRACE')
++    def test_third_successful_retry_still_blocked(self):
++        e=[event(self.full,1),event(self.full,2,kind='control',outcome='PROGRESS',parents=[1]),event(self.full,3,parents=[2]),event(self.full,4,kind='control',outcome='PROGRESS',parents=[3]),event(self.full,5,outcome='PROGRESS',parents=[4])]
++        self.assertEqual(self.finish(events=e)['cognitive']['control'],'HOLD_INVALID_TRACE')
++    def test_repeat_after_success_without_material_delta(self):
++        e=[event(self.full,1,outcome='PROGRESS'),event(self.full,2,outcome='PROGRESS',parents=[1])]
++        self.assertEqual(self.finish(events=e)['cognitive']['control'],'HOLD_INVALID_TRACE')
++    def test_failed_attempt_cannot_hide_as_control(self):
++        self.assertEqual(self.finish(events=[event(self.full,1,kind='control')])['cognitive']['control'],'HOLD_INVALID_TRACE')
++    def test_bounded_retry_with_material_delta_and_causal_anchor(self):
++        e=[event(self.full,1),event(self.full,2,kind='control',outcome='PROGRESS',parents=[1]),event(self.full,3,outcome='PROGRESS',parents=[2])]
++        self.assertEqual(self.finish(events=e)['status'],'READY_FOR_REVIEW')
++    def test_material_new_evidence_reopens_review(self):
++        e=[event(self.full,1),event(self.full,2,kind='control',outcome='PROGRESS',parents=[1])];self.assertEqual(self.finish(events=e)['status'],'READY_FOR_REVIEW')
++    def test_failure_after_prior_pass_holds(self):
++        e=[event(self.full,1)];self.assertEqual(self.finish(events=e)['cognitive']['control'],'HOLD_AAQ_CONTRARY_TRACE')
++    def test_pivot_with_causal_link(self):
++        e=[event(self.full,1),event(self.full,2,strategy=1,outcome='PROGRESS',parents=[1])];self.assertEqual(self.finish(events=e)['status'],'READY_FOR_REVIEW')
++    def test_pivot_without_causal_link_holds(self):
++        e=[event(self.full,1),event(self.full,2,strategy=1,outcome='PROGRESS')];self.assertEqual(self.finish(events=e)['cognitive']['control'],'HOLD_INVALID_TRACE')
++    def test_checkpoint_prefix_cannot_be_reset(self):
++        e=[event(self.full,1)];prior=checkpoint(self.full,e);self.assertEqual(self.finish(events=[],previous=prior)['cognitive']['control'],'HOLD_CONTINUITY')
++    def test_uncertain_write_not_waived(self):
++        e=[event(self.full,1,g='R-host',kind='write',outcome='UNCERTAIN',effect='effect-1')];x=self.progress(self.full,events=e);self.assertEqual(x['work']['draft']['reason'],'UNCERTAIN_EFFECT');self.assertEqual(self.finish(events=e)['cognitive']['control'],'RECONCILE_EFFECT')
++    def test_registry_unapproved_alias_unchanged(self):
++        r=test_ri01.RI01().route([]);r.pop('caps');c0=compile_strategy(OWNER,{},[],r,CAPS);self.assertIn(G,c0['routing']['route']['blocked'])
++        o=owner();o['requirements']=copy.deepcopy(OWNER['requirements']); # adapt owner to original gate inventory
++        gates=set(c0['routing']['route']['blocked'])|set(c0['routing']['route']['assignments'])|{'R-base'}
++        o['requirements'].append(dict(id='independent-aa',trigger='accept',instruction='semantic review',evidence='review',resource='',proof_kind='independent-semantic-review'))
++        gates.add('R-independent-aa'); specs={g:dict(kind='independent-semantic-review' if g=='R-independent-aa' else 'ui-observation',property=g,host='local',isolation='not-required',independent=g in {'R-independent-aa','review'}) for g in gates}
++        o['aaq']['gates']=specs;o['aaq']['strategies']={g:[dict(hypothesis=g,target=g,expected_evidence=g,approach='primary')] for g in gates};o['aaq']['tasks']={'test':dict(effect='isolated-fixture',depends=[G],dependency_ref='fixture-dep',known=True,completion_gate='R-base')};c=compile_strategy(o,{},[],r,CAPS)
++        self.assertIn(G,c['routing']['route']['blocked']);self.assertEqual(self.progress(c)['work']['test']['status'],'HOLD')
++
++if __name__=='__main__':unittest.main()
+--- a/skills/aegis-entry/scripts/unified_runtime.py
++++ b/skills/aegis-entry/scripts/unified_runtime.py
+@@ -69,39 +69,119 @@
+     frozen={g:dict(required_skill=p['id'],proof_kind=p['proof_kind'],independent=p['independent']) for g,p in plan.items()}
+     return check_receipts(plan,events,outputs,required=frozen)
+ 
+-def complete_frozen(contract,observations,trusted_sources,*,implementer=None,activation_events=(),unified_receipts=None):
+-    """Single acceptance entry for a unified compiled route; delegates to ACP."""
+-    from strategy import prompt
++def _aaq_evidence(contract, observations, trusted_sources, required):
++    """Strict metadata binding; independent origin/semantic equivalence must be reviewed outside Python."""
++    from strategy import aaq_contract
++    import re
++    info=aaq_contract(contract); plan=contract['locked']['aaq']; gaps={}; origins={}; digests={}
++    for gate in sorted(required):
++        spec=plan['gates'][gate]; obs=observations.get(gate,{})
++        if not isinstance(obs,dict): gaps[gate]='INVALID_OBSERVATION'; continue
++        meta=obs.get('aaq')
++        if not isinstance(meta,dict) or set(meta)!={'property','host','isolation','origin_ref','origin_sha256','review_ref','derived_from'}:
++            gaps[gate]='MISSING_PROVENANCE'; continue
++        if (meta['property']!=spec['property'] or meta['host']!=spec['host'] or
++                meta['isolation'] not in {'isolated','mixed','unknown'} or (spec['isolation']=='isolated' and meta['isolation']!='isolated') or
++                not isinstance(meta['origin_ref'],str) or not meta['origin_ref'].strip() or
++                not isinstance(meta['origin_sha256'],str) or not re.fullmatch('[0-9a-f]{64}',meta['origin_sha256']) or
++                not isinstance(meta['review_ref'],str) or not meta['review_ref'].strip() or
++                not isinstance(meta['derived_from'],list) or any(not isinstance(x,str) or not x.strip() for x in meta['derived_from'])):
++            gaps[gate]='EVIDENCE_SCOPE_OR_PROVENANCE_MISMATCH'; continue
++        origins.setdefault(meta['origin_ref'],set()).add(gate); digests.setdefault(meta['origin_sha256'],set()).add(gate)
++        if gate in info['independent'] and (obs.get('source') in plan['implementers'] or not obs.get('independent') is True or meta['derived_from']):
++            gaps[gate]='INDEPENDENT_ORIGIN_NOT_ESTABLISHED'
++    # Distinct gates may reuse one artifact but it cannot count as distinct independent review.
++    for group in list(origins.values())+list(digests.values()):
++        if len(group)>1:
++            for g in group&set(info['independent']): gaps[g]='INDEPENDENT_ORIGIN_REUSED'
++    return gaps
++
++
++def _evaluate_frozen(contract,observations,trusted_sources,*,implementer=None,activation_events=(),unified_receipts=None,planning=False):
++    from strategy import prompt, aaq_contract
+     from discovery import _check_completion,PROOF_KINDS
+-    p=prompt(contract,'accept')
+-    if p.get('status')!='READY_GUIDED':
++    p=prompt(contract,'accept'); aa=contract.get('locked',{}).get('aaq')
++    if p.get('status')!='READY_GUIDED' and not (planning and aa and p.get('status')=='PARTIAL_HOLD'):
+         return {'status':'BLOCKED','assurance':'METADATA_CHECK_ONLY','reason':'COMPILED_CONTRACT_NOT_READY'}
+     route=contract.get('routing',{}); u=route.get('unified_routing')
+-    if not isinstance(u,dict):
++    if not isinstance(u,dict) and (not aa or u is not None):
+         return {'status':'BLOCKED','assurance':'METADATA_CHECK_ONLY','reason':'FROZEN_UNIFIED_ROUTE_REQUIRED'}
+-    gates=set(route['route']['assignments'])|set(route['route']['blocked'])
+-    required=gates|{r['id'] for r in p['acceptance_checklist']}
+-    kinds=dict(p.get('required_kinds',{}))
+-    d=route.get('dynamic')
+-    dyn={g:r['proof_kind'] for g,r in (d or {}).get('requirements',{}).items()}
+-    for g,k in {**u.get('proof_kinds',{}),**dyn}.items():
+-        if g not in required or k not in PROOF_KINDS or (g in kinds and kinds[g]!=k) or (g in u.get('proof_kinds',{}) and u['proof_kinds'][g]!=k):
++    r=route.get('route',{}); gates=set(r.get('assignments',{}))|set(r.get('blocked',[]))
++    required=gates|{x['id'] for x in p['acceptance_checklist']}
++    kinds=dict(p.get('required_kinds',{})); d=route.get('dynamic'); ur=u or {}
++    dyn={g:x['proof_kind'] for g,x in (d or {}).get('requirements',{}).items()}
++    for g,k in {**ur.get('proof_kinds',{}),**dyn}.items():
++        if g not in required or k not in PROOF_KINDS or (g in kinds and kinds[g]!=k) or (g in ur.get('proof_kinds',{}) and ur['proof_kinds'][g]!=k):
+             return {'status':'BLOCKED','assurance':'METADATA_CHECK_ONLY','reason':'FROZEN_PROOF_CONFLICT'}
+         kinds[g]=k
+-    if not set(u['bindings'])<=set(kinds):
++    if not set(ur.get('bindings',{}))<=set(kinds):
+         return {'status':'BLOCKED','assurance':'METADATA_CHECK_ONLY','reason':'FROZEN_ALIAS_PROOF_KIND_MISSING'}
+-    independent=set(u.get('independent',[]))|({'review'}&gates)
++    independent=set(ur.get('independent',[]))|({'review'}&gates)
++    if aa:
++        info=aaq_contract(contract)
++        independent|=set(info['independent']); kinds.update({g:x['kind'] for g,x in aa['gates'].items()})
+     if not independent<=required:
+         return {'status':'BLOCKED','assurance':'METADATA_CHECK_ONLY','reason':'INDEPENDENT_GATE_MISMATCH'}
+-    return _check_completion(p['revision'],required,observations,trusted_sources,route['route']['blocked'],
++    blocked=set(r.get('blocked',[]))|{x['id'] for x in p['acceptance_checklist'] if x['availability']=='BLOCKED'}
++    result=_check_completion(p['revision'],required,observations,trusted_sources,blocked,
+         independent=independent,implementer=implementer,required_kinds=kinds,dynamic=d,
+         activation_events=activation_events,unified_routing=u,unified_receipts=unified_receipts)
++    if aa:
++        gaps=_aaq_evidence(contract,observations,trusted_sources,required)
++        if gaps:
++            result['status']='BLOCKED'; result['aaq_gaps']=gaps
++            result['missing']=sorted(set(result.get('missing',[]))|set(gaps))
++        result['aaq_qualification']='METADATA_READY_FOR_INDEPENDENT_OR_OWNER_REVIEW' if result['status']=='READY_FOR_REVIEW' else 'HOLD'
++        result['formal_certification']='NOT_GRANTED'
++    return result
++
++
++def complete_frozen(contract,observations,trusted_sources,*,implementer=None,activation_events=(),unified_receipts=None):
++    """Legacy frozen route. AAQ must also preserve the existing cognitive trace."""
++    if 'aaq' in contract.get('locked',{}):
++        return {'status':'BLOCKED','assurance':'METADATA_CHECK_ONLY','reason':'AAQ_GUARDED_ENTRY_REQUIRED'}
++    return _evaluate_frozen(contract,observations,trusted_sources,implementer=implementer,activation_events=activation_events,unified_receipts=unified_receipts)
++
++
++def aaq_progress(contract, observations, trusted_sources, *, events, authorized=False, previous=None, implementer=None, activation_events=(), unified_receipts=None):
++    """Scoped preparation advice only; the full acceptance gate is never weakened."""
++    from strategy import prompt, aaq_work
++    from cognitive_guardian import validate, retained, aaq_attempt_gaps
++    if not contract.get('locked',{}).get('aaq'):
++        return {'status':'BLOCKED','reason':'AAQ_OWNER_SCOPE_REQUIRED','authority_granted':False}
++    p=prompt(contract,'accept')
++    all_gates=set(contract['locked']['aaq']['gates'])
++    if p.get('status') not in {'READY_GUIDED','PARTIAL_HOLD'}:
++        return {'status':'BLOCKED','reason':'FROZEN_CONTRACT_HOLD','authority_granted':False}
++    try:
++        _,uncertain=validate(contract,events)
++        if not retained(contract,events,previous): raise ValueError('history lost')
++        attempt_gaps=aaq_attempt_gaps(contract,events)
++    except (ValueError,TypeError,KeyError,AttributeError,RecursionError):
++        return {'status':'BLOCKED','reason':'TRACE_OR_CONTINUITY_HOLD','authority_granted':False}
++    if authorized is not True:
++        return aaq_work(contract,all_gates,authorized=False)
++    base=_evaluate_frozen(contract,observations,trusted_sources,implementer=implementer,activation_events=activation_events,unified_receipts=unified_receipts,planning=True)
++    missing=set(base.get('missing',[]))|set(base.get('blocked',[]))|set(uncertain.values())|set(attempt_gaps)
++    alias_gaps=base.get('unified_gaps',[])
++    if alias_gaps:
++        bindings=set(contract.get('routing',{}).get('unified_routing',{}).get('bindings',{}))
++        # All bound aliases are held when their joint receipt validation stops
++        # early. A route-integrity conflict or unexpected receipt is global.
++        global_gap=any(g in {'UNIFIED_ROUTE_REQUIRED','INVALID_UNIFIED_BINDINGS','UNIFIED_BINDINGS_CHANGED'} for g in alias_gaps)
++        extra=set(unified_receipts or {})-bindings
++        missing|=all_gates if global_gap or extra or not bindings else bindings
++    if base.get('reason') or (base['status']=='BLOCKED' and not missing):
++        missing|=all_gates
++    out=aaq_work(contract,missing,authorized=True,uncertain=bool(uncertain))
++    out.update(status='SCOPED_PREPARATION_ONLY',unresolved=sorted(missing),full_acceptance='HOLD' if base['status']!='READY_FOR_REVIEW' or uncertain or attempt_gaps else 'METADATA_CHECK_ONLY',formal_certification='NOT_GRANTED',attempt_holds=sorted(attempt_gaps))
++    return out
+ 
+ def guarded_complete(contract, observations, trusted_sources, *, events, authorized=False, previous=None, implementer=None, activation_events=(), unified_receipts=None):
+     from cognitive_guardian import assess
+     prior=assess(contract,events,authorized=authorized,previous=previous)
+     if prior['control'].startswith('HOLD') or prior['control']=='RECONCILE_EFFECT':
+         return {'status':'BLOCKED','assurance':'METADATA_CHECK_ONLY','cognitive':prior}
+-    base=complete_frozen(contract,observations,trusted_sources,implementer=implementer,activation_events=activation_events,unified_receipts=unified_receipts)
++    base=_evaluate_frozen(contract,observations,trusted_sources,implementer=implementer,activation_events=activation_events,unified_receipts=unified_receipts)
+     control=assess(contract,events,authorized=authorized,previous=previous,completion_requested=True,acceptance=base)
+     return {**base,'status':base['status'] if control['control']=='STOP_READY_FOR_REVIEW' else 'BLOCKED','cognitive':control}
