@@ -138,3 +138,73 @@ def check_receipts(plan,events,outputs,*,required=None):
         if state[g]!=2: gaps.append('APPLICATION_MISSING:'+g)
         if g not in verified: gaps.append('TYPED_OUTPUT_MISSING:'+g)
     return gaps
+
+
+def assess_chronology(plan, activations, outputs, trace, preflight, *, required):
+    """Check receipt order and causal links against one existing trace.
+
+    preflight maps each declared action obligation to its prerequisite skill
+    gates. It must come from the frozen contract, not executor-supplied policy.
+    Caller must verify the exact full trace, identity, retained anchor and
+    actual effects; use the existing complete_frozen/guarded_complete path.
+    Shared LOADED receipts retain the existing check_receipts identity rule.
+    APPLIED and OUTPUT receipts remain distinct and bound to their own gate.
+    """
+    try:
+        gaps = check_receipts(plan, activations, outputs, required=required)
+        if gaps:
+            return gaps
+        if not isinstance(preflight, dict) or len(preflight) > 256:
+            return ['PREFLIGHT_MAP_INVALID']
+        if not isinstance(trace, list) or len(trace) > 512:
+            return ['TRACE_INVALID']
+        def token(v): return isinstance(v, str) and bool(v.strip()) and len(v) <= 256
+        by_ref, ancestors = {}, {}
+        for i, e in enumerate(trace, 1):
+            if not isinstance(e, dict) or type(e.get('seq')) is not int or e['seq'] != i:
+                return ['TRACE_SEQUENCE_INVALID']
+            if not token(e.get('ref')) or e['ref'] in by_ref or not token(e.get('obligation')):
+                return ['TRACE_IDENTITY_INVALID']
+            if e.get('kind') not in ('action', 'write', 'verify', 'poll', 'control'):
+                return ['TRACE_KIND_INVALID']
+            if e.get('outcome') not in ('FAILED','NO_DELTA','PROGRESS','PENDING','UNCERTAIN','RECONCILED'):
+                return ['TRACE_OUTCOME_INVALID']
+            parents=e.get('parents')
+            if (not isinstance(parents,list) or len(parents)>16 or
+                    any(type(p) is not int or not 1<=p<i for p in parents) or
+                    len(set(parents))!=len(parents)):
+                return ['TRACE_CAUSALITY_INVALID']
+            ancestors[i] = set(parents).union(*(ancestors[p] for p in parents))
+            by_ref[e['ref']] = e
+        rows = {(e['gate'],e['stage']):e for e in activations}
+        proofs = {e['gate']:e for e in outputs}
+        read_gates = {}
+        for e in activations:
+            if e['stage']=='LOADED':
+                read_gates.setdefault(e['ref'],set()).add(e['gate'])
+        def bind(receipt, gates, kinds):
+            r=by_ref.get(receipt['ref'])
+            return r if r and r['obligation'] in gates and r['kind'] in kinds and r['outcome']=='PROGRESS' else None
+        for action_gate, gates in preflight.items():
+            if (not token(action_gate) or not isinstance(gates,list) or not gates or len(gates)>256 or
+                    any(not token(g) or g not in plan or g==action_gate for g in gates) or
+                    len(set(gates))!=len(gates)):
+                return ['PREFLIGHT_GROUP_INVALID']
+            effects=[r for r in trace if r['obligation']==action_gate and r['kind'] in ('action','write')]
+            if not effects:
+                gaps.append('DEPENDENT_ACTION_NOT_OBSERVED:'+action_gate)
+            for g in gates:
+                loaded_receipt=rows[(g,'LOADED')]
+                loaded=bind(loaded_receipt,read_gates[loaded_receipt['ref']],('action','verify','control'))
+                applied=bind(rows[(g,'APPLIED')],{g},('action','verify','control'))
+                output=bind(proofs[g],{g},('verify',))
+                if not loaded or not applied or not output:
+                    gaps.append('UNBOUND_CHRONOLOGY_RECEIPT:'+g); continue
+                if loaded['seq'] not in ancestors[applied['seq']] or applied['seq'] not in ancestors[output['seq']]:
+                    gaps.append('ACTIVATION_CAUSALITY_MISSING:'+g)
+                for effect in effects:
+                    if applied['seq'] not in ancestors[effect['seq']]:
+                        gaps.append('PRE_ACTION_APPLICATION_MISSING:'+action_gate+':'+g)
+        return sorted(set(gaps))
+    except (ValueError,TypeError,KeyError,AttributeError,RecursionError):
+        return ['CHRONOLOGY_INPUT_INVALID']
