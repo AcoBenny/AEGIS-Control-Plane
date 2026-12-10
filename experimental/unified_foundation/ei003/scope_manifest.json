@@ -1,0 +1,247 @@
+{
+  "base_archive_sha256": "88538bd3fa3cbad7587c38ccc838c1289844f2376ea94a45a16b99d41bc92323",
+  "historical_cases": {
+    "test_aaq_hardened.AAQ.test_registry_unapproved_alias_unchanged": {
+      "historical_env": "V",
+      "historical_test": "test_aaq_hardened.AAQ.test_registry_unapproved_alias_unchanged",
+      "occurrences": 1,
+      "reason": "historical route registry generation",
+      "test_source_sha256": "01d0be058edde948fba21b2be14401a2d6524f410a9bf1c475218671f1f7accc"
+    },
+    "test_arsenal.ArsenalTests.test_mandatory_review_still_blocked": {
+      "historical_env": "V",
+      "historical_test": "test_arsenal.ArsenalTests.test_mandatory_review_still_blocked",
+      "occurrences": 1,
+      "reason": "historical route registry generation",
+      "test_source_sha256": "336b62947934ef168fc7c285de27ec665108f5f0de804a567620a566743df226"
+    },
+    "test_completion_boundary.CompletionBoundary.test_aliased_route_accepts_complete_fixture_metadata": {
+      "historical_env": "V",
+      "historical_test": "test_completion_boundary.CompletionBoundary.test_aliased_route_accepts_complete_fixture_metadata",
+      "occurrences": 1,
+      "reason": "historical route registry generation",
+      "test_source_sha256": "981cb5060599533cc6cd7e6a8794f469737fe938695a6eccbd896ea35c17f934"
+    },
+    "test_completion_boundary.CompletionBoundary.test_aliased_route_requires_physical_receipts": {
+      "historical_env": "V",
+      "historical_test": "test_completion_boundary.CompletionBoundary.test_aliased_route_requires_physical_receipts",
+      "occurrences": 1,
+      "reason": "historical route registry generation",
+      "test_source_sha256": "981cb5060599533cc6cd7e6a8794f469737fe938695a6eccbd896ea35c17f934"
+    },
+    "test_completion_boundary.CompletionBoundary.test_aliased_route_wrong_physical_id_blocks": {
+      "historical_env": "V",
+      "historical_test": "test_completion_boundary.CompletionBoundary.test_aliased_route_wrong_physical_id_blocks",
+      "occurrences": 1,
+      "reason": "historical route registry generation",
+      "test_source_sha256": "981cb5060599533cc6cd7e6a8794f469737fe938695a6eccbd896ea35c17f934"
+    },
+    "test_completion_boundary.CompletionBoundary.test_frozen_blocked_even_with_supplied_pass": {
+      "historical_env": "V",
+      "historical_test": "test_completion_boundary.CompletionBoundary.test_frozen_blocked_even_with_supplied_pass",
+      "occurrences": 1,
+      "reason": "historical route registry generation",
+      "test_source_sha256": "981cb5060599533cc6cd7e6a8794f469737fe938695a6eccbd896ea35c17f934"
+    },
+    "test_completion_boundary.CompletionBoundary.test_frozen_cli_blocks": {
+      "historical_env": "V",
+      "historical_test": "test_completion_boundary.CompletionBoundary.test_frozen_cli_blocks",
+      "occurrences": 1,
+      "reason": "historical route registry generation",
+      "test_source_sha256": "981cb5060599533cc6cd7e6a8794f469737fe938695a6eccbd896ea35c17f934"
+    },
+    "test_completion_boundary.CompletionBoundary.test_frozen_external_valid": {
+      "historical_env": "V",
+      "historical_test": "test_completion_boundary.CompletionBoundary.test_frozen_external_valid",
+      "occurrences": 1,
+      "reason": "historical route registry generation",
+      "test_source_sha256": "981cb5060599533cc6cd7e6a8794f469737fe938695a6eccbd896ea35c17f934"
+    },
+    "test_completion_boundary.CompletionBoundary.test_guarded_cli_blocks": {
+      "historical_env": "V",
+      "historical_test": "test_completion_boundary.CompletionBoundary.test_guarded_cli_blocks",
+      "occurrences": 1,
+      "reason": "historical route registry generation",
+      "test_source_sha256": "981cb5060599533cc6cd7e6a8794f469737fe938695a6eccbd896ea35c17f934"
+    },
+    "test_completion_boundary.CompletionBoundary.test_legacy_prompt_still_supported": {
+      "historical_env": "V",
+      "historical_test": "test_completion_boundary.CompletionBoundary.test_legacy_prompt_still_supported",
+      "occurrences": 1,
+      "reason": "historical route registry generation",
+      "test_source_sha256": "981cb5060599533cc6cd7e6a8794f469737fe938695a6eccbd896ea35c17f934"
+    },
+    "test_completion_boundary.CompletionBoundary.test_raw_empty_unified_binding_rejected": {
+      "historical_env": "V",
+      "historical_test": "test_completion_boundary.CompletionBoundary.test_raw_empty_unified_binding_rejected",
+      "occurrences": 1,
+      "reason": "historical route registry generation",
+      "test_source_sha256": "981cb5060599533cc6cd7e6a8794f469737fe938695a6eccbd896ea35c17f934"
+    },
+    "test_completion_boundary.CompletionBoundary.test_raw_explicit_unified_route_rejected": {
+      "historical_env": "V",
+      "historical_test": "test_completion_boundary.CompletionBoundary.test_raw_explicit_unified_route_rejected",
+      "occurrences": 1,
+      "reason": "historical route registry generation",
+      "test_source_sha256": "981cb5060599533cc6cd7e6a8794f469737fe938695a6eccbd896ea35c17f934"
+    },
+    "test_completion_boundary.CompletionBoundary.test_unified_prompt_no_detached_instruction": {
+      "historical_env": "V",
+      "historical_test": "test_completion_boundary.CompletionBoundary.test_unified_prompt_no_detached_instruction",
+      "occurrences": 1,
+      "reason": "historical route registry generation",
+      "test_source_sha256": "981cb5060599533cc6cd7e6a8794f469737fe938695a6eccbd896ea35c17f934"
+    },
+    "test_dynamic_integration.DynamicIntegration.test_completion_requires_application_and_typed_output": {
+      "historical_env": "V",
+      "historical_test": "test_dynamic_integration.DynamicIntegration.test_completion_requires_application_and_typed_output",
+      "occurrences": 1,
+      "reason": "historical route registry generation",
+      "test_source_sha256": "2feead13d6002880ccb832e32e5433d61056faae2bcf6fae3570d3248fe00134"
+    },
+    "test_dynamic_integration.DynamicIntegration.test_dynamic_gate_with_legacy_ux": {
+      "historical_env": "V",
+      "historical_test": "test_dynamic_integration.DynamicIntegration.test_dynamic_gate_with_legacy_ux",
+      "occurrences": 1,
+      "reason": "historical route registry generation",
+      "test_source_sha256": "2feead13d6002880ccb832e32e5433d61056faae2bcf6fae3570d3248fe00134"
+    },
+    "test_dynamic_integration.DynamicIntegration.test_legacy_parity": {
+      "historical_env": "V",
+      "historical_test": "test_dynamic_integration.DynamicIntegration.test_legacy_parity",
+      "occurrences": 1,
+      "reason": "historical route registry generation",
+      "test_source_sha256": "2feead13d6002880ccb832e32e5433d61056faae2bcf6fae3570d3248fe00134"
+    },
+    "test_dynamic_integration.DynamicIntegration.test_missing_runtime_hold": {
+      "historical_env": "V",
+      "historical_test": "test_dynamic_integration.DynamicIntegration.test_missing_runtime_hold",
+      "occurrences": 1,
+      "reason": "historical route registry generation",
+      "test_source_sha256": "2feead13d6002880ccb832e32e5433d61056faae2bcf6fae3570d3248fe00134"
+    },
+    "test_dynamic_integration.DynamicIntegration.test_old_independent_gate_not_weakened": {
+      "historical_env": "V",
+      "historical_test": "test_dynamic_integration.DynamicIntegration.test_old_independent_gate_not_weakened",
+      "occurrences": 1,
+      "reason": "historical route registry generation",
+      "test_source_sha256": "2feead13d6002880ccb832e32e5433d61056faae2bcf6fae3570d3248fe00134"
+    },
+    "test_dynamic_integration.DynamicIntegration.test_prompt_has_frozen_activation_plan": {
+      "historical_env": "V",
+      "historical_test": "test_dynamic_integration.DynamicIntegration.test_prompt_has_frozen_activation_plan",
+      "occurrences": 1,
+      "reason": "historical route registry generation",
+      "test_source_sha256": "2feead13d6002880ccb832e32e5433d61056faae2bcf6fae3570d3248fe00134"
+    },
+    "test_dynamic_integration.DynamicIntegration.test_resume_drop_and_changed_proof_hold": {
+      "historical_env": "V",
+      "historical_test": "test_dynamic_integration.DynamicIntegration.test_resume_drop_and_changed_proof_hold",
+      "occurrences": 1,
+      "reason": "historical route registry generation",
+      "test_source_sha256": "2feead13d6002880ccb832e32e5433d61056faae2bcf6fae3570d3248fe00134"
+    },
+    "test_hierarchical_router.HSR.test_frozen_explicit_pin_cannot_change": {
+      "historical_env": "V",
+      "historical_test": "test_hierarchical_router.HSR.test_frozen_explicit_pin_cannot_change",
+      "occurrences": 1,
+      "reason": "historical route registry generation",
+      "test_source_sha256": "8bd31e9fc6d36877e9496942da0e66da062dbe4c2baa376ae764429b56776da8"
+    },
+    "test_hierarchical_router.HSR.test_trace_propagates_through_real_compiler": {
+      "historical_env": "V",
+      "historical_test": "test_hierarchical_router.HSR.test_trace_propagates_through_real_compiler",
+      "occurrences": 1,
+      "reason": "historical route registry generation",
+      "test_source_sha256": "8bd31e9fc6d36877e9496942da0e66da062dbe4c2baa376ae764429b56776da8"
+    },
+    "test_red_team_integration.CrossModule.test_rt03_exact_legacy_and_new_pins_and_receipts_fail_closed": {
+      "historical_env": "V",
+      "historical_test": "test_red_team_integration.CrossModule.test_rt03_exact_legacy_and_new_pins_and_receipts_fail_closed",
+      "occurrences": 1,
+      "reason": "historical sibling fixtures / historical contract generation",
+      "test_source_sha256": "fd07698d255c6a139d24cb087482a030b7955be66937b1f8558293628873d806"
+    },
+    "test_red_team_profiles.DraftProfiles.test_original_benchmark_fixtures": {
+      "historical_env": "C",
+      "historical_test": "test_red_team_profiles.DraftProfiles.test_original_benchmark_fixtures",
+      "occurrences": 1,
+      "reason": "historical sibling fixtures / historical contract generation",
+      "test_source_sha256": "5ba95c8c1cc2a2fcb6e0e3d6df2dd56d2b4cbee80dd7da931d3555b8a28b3287"
+    },
+    "test_red_team_profiles.DraftProfiles.test_rt03_migrated_profiles_preserve_obligations_and_exact_draft_lineage": {
+      "historical_env": "C",
+      "historical_test": "test_red_team_profiles.DraftProfiles.test_rt03_migrated_profiles_preserve_obligations_and_exact_draft_lineage",
+      "occurrences": 1,
+      "reason": "historical sibling fixtures / historical contract generation",
+      "test_source_sha256": "5ba95c8c1cc2a2fcb6e0e3d6df2dd56d2b4cbee80dd7da931d3555b8a28b3287"
+    },
+    "test_ri01.RI01.test_dcr_missing_entry_with_explicit_pin_and_mapping": {
+      "historical_env": "V",
+      "historical_test": "test_ri01.RI01.test_dcr_missing_entry_with_explicit_pin_and_mapping",
+      "occurrences": 2,
+      "reason": "historical route registry generation",
+      "test_source_sha256": "d084324858e1988eadb3918be7a4ae918a27c969a02d9a33431e1f35bef175b9"
+    },
+    "test_ri01.RI01.test_frozen_acceptance_stays_blocked": {
+      "historical_env": "V",
+      "historical_test": "test_ri01.RI01.test_frozen_acceptance_stays_blocked",
+      "occurrences": 2,
+      "reason": "historical route registry generation",
+      "test_source_sha256": "d084324858e1988eadb3918be7a4ae918a27c969a02d9a33431e1f35bef175b9"
+    },
+    "test_ri01.RI01.test_legitimate_external_dcr_still_routes": {
+      "historical_env": "V",
+      "historical_test": "test_ri01.RI01.test_legitimate_external_dcr_still_routes",
+      "occurrences": 2,
+      "reason": "historical route registry generation",
+      "test_source_sha256": "d084324858e1988eadb3918be7a4ae918a27c969a02d9a33431e1f35bef175b9"
+    },
+    "test_ri01.RI01.test_rt03_registry_preserves_reviewed_unchanged_and_holds_all_five": {
+      "historical_env": "C",
+      "historical_test": "test_ri01.RI01.test_rt03_registry_preserves_reviewed_unchanged_and_holds_all_five",
+      "occurrences": 2,
+      "reason": "historical sibling fixtures / historical contract generation",
+      "test_source_sha256": "d084324858e1988eadb3918be7a4ae918a27c969a02d9a33431e1f35bef175b9"
+    },
+    "test_strategy.Tests.test_route_existing_blocker_preserved": {
+      "historical_env": "V",
+      "historical_test": "test_strategy.Tests.test_route_existing_blocker_preserved",
+      "occurrences": 1,
+      "reason": "historical route registry generation",
+      "test_source_sha256": "bdb90e33917b7a2b72f9e0656fa89fdb59974f20c4ceec1a556d5058f7c9bd96"
+    },
+    "test_unified_controls.UnifiedControls.test_local_keeps_route_and_recall": {
+      "historical_env": "V",
+      "historical_test": "test_unified_controls.UnifiedControls.test_local_keeps_route_and_recall",
+      "occurrences": 1,
+      "reason": "historical route registry generation",
+      "test_source_sha256": "9eadb03ad32a39bf62343630af1ada0f62b66b839568159b9e385fa2ae10722b"
+    },
+    "test_unified_controls.UnifiedControls.test_pressure_keeps_all_three_phase_outputs": {
+      "historical_env": "V",
+      "historical_test": "test_unified_controls.UnifiedControls.test_pressure_keeps_all_three_phase_outputs",
+      "occurrences": 1,
+      "reason": "historical route registry generation",
+      "test_source_sha256": "9eadb03ad32a39bf62343630af1ada0f62b66b839568159b9e385fa2ae10722b"
+    },
+    "test_unified_controls.UnifiedControls.test_semantic_compaction_cannot_alter_route": {
+      "historical_env": "V",
+      "historical_test": "test_unified_controls.UnifiedControls.test_semantic_compaction_cannot_alter_route",
+      "occurrences": 1,
+      "reason": "historical route registry generation",
+      "test_source_sha256": "9eadb03ad32a39bf62343630af1ada0f62b66b839568159b9e385fa2ae10722b"
+    },
+    "unittest.loader._FailedTest.test_versioned_identity": {
+      "historical_env": "V",
+      "historical_test": "test_versioned_identity",
+      "occurrences": 1,
+      "reason": "historical sibling fixtures / historical contract generation",
+      "test_source_sha256": "9e9135bcd68a24cf26ce1f8dabe94d93019b8b45152df365c9cb5c9bf826eb05"
+    }
+  },
+  "historical_occurrences": 38,
+  "historical_unique_ids": 34,
+  "policy": "historical cases are not current-release PASS; run exact source in pinned historical environment separately",
+  "schema": 1
+}
