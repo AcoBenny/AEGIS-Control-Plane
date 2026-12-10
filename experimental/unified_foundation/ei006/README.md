@@ -1,0 +1,16 @@
+# AU-EI-006 AAI v1.2 | review-only candidate
+
+DO NOT INSTALL. The public repository contains the redacted qualification dossier and exact reproducibility pins, not the private candidate, original reviewer source/evidence, or private source archive. The owner-private packet includes the complete source-only candidate, original-only reconstruction overlay, nested exact parent packet and reviewer evidence, full inventory, actual logs and commands. Do not substitute the historical public foundation for the private exact source.
+
+Parent commit: 93bfd44a2e60d7d82d1a4c48e9f4ebd20d1dc23e.
+Private owner artifact: AU_EI_006_AAI_v1_2_Private_Qualification.zip, 4,953,440 bytes, SHA-256 0c684c1e541968ac847249a0a885fcc304915cac4a553a88bef2f02851dd069d. All 42 manifest entries verified.
+Candidate archive within: CANDIDATE_EI006_DO_NOT_INSTALL.zip, 614069 bytes, SHA-256 96d02e28800cedd5b9d6446309bf707b6217fd02d57c68a4179111348e742f8d.
+Original-only overlay within: AU_EI006_Overlay.zip, 14668 bytes, SHA-256 b58c3d34a71e6d5d4244c669813bbdfada11d01bcded41b66c7fc793644fd038.
+Parent EI004 candidate archive SHA-256 795153eef9198e4741d6b6328137fada2c83d537858f9ff53e1cf08f4956f80f. Original reviewer evidence SHA-256 176116e59ddea3c18311dbf3d497a753010c24470e48c60f80010673dae888ef.
+
+Reproduce privately in a fresh disposable no-credential runtime: inspect/extract the exact parent archive and separately the original-only overlay. Run `python -B apply_ei006.py --base /private/ei004 --out /private/ei006`. It validates whole parent inventory, four exact source pins, bounded line replacements, one test addition and complete output inventory. Actual reproduction matched every source byte. Run EI004's unchanged pinned qualify_scope.py using EI003's exact scope_manifest.json. Run reviewer_cases.py and reviewer_controls.py from the verified original reviewer evidence against the candidate scripts directory; historical C/V are separate pinned sibling environments. Full commands, exit codes and raw logs are in the private packet. Do not claim independence merely from reproduction.
+
+## Implementation
+AAI v1.2 adds no controller, database, journal or mandatory external dependency. Prospective EI1 reuses existing compiler, dependency closure, evidence trace, AAQ/Cognitive Guardian, guarded completion and monitor. Reject retired canonical and physical identity substitutions, pin registry rows and local registry digest; preserve unaliased external identity and historical policy. Cover all known declared dependencies, including typed non-skill/predecessor proof and unclassified PRE rejection. Validate every effect-bearing event; allow causal reconciliation and explicit idempotent no-change only with owner-frozen target-readback and typed revalidation. Effectless preparations are not successful effects. Scoped evidence/causal HOLD vs global common integrity HOLD. Final qualification follows final guarded result, with narrower chronology evidence distinct. Missing, malformed or failed mandatory EI report is HOLD. No actual host interception or inferred cost telemetry.
+
+See QUALIFICATION.md and SOURCE_PINS.json. Independent semantic review remains HOLD, Q07 host/model NOT_RUN. Stable and all historical UC01/AAQ decisions unchanged; no release, deployment, merge or paid CI.

@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "parent_commit": "93bfd44a2e60d7d82d1a4c48e9f4ebd20d1dc23e",
+  "parent_archive_sha256": "795153eef9198e4741d6b6328137fada2c83d537858f9ff53e1cf08f4956f80f",
+  "base_paths": 255,
+  "candidate_paths": 256,
+  "base_inventory_sha256": "4db212f5434cd449b37b59f2974f5cae845849289306a788b86ad547e312b27a",
+  "candidate_inventory_sha256": "7bee80a3b3b89e8a23d06ef1a02c488a80c5ed27fa8768d9965a803d4d6006a7",
+  "modified": {
+    "skills/aegis-entry/references/EI_PROSPECTIVE_ACTIVATION.md": {
+      "before": "65f18c326e8c58bb30b864856a66007ea943a0b04d90e122cc8499d28ce04892",
+      "after": "d65624d76b17ee0b7806dafd190389a3fefe0b198d57a1ced2d4a47f1eb04456"
+    },
+    "skills/aegis-entry/scripts/routing_integrity.py": {
+      "before": "5b7350f7f749568d4d8e4242752b8aab1c869b08125e43a5cd64e1ed2fb081bf",
+      "after": "a53164f43473bc649d3a42930fc8f214291435db4f28a04f54f2db28c39e11dd"
+    },
+    "skills/aegis-entry/scripts/strategy.py": {
+      "before": "df969011ec9ecb0e9640266bcc53974855e9782d047db2c68d6b4caf46095374",
+      "after": "9c0f3b9757a8cd7a3e5ea4eb62e5d451b9fff374abf26b4205c07c5f9fd0d2fc"
+    },
+    "skills/aegis-entry/scripts/unified_runtime.py": {
+      "before": "41c0a21423f47051f463a354ecd1d284ef259e713d64cd109b7ef142770ccaab",
+      "after": "69e66c07a20b6ea9b8adceee6621362e6d667f52c6ea5df614812d9cb16846d4"
+    }
+  },
+  "added": {
+    "skills/aegis-entry/scripts/test_ei006_invariants.py": "0e6649fdf0027debd09fc76f0b0ec0b112c5a4f0c53bce98ac5e2652be405c78"
+  },
+  "deleted": [],
+  "registry_sha256": "e28cae6e6747c13da83d32ea7dfac46d262692b108960c93bb064af5a16579d7",
+  "private_packet_sha256": "0c684c1e541968ac847249a0a885fcc304915cac4a553a88bef2f02851dd069d",
+  "candidate_archive_sha256": "96d02e28800cedd5b9d6446309bf707b6217fd02d57c68a4179111348e742f8d",
+  "overlay_sha256": "b58c3d34a71e6d5d4244c669813bbdfada11d01bcded41b66c7fc793644fd038",
+  "evidence_sha256": {
+    "reviewer_red": "fa872642aa937b719313de4fbf3e27ece6c610f3bda63660d1042bb0c4f208ae",
+    "reviewer_green": "fb3be631b914d5ec48516b31f031e90852ddff9dbcc6e46d830a60c7be311e76",
+    "scope_current": "ff63c3bece70c412a643b25a275706e8b82d546998453cf7900646b5002b1c9a",
+    "history_C": "221749c9be81e91914214d14c1e560f77c49607ab5039df2d720a8d05fee9e01",
+    "history_V": "19c2d7fed6d93a42ccd06f3744104a66f82a71defe76009b9d70ea71e49e691b",
+    "reconstruction": "3b621ab3b7def274cfeabeeeba2035a2b791f01a41ba1081d217f2c08270bcdf"
+  }
+}
