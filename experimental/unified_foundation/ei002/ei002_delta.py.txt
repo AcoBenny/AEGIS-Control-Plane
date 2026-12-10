@@ -1,0 +1,190 @@
+# AU-EI-002 prospective AAQ metadata integration. No host interception.
+EI_POLICY = 'AAQ-HARDENED-1-EI1'
+
+
+def validate_ei_plan(aaq):
+    """Owner-locked effect/prerequisite map; old AAQ contracts are untouched."""
+    if aaq['policy'] != EI_POLICY:
+        return
+    scope = aaq.get('chronology')
+    if not isinstance(scope, dict) or set(scope) != {'actions', 'skills'}:
+        raise ValueError('EI frozen chronology required')
+    actions, skills = scope['actions'], scope['skills']
+    specs, tasks = aaq['gates'], aaq['tasks']
+    effects = {v['completion_gate']: v for v in tasks.values() if v['effect'] != 'read-only'}
+    if not isinstance(actions, dict) or not actions or set(actions) != set(effects):
+        raise ValueError('EI complete effect coverage required')
+    if not isinstance(skills, dict) or not skills or set(skills) & set(actions) or not set(skills) <= set(specs):
+        raise ValueError('EI invalid prerequisite scope')
+    used = set()
+    for gate, needs in actions.items():
+        if (not isinstance(needs, list) or not needs or any(not isinstance(g,str) for g in needs)
+                or len(needs) != len(set(needs)) or not set(needs) <= set(skills)):
+            raise ValueError('EI invalid prerequisite group')
+        if not set(needs) <= (set(effects[gate]['depends']) | set(aaq['common'])):
+            raise ValueError('EI prerequisite must be an existing frozen dependency')
+        used.update(needs)
+    if used != set(skills):
+        raise ValueError('EI unused prerequisite pin')
+    for g, pin in skills.items():
+        if (not isinstance(pin,dict) or set(pin) != {'id','physical_id','revision','attempt'}
+                or not id_ok(pin['id']) or not id_ok(pin['physical_id']) or not digest_ok(pin['revision'])
+                or not nonempty(pin['attempt']) or len(pin['attempt']) > 256 or specs[g]['independent']):
+            raise ValueError('EI invalid preflight skill pin or independent review')
+
+
+def validate_ei_route(contract):
+    aaq = contract['locked'].get('aaq', {})
+    if aaq.get('policy') != EI_POLICY:
+        return
+    validate_ei_plan(aaq)
+    route = contract.get('routing', {})
+    unified = route.get('unified_routing', {})
+    aliases = unified.get('bindings', {})
+    dynamic = route.get('dynamic', {}).get('activation_plan', {})
+    assignments = route.get('route', {}).get('assignments', {})
+    blocked = set(route.get('route', {}).get('blocked', []))
+    rules = {r['id']: r for r in contract['rules']}
+    for g, pin in aaq['chronology']['skills'].items():
+        if g in blocked:
+            continue  # existing frozen route remains HOLD; no replacement
+        if g in aliases:
+            if any(aliases[g].get(k) != pin[k] for k in ('id','physical_id','revision')):
+                raise ValueError('EI alias pin mismatch')
+        elif g in assignments:
+            if assignments[g] != pin['id'] or unified.get('physical', {}).get(pin['id'], pin['id']) != pin['physical_id']:
+                raise ValueError('EI route pin mismatch')
+            # Unaliased static routes do not supply a body digest; the exact
+            # owner pin and actual reviewed activation remain mandatory.
+        else:
+            if (g not in rules or rules[g].get('resource') != pin['physical_id'] or pin['id'] != pin['physical_id']
+                    or (pin['id'].split('/')[0].casefold().startswith('aegis-unified') and pin['id'] != 'aegis-unified/aegis-entry')):
+                raise ValueError('EI direct pin not a frozen explicit resource')
+        if g in dynamic and any(dynamic[g].get(k) != pin[k] for k in ('id','revision')):
+            raise ValueError('EI dynamic pin mismatch')
+
+
+def ei_chronology_report(contract, observations, trace, *, direct_receipts=None,
+                         activation_events=(), unified_receipts=None, complete=True):
+    """Derive one monitor from existing evidence; never authorize or authenticate.
+
+    Call only after original contract/trace validation. Direct receipts supply
+    only missing static activation metadata; dynamic/alias receipts are reused.
+    """
+    aaq = contract['locked'].get('aaq', {})
+    def result(gaps, rows=(), ready=False, pending=()):
+        return {'status': 'HOLD' if gaps else 'METADATA_READY' if ready else 'NOT_RUN',
+                'gaps': sorted(set(gaps)), 'pending': sorted(set(pending)), 'complete': ready and not gaps and not pending,
+                'rows': list(rows), 'assurance': 'CALLER_METADATA_ONLY',
+                'task_revision': contract['locked'].get('revision'),
+                'contract_id': contract.get('contract_id'),
+                'authorized_budget_units': contract['locked'].get('budget'), 'observed_cost': None,
+                'authority_granted': False}
+    if aaq.get('policy') != EI_POLICY:
+        return result(['EI_UNEXPECTED_DIRECT_RECEIPTS']) if direct_receipts is not None else None
+    try:
+        validate_ei_route(contract)
+        scope = aaq['chronology']; actions, skills = scope['actions'], scope['skills']
+        route = contract.get('routing', {}); aliases = route.get('unified_routing', {}).get('bindings', {})
+        dynamic = route.get('dynamic', {}).get('activation_plan', {})
+        direct = set(skills) - set(aliases) - set(dynamic)
+        supplied = {} if direct_receipts is None else direct_receipts
+        if not isinstance(supplied,dict) or not set(supplied) <= direct:
+            return result(['EI_UNEXPECTED_DIRECT_RECEIPTS'])
+        # Only exact activation metadata is used. Dynamic+aliased records must
+        # agree on stage references; there is no second activation narrative.
+        rev = contract['locked']['revision']; raw = {}; gaps = []
+        read_only = {v['completion_gate'] for v in aaq['tasks'].values() if v['effect']=='read-only'}
+        for g, pin in skills.items():
+            base = dict(pin, gate=g, task_revision=rev)
+            dyn = [e for e in activation_events if e.get('gate')==g]
+            if g in aliases:
+                entry = (unified_receipts or {}).get(g,{})
+                acts = entry.get('events',[])
+                if entry and entry.get('attempt') != pin['attempt']:
+                    gaps.append('EI_ATTEMPT_MISMATCH:'+g)
+                if g in dynamic and [(e['stage'],e['ref']) for e in acts] != [(e['stage'],e['ref']) for e in dyn]:
+                    gaps.append('EI_DYNAMIC_ALIAS_DIVERGENCE:'+g)
+            elif g in dynamic:
+                acts = []
+                for e in dyn:
+                    if any(e.get(k)!=base[k] for k in ('gate','id','revision','task_revision')):
+                        gaps.append('EI_DYNAMIC_IDENTITY_MISMATCH:'+g)
+                    acts.append(dict(base,stage=e.get('stage'),ref=e.get('ref')))
+            else:
+                acts = supplied.get(g,[])
+            if not isinstance(acts,list) or len(acts)>2 or any(not isinstance(e,dict) or any(e.get(k)!=base[k] for k in base)
+                    or e.get('stage') not in ('LOADED','APPLIED') or not nonempty(e.get('ref')) for e in acts):
+                gaps.append('EI_ACTIVATION_MISMATCH:'+g); acts=[]
+            if [e['stage'] for e in acts] not in ([], ['LOADED'], ['LOADED','APPLIED']):
+                gaps.append('EI_ACTIVATION_ORDER:'+g)
+            raw[g]=acts
+        by_ref={e['ref']:e for e in trace}
+        allowed_refs={}
+        for g, acts in raw.items():
+            for e in acts: allowed_refs.setdefault(e['ref'],set()).add(g)
+        observed={g:[] for g in actions}
+        for e in trace:
+            if e['kind'] not in ('action','write'): continue
+            g=e['obligation']
+            if g in actions:
+                observed[g].append(e)
+            elif e['kind']=='action' and e.get('effect') is None and (g in allowed_refs.get(e['ref'],set()) or g in read_only and g not in skills):
+                continue
+            else:
+                gaps.append('EI_UNCLASSIFIED_EFFECT:'+g)
+        active = set(actions) if complete else {g for g,v in observed.items() if v}
+        needed = {g for a in active for g in actions[a]}
+        gaps.extend('EI_ROUTE_BLOCKED:'+g for g in needed & set(route.get('route',{}).get('blocked',[])))
+        plan={}; frozen={}; acts=[]; outputs=[]; rows=[]; pending=set(); checked=set()
+        for g,pin in skills.items():
+            o=observations.get(g,{})
+            kind=aaq['gates'][g]['kind']
+            rows.append({'gate':g,'physical_id':pin['physical_id'],'revision':pin['revision'],'proof_kind':kind,'attempt':pin['attempt'],
+                         'loaded_ref':next((e['ref'] for e in raw[g] if e['stage']=='LOADED' and e['ref'] in by_ref),None),
+                         'applied_ref':next((e['ref'] for e in raw[g] if e['stage']=='APPLIED' and e['ref'] in by_ref),None),
+                         'output_ref':o.get('ref') if o.get('ref') in by_ref else None,
+                         'action_refs':[e['ref'] for a,v in observed.items() if g in actions[a] for e in v],
+                         'status':'UNVERIFIED'})
+            p=dict(pin,task_revision=rev,proof_kind=kind,independent=False)
+            spec={'required_skill':pin['id'],'proof_kind':kind,'independent':False}
+            out=dict(pin,gate=g,task_revision=rev,proof_kind=kind,ref=o.get('ref'))
+            proof_ok=o.get('status')=='PASS' and o.get('revision')==rev and o.get('proof_kind')==kind
+            alias_ok=g not in aliases or all((unified_receipts or {}).get(g,{}).get('output',{}).get(k)==v for k,v in out.items())
+            shared=[e for h in set(skills)-{g} for e in raw[h] if e['stage']=='LOADED' and any(a['stage']=='LOADED' and a['ref']==e['ref'] for a in raw[g])]
+            if (proof_ok and alias_ok and g not in set(route.get('route',{}).get('blocked',[])) and not assess_chronology({g:p},raw[g],[out],trace,{},required={g:spec},shared_loads=shared,activation_only=True)):
+                checked.add(g)
+            else: pending.add(g)
+            if g not in needed: continue
+            plan[g]=p; frozen[g]=spec; acts.extend(raw[g]); outputs.append(out)
+            if not proof_ok: gaps.append('EI_PREFLIGHT_PROOF_MISSING:'+g)
+            if not alias_ok: gaps.append('EI_ALIAS_OUTPUT_DIVERGENCE:'+g)
+        if active:
+            shared=[e for g in set(skills)-needed for e in raw[g] if e['stage']=='LOADED' and any(a['stage']=='LOADED' and a['ref']==e['ref'] for a in acts)]
+            gaps.extend(assess_chronology(plan,acts,outputs,trace,{a:actions[a] for a in active},required=frozen,shared_loads=shared))
+        # Existing trace validator owns sequence, attempts, uncertainty and
+        # retained anchors. Here the task output must follow every effect.
+        def ancestors(e):
+            pending=list(e['parents']); seen=set()
+            while pending:
+                n=pending.pop()
+                if n not in seen:
+                    seen.add(n); pending.extend(trace[n-1]['parents'])
+            return seen
+        pending.update(set(actions)-active)
+        for g in active:
+            o=observations.get(g,{})
+            if not complete and o.get('status')!='PASS':
+                pending.add(g); continue
+            proof=by_ref.get(o.get('ref'))
+            if (o.get('status')!='PASS' or o.get('revision')!=rev or o.get('proof_kind')!=aaq['gates'][g]['kind']
+                    or not proof or proof['obligation']!=g or proof['kind']!='verify' or proof['outcome']!='PROGRESS'
+                    or not observed[g] or not {e['seq'] for e in observed[g]} <= ancestors(proof)):
+                gaps.append('EI_ACTION_OUTPUT_NOT_CAUSAL:'+g); pending.add(g)
+        ready = not pending and bool(active) and active==set(actions) and all(observed.values())
+        if not gaps:
+            for row in rows:
+                if row['gate'] in checked: row['status']='METADATA_CHECKED'
+        return result(gaps, rows, ready, pending)
+    except (ValueError,TypeError,KeyError,AttributeError,IndexError,RecursionError):
+        return result(['EI_CHRONOLOGY_INPUT_INVALID'])
