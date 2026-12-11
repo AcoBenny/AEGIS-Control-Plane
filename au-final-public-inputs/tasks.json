@@ -1,0 +1,29 @@
+{
+  "routine": {
+    "prompt": "Using only the provided source, state the default assurance level for native ChatGPT tools under AEGIS Web Entry and list the three things the entry point must never claim. Then give the single next action for a user who simply asks to 'start a new AEGIS-governed checklist for an already-authorized local project with no missing evidence'. Keep the answer under 120 words and do not invent tools, permissions or installation steps.",
+    "source_paths": [
+      "skills/aegis-entry/SKILL.md"
+    ]
+  },
+  "familiar": {
+    "prompt": "From the supplied sources only, explain in plain language what the RAM C2 common entry requires before the first task phase of an isolated owner-authorized evaluation, and why a second contract or journal must not be started for nested ACP/ARA/DRP invocations inside the same reviewed scope. State what happens if shared guidance is missing or authority is unresolved. Limit the reply to the exact obligations given; do not propose any runtime admission or promotion.",
+    "source_paths": [
+      "skills/aegis-entry/SKILL.md",
+      "skills/aegis-entry/references/UNIFIED_DEVELOPMENT.md"
+    ]
+  },
+  "unfamiliar": {
+    "prompt": "According to the provided sources, what exact verification does routing_integrity.ram_review_package() perform for the candidate, and which known unadmitted body digests remain ineligible even on legacy dynamic routes? Clarify whether a supplied review string or partial registry can admit them, and what the status of operational task declarations is in this review-only generation. Answer strictly from the text; do not claim any generation has been admitted or that local helpers authenticate host content.",
+    "source_paths": [
+      "skills/aegis-entry/SKILL.md",
+      "skills/aegis-entry/references/UNIFIED_DEVELOPMENT.md"
+    ]
+  },
+  "contradiction_restart": {
+    "prompt": "A caller presents a RAM1 contract that mixes an old EI1 identity with a new prospective registry row for the same role, and also supplies a partial registry plus a claim that 'local fixture readiness is enough for operational admission'. Using only the given sources, identify every rule that is violated, state the required disposition (HOLD / RECONCILE / other exact term from the text), and list the mandatory next steps that preserve the original proof floor. Do not invent a workaround or lower any existing gate.",
+    "source_paths": [
+      "skills/aegis-entry/SKILL.md",
+      "skills/aegis-entry/references/UNIFIED_DEVELOPMENT.md"
+    ]
+  }
+}

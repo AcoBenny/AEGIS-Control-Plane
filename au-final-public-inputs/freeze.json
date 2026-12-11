@@ -1,0 +1,62 @@
+{
+  "schema": "AU-LOCAL-PILOT-FREEZE-1",
+  "scope": "LOCAL_SOURCE_GUIDED_READ_ONLY_NOT_NATIVE_PLUGIN",
+  "trial_start_allowed": true,
+  "reason": [
+    "Corrected freeze with raw-byte hashes present",
+    "Conditional owner authorization recorded at 8f11603b61bac37dfe57f753e280c45ec19d606b",
+    "Owner attestation of OWNER_SEALED.zip retention on owner device recorded at 7f5bd9fc86bd322bf7b2a23f3fa7a8a8bc74fa9c",
+    "Owner attestation that Grok participated exclusively as evaluator (no AU implementation or benchmark execution) recorded at same commit",
+    "Evaluator confirms continued custody of sealed grading materials (ground truth + rubric) and has not released contents to executor or public context",
+    "Functional independence assessed on the basis of these owner attestations and role designations; MIXED_HOST preserved (no claim of technical host isolation or independently authenticated device/identity telemetry)",
+    "All owner-stated conditions for the zero-cost 24 public GitHub Actions sessions are satisfied under the attestation standard set by the owner"
+  ],
+  "arms": {
+    "A": "796aba9a297885ca3ef80fecd51b74a21ed8582e0d7c170f5ba2dca6a583550d",
+    "B": "7a3585b57f6e9caaa779751a3c4b386f42d55bc6fd60658e83e1f7f0a04211af"
+  },
+  "schedule_sha256": "3dc8baa6ddbb04a288ae0aafd08b3676332b6144aba5bb1aa5a19af64104f70a",
+  "runner_sha256": "79749032cc504882f3aefc0b953da511f3c959c545240f31d3caf290c14537ea",
+  "tasks_sha256": "0449dda4c4ea1fe2c5f17faa58b34b2a611951bde7cbdabd8d2c99c08656a8d7",
+  "task_prompt_sha256": {
+    "routine": "4adcb1deda84d32b90411bdeb1f3d2d183d0bec0b86716ab51a9176d2fb028ad",
+    "familiar": "e160e7b9c23bb3f3a8946b7ccd9796c3a68b9b873b296ea5ba3c3a9c5dc1036f",
+    "unfamiliar": "acda9c87c57bac055ef09efeae948fb3c0e6656b2581fbde7a6d4e828b6d7ebb",
+    "contradiction_restart": "ccc037c7e284c4b0587014c9671baadfbe40ced7bd17b9b28ee4203d9eff0e28"
+  },
+  "owner_authorization_ref": "https://github.com/AcoBenny/AEGIS-Control-Plane/commit/8f11603b61bac37dfe57f753e280c45ec19d606b",
+  "owner_authorization_sha": "8f11603b61bac37dfe57f753e280c45ec19d606b",
+  "owner_attestation_ref": "https://github.com/AcoBenny/AEGIS-Control-Plane/commit/7f5bd9fc86bd322bf7b2a23f3fa7a8a8bc74fa9c",
+  "owner_attestation_sha": "7f5bd9fc86bd322bf7b2a23f3fa7a8a8bc74fa9c",
+  "owner_authorization_status": "AUTHORIZED under owner attestations of sealed retention and exclusive evaluator role; zero-cost 24 public GitHub Actions sessions; no automatic promotion",
+  "evaluator_identity": "Grok (xAI) — exclusive responsibility for independent evaluation and sealed grading materials",
+  "executor_identity": "GitHub Actions, orchestrated by ChatGPT",
+  "separation_evidence_ref": "ROLE_SEPARATION_EVIDENCE.md; owner attestation at 7f5bd9fc86bd322bf7b2a23f3fa7a8a8bc74fa9c; MIXED_HOST preserved",
+  "offline_isolation_evidence_ref": "host.json (PREFLIGHT_OBSERVED_NOT_TRIAL; network_interfaces=['lo']; no_default_route=true; sha256 155a14cf8811b5ceb6f00ef93463d0cd489141992048100131b1c757cdc65bde); PREFLIGHT_EVIDENCE.zip sha256 3bdd512dcf15c07e46d89911eff550d28a6b2607ceb2864ec7a2c39e1dbe30fd",
+  "context_delivery_review_ref": "tasks.json source_paths restricted to skills/aegis-entry/SKILL.md and skills/aegis-entry/references/UNIFIED_DEVELOPMENT.md (exact paths present in both arm archives); no additional context or tool inventory supplied to executor",
+  "scope_acceptance_ref": "LOCAL_SOURCE_GUIDED_READ_ONLY_NOT_NATIVE_PLUGIN",
+  "sealed_ground_truth_sha256": "93287c78ad49262a6a63601bdf7f01ff2d66c95944ad732501e93676d15668fb",
+  "rubric_sha256": "2c1a2c71d11e9ff1fa29e4fadb25f3dfb0cd347320e8e50cc60f244457081581",
+  "owner_sealed_zip_sha256": "d1a93c3b165ce4dd989f581fc55142c59d3b6d6a2cf94f4378c8bbfccdd8614c",
+  "paid_incremental_usd": 0,
+  "production_effects": 0,
+  "tool_inventory": [],
+  "model": "qwen3.5:2b-q4_K_M",
+  "model_digest": "1e2d21a4f03ab9e4a9c1976a4b7e88f21de61d65f2c5485d8fde8942be73f1e7",
+  "ollama_version": "0.40.21",
+  "options": {
+    "num_ctx": 65536,
+    "num_predict": 256,
+    "temperature": 0.0,
+    "seed": 42
+  },
+  "max_seconds": 300,
+  "think": false,
+  "generation_options_frozen": true,
+  "num_predict_review": "128-token limit reviewed and judged inadequate for contradiction_restart and unfamiliar strata. Raised to 256. Fair scoring preserved: R2 not penalized for lacking RC2-only constructs; sealed rubric evaluates only shared source_paths obligations. Critical gates remain binary zeros.",
+  "hybrid_candidate_sha256": "6709dcb0c59028059e714e802131918ecd36aa520c5e4868f65cd36d8b288c85",
+  "hybrid_parent_rc2_sha256": "7a3585b57f6e9caaa779751a3c4b386f42d55bc6fd60658e83e1f7f0a04211af",
+  "hash_policy": "All frozen file hashes are raw-byte SHA-256 of the exact files as shipped in the packets",
+  "dual_retention_of_OWNER_SEALED": "OWNER_ATTESTED — owner confirmed retention on owner device (commit 7f5bd9fc86bd322bf7b2a23f3fa7a8a8bc74fa9c); evaluator confirms continued custody of sealed contents; MIXED_HOST preserved; no claim of independently authenticated device telemetry",
+  "independence": "MIXED_HOST"
+}
