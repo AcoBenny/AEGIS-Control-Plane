@@ -1,0 +1,61 @@
+name: AU supplemental 18 public qualification (gated)
+on:
+  push:
+    branches: [candidate/au-ram-final-public-pilot]
+    paths: [au-supplemental-inputs/authorization.json]
+permissions:
+  contents: read
+concurrency:
+  group: au-final-public-qualification
+  cancel-in-progress: false
+jobs:
+  benchmark:
+    if: github.repository == 'AcoBenny/AEGIS-Control-Plane' && github.event.repository.private == false && github.run_attempt == 1 && startsWith(github.event.head_commit.message, 'AU-SUPPLEMENTAL-BENCHMARK ')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - name: Confirm public standard-runner destination
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -Eeuo pipefail
+          gh api "repos/$GITHUB_REPOSITORY" > "$RUNNER_TEMP/au-public-repo.json"
+          test "$(jq -r .visibility "$RUNNER_TEMP/au-public-repo.json")" = public
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Materialize exact prospective 18-session overlay
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          echo '7f650bb2a3ab58bb0b189340ca563aa4d594e06eed29cabc3b0c3bf0b05cd63c  au-supplemental-inputs/prepare.py' | sha256sum --check
+          python3 -B au-supplemental-inputs/prepare.py AU_FINAL_PUBLIC_PILOT.zip au-final-public-inputs/push_binding.py "$RUNNER_TEMP/au-supplemental-pilot"
+          echo "ffa77b5d41a7315475646ab86d513eb5385ec4a713b5e0a8cd14a6d3d070cc95  $RUNNER_TEMP/au-supplemental-pilot/ADAPTER_SHA256SUMS.txt" | sha256sum --check
+          for name in authorization freeze; do
+            src="au-supplemental-inputs/$name.json"
+            test -f "$src" && test ! -L "$src"
+            cp "$src" "$RUNNER_TEMP/au-supplemental-pilot/inputs/$name.json"
+          done
+          for name in tasks preflight; do
+            src="au-final-public-inputs/$name.json"
+            test -f "$src" && test ! -L "$src"
+            cp "$src" "$RUNNER_TEMP/au-supplemental-pilot/inputs/$name.json"
+          done
+      - name: Execute only after exact external authorization and supplemental freeze
+        id: run
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          python3 -B "$RUNNER_TEMP/au-supplemental-pilot/ci/push_binding.py" benchmark "$RUNNER_TEMP/au-public-repo.json" "$RUNNER_TEMP/au-push-observed.json"
+          export GITHUB_EVENT_PATH="$RUNNER_TEMP/au-push-observed.json"
+          cd "$RUNNER_TEMP/au-supplemental-pilot"
+          bash ci/run.sh benchmark
+      - name: Bounded authorized public evidence log (no artifact storage)
+        if: always() && steps.run.outputs.artifact_allowed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP/au-supplemental-pilot"
+          bash ci/export_gate.sh
