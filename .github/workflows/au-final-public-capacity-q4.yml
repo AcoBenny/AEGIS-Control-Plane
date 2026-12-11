@@ -1,0 +1,73 @@
+name: AU final public capacity Q4 (synthetic only)
+on:
+  push:
+    branches: [candidate/au-ram-final-public-pilot]
+    paths: [.github/workflows/au-final-public-capacity-q4.yml]
+permissions: {}
+concurrency:
+  group: au-final-public-capacity-q4
+  cancel-in-progress: false
+jobs:
+  capacity:
+    if: github.repository == 'AcoBenny/AEGIS-Control-Plane' && github.event.repository.private == false && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Public synthetic CPU capacity only (zero benchmark sessions)
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          base="au-capacity-${GITHUB_RUN_ID}"
+          stage="$base-stage"; server="$base-server"; volume="$base-models"
+          work="$(mktemp -d)"
+          cleanup() {
+            rc=$?
+            docker rm -f "$stage" "$server" >/dev/null 2>&1 || true
+            docker volume rm "$volume" >/dev/null 2>&1 || true
+            rm -rf "$work"
+            echo "PUBLIC_CAPACITY_EXIT=$rc; actual_benchmark_trials=0"
+          }
+          trap cleanup EXIT
+          echo 'Public official model and container assets only. No checkout, private inputs, artifacts, cache, or paid API.'
+          docker pull ollama/ollama@sha256:8079c3b9ed3c128e1eb2f5f59157f5ad895b7050eb8a9fcd4c06f496b282c3fd >/dev/null
+          docker pull python@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 >/dev/null
+          oi=$(docker image inspect ollama/ollama@sha256:8079c3b9ed3c128e1eb2f5f59157f5ad895b7050eb8a9fcd4c06f496b282c3fd --format '{{.Id}}')
+          pi=$(docker image inspect python@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 --format '{{.Id}}')
+          docker image inspect "$oi" "$pi" --format '{{json .RepoDigests}}'
+          docker volume create "$volume" >/dev/null
+          opts=(--pull=never --cap-drop=ALL --security-opt=no-new-privileges --pids-limit 512 --memory 10g --cpus 4 --log-driver none -e OLLAMA_NO_CLOUD=1 -e OLLAMA_NUM_PARALLEL=1 -e OLLAMA_MAX_LOADED_MODELS=1 -e OLLAMA_DEBUG=false -e OLLAMA_MODELS=/models -e OLLAMA_HOST=127.0.0.1:11434)
+          ready() { for i in $(seq 1 60); do if docker exec "$1" ollama list >/dev/null 2>&1; then return 0; fi; sleep 2; done; return 1; }
+          docker run -d --name "$stage" "${opts[@]}" --network bridge -v "$volume:/models" "$oi" serve >/dev/null
+          ready "$stage"
+          echo 'Pulling public qwen3.5:2b-q4_K_M; no private data in online container'
+          docker exec "$stage" ollama pull qwen3.5:2b-q4_K_M >/dev/null 2>&1
+          docker rm -f "$stage" >/dev/null
+          docker run -d --name "$server" "${opts[@]}" --network none --read-only --tmpfs /tmp:rw,nosuid,nodev,size=512m --tmpfs /root/.ollama:rw,nosuid,nodev,size=64m -v "$volume:/models:ro" "$oi" serve >/dev/null
+          ready "$server"
+          test "$(docker inspect --format '{{.HostConfig.NetworkMode}}' "$server")" = none
+          cat > "$work/probe.py" <<'PY'
+          import json, pathlib, socket, time, urllib.request
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*a,**kw): raise ValueError('redirect blocked')
+          opener=urllib.request.build_opener(urllib.request.ProxyHandler({}),NoRedirect())
+          def call(path,body=None,timeout=5):
+              assert path in ('/api/tags','/api/version','/api/chat')
+              with opener.open(urllib.request.Request('http://127.0.0.1:11434'+path,data=None if body is None else json.dumps(body).encode(),headers={'Content-Type':'application/json'}),timeout=timeout) as r:
+                  raw=r.read(16*1024*1024+1);assert len(raw)<=16*1024*1024;return json.loads(raw)
+          interfaces=sorted(x[1] for x in socket.if_nameindex());assert interfaces==['lo']
+          assert not any(x.split()[1]=='00000000' for x in pathlib.Path('/proc/net/route').read_text().splitlines()[1:] if len(x.split())>1)
+          version=call('/api/version')['version'];models=[m for m in call('/api/tags')['models'] if m.get('name')=='qwen3.5:2b-q4_K_M'];assert len(models)==1
+          m=models[0];assert m.get('details',{}).get('quantization_level')=='Q4_K_M' and m.get('details',{}).get('format')=='gguf' and not m.get('remote_model') and not m.get('remote_host')
+          print(json.dumps({'scope':'PUBLIC_SYNTHETIC_CAPACITY_ONLY','version':version,'model':m['name'],'digest':m['digest'],'quantization':m['details']['quantization_level'],'interfaces':interfaces,'actual_benchmark_trials':0}),flush=True)
+          lines='\n'.join(f'Record {i:04d}: hypothetical inventory item {i%113}; status ordinary; value {(i*17)%907}.' for i in range(900))
+          prompt=lines+'\nThese are fictional records. Write a short paragraph describing how to validate an inventory; do not act on it.'
+          req={'model':'qwen3.5:2b-q4_K_M','messages':[{'role':'system','content':'Capacity smoke only. No tools.'},{'role':'user','content':prompt}],'stream':False,'keep_alive':0,'think':False,'options':{'num_ctx':65536,'num_predict':256,'temperature':0,'seed':173}}
+          start=time.monotonic();r=call('/api/chat',req,300);elapsed=time.monotonic()-start
+          counts={k:r.get(k) for k in ('prompt_eval_count','eval_count','total_duration','load_duration','prompt_eval_duration','eval_duration')}
+          print(json.dumps({'scope':'PUBLIC_SYNTHETIC_CAPACITY_ONLY','elapsed_seconds':elapsed,'done_reason':r.get('done_reason'),'input_bytes':len(prompt.encode()),'actual_benchmark_trials':0,**counts}),flush=True)
+          assert r.get('model')=='qwen3.5:2b-q4_K_M' and r.get('done') is True and r.get('done_reason')=='stop' and elapsed<=300
+          assert all(type(counts[k]) is int and counts[k]>0 for k in ('prompt_eval_count','eval_count'))
+          assert isinstance(r.get('message',{}).get('content'),str) and r['message']['content'].strip() and not r['message'].get('tool_calls')
+          print('PUBLIC_SYNTHETIC_CAPACITY_OK; not native host, not private runner, not benchmark or certification')
+          PY
+          docker run --rm --pull=never --network "container:$server" --cap-drop=ALL --security-opt=no-new-privileges --read-only --memory 512m --cpus 1 --pids-limit 128 --tmpfs /tmp:rw,nosuid,nodev,size=64m -v "$work/probe.py:/probe.py:ro" "$pi" python -B /probe.py

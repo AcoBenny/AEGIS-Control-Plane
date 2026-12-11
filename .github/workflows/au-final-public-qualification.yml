@@ -1,0 +1,113 @@
+name: AU final public qualification (gated)
+on:
+  push:
+    branches: [candidate/au-ram-final-public-pilot]
+    paths: [au-final-public-inputs/authorization.json]
+permissions:
+  contents: read
+concurrency:
+  group: au-final-public-qualification
+  cancel-in-progress: false
+jobs:
+  preflight:
+    if: github.repository == 'AcoBenny/AEGIS-Control-Plane' && github.event.repository.private == false && github.run_attempt == 1 && startsWith(github.event.head_commit.message, 'AU-FINAL-PREFLIGHT ')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Confirm public standard-runner destination
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: test "$(gh api "repos/$GITHUB_REPOSITORY" --jq .visibility)" = public
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify exact owner-approved public package
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          test -f AU_FINAL_PUBLIC_PILOT.zip
+          echo 'ea1803da22dec2109c35b7f9679b9e91e9f91f9032bca936fa3ec73eb84b1cfb  AU_FINAL_PUBLIC_PILOT.zip' | sha256sum --check
+          test ! -e "$RUNNER_TEMP/au-public-pilot"
+          mkdir "$RUNNER_TEMP/au-public-pilot"
+          python3 - <<'PY'
+          import zipfile,pathlib,os
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])/'au-public-pilot'
+          with zipfile.ZipFile('AU_FINAL_PUBLIC_PILOT.zip') as z:
+              assert len(z.namelist())==19 and len(set(z.namelist()))==19
+              for i in z.infolist():
+                  p=pathlib.PurePosixPath(i.filename)
+                  assert not p.is_absolute() and '..' not in p.parts and '\\' not in i.filename and not i.is_dir()
+              z.extractall(root)
+          PY
+          for name in authorization freeze tasks preflight; do
+            src="au-final-public-inputs/$name.json"
+            if [[ -f "$src" && ! -L "$src" ]]; then
+              cp "$src" "$RUNNER_TEMP/au-public-pilot/inputs/$name.json"
+            fi
+          done
+      - name: Execute only after exact external authorization and freeze gates
+        id: run
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          cd "$RUNNER_TEMP/au-public-pilot"
+          bash ci/run.sh preflight
+      - name: Bounded authorized public evidence log (no artifact storage)
+        if: always() && steps.run.outputs.artifact_allowed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP/au-public-pilot"
+          bash ci/export_gate.sh
+  benchmark:
+    if: github.repository == 'AcoBenny/AEGIS-Control-Plane' && github.event.repository.private == false && github.run_attempt == 1 && startsWith(github.event.head_commit.message, 'AU-FINAL-BENCHMARK ')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - name: Confirm public standard-runner destination
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: test "$(gh api "repos/$GITHUB_REPOSITORY" --jq .visibility)" = public
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify exact owner-approved public package
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          test -f AU_FINAL_PUBLIC_PILOT.zip
+          echo 'ea1803da22dec2109c35b7f9679b9e91e9f91f9032bca936fa3ec73eb84b1cfb  AU_FINAL_PUBLIC_PILOT.zip' | sha256sum --check
+          test ! -e "$RUNNER_TEMP/au-public-pilot"
+          mkdir "$RUNNER_TEMP/au-public-pilot"
+          python3 - <<'PY'
+          import zipfile,pathlib,os
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])/'au-public-pilot'
+          with zipfile.ZipFile('AU_FINAL_PUBLIC_PILOT.zip') as z:
+              assert len(z.namelist())==19 and len(set(z.namelist()))==19
+              for i in z.infolist():
+                  p=pathlib.PurePosixPath(i.filename)
+                  assert not p.is_absolute() and '..' not in p.parts and '\\' not in i.filename and not i.is_dir()
+              z.extractall(root)
+          PY
+          for name in authorization freeze tasks preflight; do
+            src="au-final-public-inputs/$name.json"
+            if [[ -f "$src" && ! -L "$src" ]]; then
+              cp "$src" "$RUNNER_TEMP/au-public-pilot/inputs/$name.json"
+            fi
+          done
+      - name: Execute only after exact external authorization and freeze gates
+        id: run
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          cd "$RUNNER_TEMP/au-public-pilot"
+          bash ci/run.sh benchmark
+      - name: Bounded authorized public evidence log (no artifact storage)
+        if: always() && steps.run.outputs.artifact_allowed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP/au-public-pilot"
+          bash ci/export_gate.sh
