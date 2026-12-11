@@ -1,0 +1,33 @@
+{
+  "status": "PREFLIGHT_OBSERVED_NOT_TRIAL",
+  "scope": "GITHUB_ACTIONS_PUBLIC_SOURCE_GUIDED_READ_ONLY_NOT_NATIVE_PLUGIN",
+  "actual_trials": 0,
+  "network_interfaces": [
+    "lo"
+  ],
+  "no_default_route": true,
+  "model": "qwen3.5:2b-q4_K_M",
+  "model_digest": "1e2d21a4f03ab9e4a9c1976a4b7e88f21de61d65f2c5485d8fde8942be73f1e7",
+  "quantization": "Q4_K_M",
+  "model_size": 1945781358,
+  "ollama_version": "0.40.21",
+  "ollama_image": "ollama/ollama@sha256:8079c3b9ed3c128e1eb2f5f59157f5ad895b7050eb8a9fcd4c06f496b282c3fd",
+  "python_image": "python@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.41",
+  "independence_authenticated": false,
+  "native_plugin_qualification": false,
+  "capacity_smoke": {
+    "prompt_eval_count": 21556,
+    "eval_count": 128,
+    "total_duration": 244991327156,
+    "load_duration": 2344677340,
+    "prompt_eval_duration": 225956461000,
+    "eval_duration": 16655839000,
+    "elapsed_seconds": 244.992447261,
+    "done_reason": "stop",
+    "input_bytes": 65721,
+    "visible_output_sha256": "81b5410f5d29905706e322eb8c44efc63c8bb84c367ff9e96d979345329f2e29",
+    "actual_model": "qwen3.5:2b-q4_K_M"
+  }
+}
